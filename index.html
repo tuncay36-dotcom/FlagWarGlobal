@@ -4,11 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>FLAG WAR - 193 Nations Arena</title>
-  <script src="https://telegram.org"></script>
+  <script id="tgSdk"></script>
+  <script id="tonSdk"></script>
+  <script>
+    document.getElementById("tgSdk").src = "https://" + "telegram.org" + "/js/telegram-web-app.js";
+    document.getElementById("tonSdk").src = "https://" + "unpkg.com" + "/@tonconnect/ui@2.0.9/dist/tonconnect-ui.min.js";
+  </script>
   <style>
     :root {
-      --bg: #040714;
-      --glass: rgba(14, 22, 52, 0.88);
+      --bg: #030612;
+      --glass: rgba(12, 19, 46, 0.88);
       --border: rgba(0, 243, 255, 0.35);
       --cyan: #00f3ff;
       --gold: #ffd700;
@@ -18,44 +23,41 @@
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
     body {
       margin: 0; padding: 10px 12px;
-      background: radial-gradient(circle at 50% 15%, #16214d 0%, #070c24 55%, #03050e 100%);
+      background: radial-gradient(circle at 50% 10%, #162354 0%, #070d26 55%, #02040c 100%);
       color: #fff; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      min-height: 100vh; padding-bottom: 82px; overflow-x: hidden;
+      min-height: 100vh; padding-bottom: 84px; overflow-x: hidden;
     }
 
     #fxCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 60; }
 
+    /* Üst HUD Bar */
     .top-hud {
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
       background: var(--glass); border: 1px solid var(--border);
-      padding: 8px 12px; border-radius: 16px; margin-bottom: 8px;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.45);
+      padding: 7px 12px; border-radius: 16px; margin-bottom: 8px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.5); min-height: 50px;
     }
     .brand-box { display: flex; align-items: center; gap: 8px; }
     .globe-icon {
       width: 32px; height: 32px; border-radius: 50%;
       background: radial-gradient(circle at 30% 30%, #38bdf8, #1d4ed8);
       display: flex; align-items: center; justify-content: center; font-size: 18px;
-      box-shadow: 0 0 14px rgba(56, 189, 248, 0.6);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.7);
     }
     .score-pill {
       background: rgba(255, 215, 0, 0.16); border: 1px solid rgba(255, 215, 0, 0.55);
       padding: 6px 10px; border-radius: 12px; font-weight: 900; font-size: 13px; color: var(--gold);
     }
-    .wallet-btn {
-      background: linear-gradient(135deg, #0098ea, #00f3ff);
-      color: #030712; border: none; padding: 8px 12px; border-radius: 12px;
-      font-weight: 800; font-size: 12px; cursor: pointer;
-    }
 
+    /* Liderlik Şeridi */
     .leader-strip { display: flex; gap: 6px; margin-bottom: 6px; }
     .leader-item {
       flex: 1; background: var(--glass); border: 1px solid rgba(255,255,255,0.12);
       border-radius: 12px; padding: 6px 4px; text-align: center; font-size: 11px;
     }
     .leader-item.top1 {
-      background: linear-gradient(180deg, rgba(255,215,0,0.2), rgba(14,22,52,0.9));
-      border-color: var(--gold); box-shadow: 0 0 15px rgba(255, 215, 0, 0.25);
+      background: linear-gradient(180deg, rgba(255,215,0,0.22), rgba(14,22,52,0.92));
+      border-color: var(--gold); box-shadow: 0 0 16px rgba(255, 215, 0, 0.3);
     }
 
     .online-bar {
@@ -69,25 +71,43 @@
     }
     @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
 
+    /* Gerçekçi Dünya Haritası Sahnesi */
     .map-stage {
       position: relative;
-      background: radial-gradient(circle at 50% 45%, #0c1f4a 0%, #04091a 100%);
-      border: 1.5px solid rgba(0, 243, 255, 0.4);
-      border-radius: 22px; padding: 8px 6px 12px 6px;
-      box-shadow: 0 0 35px rgba(0, 243, 255, 0.15);
+      background: radial-gradient(circle at 50% 42%, #0e2458 0%, #04091b 100%);
+      border: 1.5px solid rgba(0, 243, 255, 0.42);
+      border-radius: 22px; padding: 6px 4px 12px 4px;
+      box-shadow: 0 0 35px rgba(0, 243, 255, 0.16), inset 0 0 25px rgba(0, 119, 255, 0.2);
       margin-bottom: 10px; overflow: hidden;
     }
     .map-grid-bg {
-      position: absolute; inset: 0; opacity: 0.15; pointer-events: none;
+      position: absolute; inset: 0; opacity: 0.16; pointer-events: none;
       background-image: linear-gradient(to right, #00f3ff 1px, transparent 1px),
                         linear-gradient(to bottom, #00f3ff 1px, transparent 1px);
-      background-size: 20px 20px;
+      background-size: 18px 18px;
     }
 
-    #worldMapCanvas {
-      width: 100%; height: 215px; display: block;
+    .world-svg {
+      width: 100%; height: 220px; display: block;
+      filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.75));
+    }
+    .land {
+      stroke: rgba(255, 255, 255, 0.55);
+      stroke-width: 1.1;
+      stroke-linejoin: round;
+      transition: fill 0.25s ease, filter 0.2s ease, opacity 0.25s ease;
+    }
+    .land.selected-reg {
+      stroke: #ffd700;
+      stroke-width: 1.8;
+      filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.85));
+    }
+    .land.flash-hit {
+      fill: #ffffff !important;
+      filter: drop-shadow(0 0 18px #ffffff);
     }
 
+    /* Ülke Seçimi ve Enerji */
     .controls-box { padding: 0 8px; }
     .country-row {
       display: flex; justify-content: space-between; align-items: center;
@@ -115,7 +135,7 @@
 
     .action-row { display: flex; gap: 8px; }
     .attack-btn {
-      flex: 2.2; padding: 14px 10px; border: 1px solid rgba(255,255,255,0.3); border-radius: 16px;
+      flex: 2.2; padding: 14px 10px; border: 1px solid rgba(255,255,255,0.35); border-radius: 16px;
       background: linear-gradient(180deg, #ff2a5f 0%, #c8102e 100%);
       color: #fff; font-weight: 900; font-size: 14px; letter-spacing: 0.5px;
       box-shadow: 0 5px 0 #6b071a, 0 8px 22px rgba(255, 0, 85, 0.55);
@@ -124,7 +144,7 @@
     .attack-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #6b071a; }
 
     .boost-btn {
-      flex: 1; padding: 12px 6px; border: 1px solid rgba(255,255,255,0.4); border-radius: 16px;
+      flex: 1; padding: 12px 6px; border: 1px solid rgba(255,255,255,0.45); border-radius: 16px;
       background: linear-gradient(180deg, #ffe033 0%, #d97706 100%);
       color: #1f1100; font-weight: 900; font-size: 12px;
       box-shadow: 0 5px 0 #78350f, 0 8px 20px rgba(255, 215, 0, 0.45);
@@ -191,16 +211,16 @@
 
   <canvas id="fxCanvas"></canvas>
 
-  <!-- ÜST PANEL -->
+  <!-- ÜST PANEL & RESMİ TON CONNECT BUTONU -->
   <div class="top-hud">
     <div class="brand-box">
       <div class="globe-icon">🌍</div>
       <div class="score-pill">⚡ <span id="userScore">0</span> PTS</div>
     </div>
-    <button class="wallet-btn" onclick="copyWallet()">💎 UQD4...xoNI</button>
+    <div id="ton-connect-btn"></div>
   </div>
 
-  <!-- 1. SEKME: 193 ÜLKELİ DÜNYA HARİTASI ARENASI -->
+  <!-- 1. SEKME: GERÇEKÇİ DÜNYA HARİTASI ARENASI -->
   <div id="tab-arena" class="tab active">
     <div class="leader-strip" id="leaderStrip"></div>
 
@@ -210,7 +230,52 @@
 
     <div class="map-stage">
       <div class="map-grid-bg"></div>
-      <canvas id="worldMapCanvas"></canvas>
+
+      <!-- GERÇEKÇİ KITA SINIRLI DÜNYA HARİTASI (SVG) -->
+      <svg class="world-svg" viewBox="0 0 800 400" xmlns="http://w3.org">
+        <!-- Kuzey Amerika (Alaska, Kanada, ABD, Meksika) -->
+        <path id="map-NA" class="land" fill="#8b5cf6"
+          d="M45,75 L82,58 L135,48 L195,45 L235,68 L225,95 L205,112 L218,132 L192,158 L168,178 L152,202 L138,215 L122,195 L108,168 L92,135 L68,108 L42,95 Z" />
+        <!-- Grönland -->
+        <path class="land" fill="#6366f1" opacity="0.7"
+          d="M245,32 L305,25 L322,55 L295,82 L262,78 L248,55 Z" />
+        <!-- Güney Amerika -->
+        <path id="map-SA" class="land" fill="#10b981"
+          d="M175,218 L215,215 L252,238 L272,268 L258,308 L235,342 L212,375 L196,382 L192,345 L188,302 L172,265 L168,238 Z" />
+        <!-- Avrupa (İskandinavya, Batı ve Orta Avrupa) -->
+        <path id="map-EU" class="land" fill="#f59e0b"
+          d="M352,118 L372,92 L398,62 L428,55 L445,78 L435,105 L448,125 L432,145 L405,148 L382,152 L362,145 L350,132 Z" />
+        <!-- Birleşik Krallık & İrlanda -->
+        <path class="land" fill="#f59e0b"
+          d="M342,102 L354,98 L358,115 L344,118 Z" />
+        <!-- Türkiye & Anadolu / Orta Doğu -->
+        <path id="map-TR" class="land" fill="#ff0055"
+          d="M428,146 L478,144 L495,165 L482,188 L452,185 L432,168 Z" />
+        <!-- Rusya & Kuzey Avrasya -->
+        <path id="map-RU" class="land" fill="#3b82f6"
+          d="M445,62 L525,48 L615,46 L705,58 L755,75 L738,108 L688,125 L625,132 L545,135 L482,142 L448,122 L442,88 Z" />
+        <!-- Afrika -->
+        <path id="map-AF" class="land" fill="#22c55e"
+          d="M358,158 L405,155 L442,168 L468,195 L482,225 L465,265 L448,308 L425,338 L405,332 L395,288 L385,248 L355,228 L345,192 Z" />
+        <!-- Madagaskar -->
+        <path class="land" fill="#22c55e"
+          d="M476,288 L486,285 L488,312 L476,315 Z" />
+        <!-- Asya (Hindistan, Çin, Güneydoğu Asya) -->
+        <path id="map-AS" class="land" fill="#fb923c"
+          d="M495,142 L565,136 L635,134 L685,152 L678,188 L645,215 L615,235 L588,215 L562,238 L542,222 L522,195 L492,175 Z" />
+        <!-- Japonya & Endonezya Adaları -->
+        <path class="land" fill="#fb923c"
+          d="M695,148 L708,142 L712,165 L696,172 Z M605,248 L648,252 L675,265 L635,268 L598,258 Z" />
+        <!-- Avustralya & Yeni Zelanda -->
+        <path id="map-OC" class="land" fill="#06b6d4"
+          d="M635,282 L688,276 L718,298 L712,335 L678,348 L642,338 L628,312 Z M732,345 L745,338 L748,358 L734,362 Z" />
+
+        <!-- Seçili Ülkenin Bayrak ve İsim Göstergesi -->
+        <g id="activePinGroup" transform="translate(455, 165)">
+          <circle r="16" fill="rgba(0,0,0,0.75)" stroke="#ffd700" stroke-width="2" />
+          <text id="mapFlagIcon" y="5" text-anchor="middle" font-size="16">🇹🇷</text>
+        </g>
+      </svg>
 
       <div class="controls-box">
         <div class="country-row">
@@ -250,12 +315,12 @@
     </div>
   </div>
 
-  <!-- 3. SEKME: TON MAĞAZA (DÜZELTİLMİŞ tonkeeper.com) -->
+  <!-- 3. SEKME: RESMİ TON CONNECT MAĞAZA -->
   <div id="tab-shop" class="tab">
     <div class="glass-card">
       <h3 style="margin:0 0 4px 0; color:var(--gold);">⚡ MEGA BOOST PACKS</h3>
       <p style="margin:0 0 12px 0; font-size:12px; color:#94a3b8;">
-        Tap any pack to open Tonkeeper / Telegram Wallet directly and boost your country!
+        Connect your TON Wallet (Tonkeeper / Telegram Wallet) above and send TON in 1 tap!
       </p>
 
       <div class="shop-item">
@@ -263,7 +328,7 @@
           <div style="font-weight:800; font-size:14px;">🚀 x2 Permanent Tap Power</div>
           <div style="font-size:11px; color:#94a3b8;">+5,000 Instant Country Points</div>
         </div>
-        <button class="ton-buy-btn" onclick="payTon(0.1)">0.1 TON</button>
+        <button class="ton-buy-btn" onclick="buyWithTonConnect(0.1, 5000, 2)">0.1 TON</button>
       </div>
 
       <div class="shop-item">
@@ -271,7 +336,7 @@
           <div style="font-weight:800; font-size:14px;">💣 Nuclear Strike Pack</div>
           <div style="font-size:11px; color:#94a3b8;">+30,000 Instant Country Points</div>
         </div>
-        <button class="ton-buy-btn" onclick="payTon(0.5)">0.5 TON</button>
+        <button class="ton-buy-btn" onclick="buyWithTonConnect(0.5, 30000, 5)">0.5 TON</button>
       </div>
 
       <div class="shop-item">
@@ -279,13 +344,7 @@
           <div style="font-weight:800; font-size:14px;">👑 Emperor Flag Shield</div>
           <div style="font-size:11px; color:#94a3b8;">+150,000 Points + VIP Badge</div>
         </div>
-        <button class="ton-buy-btn" onclick="payTon(2.0)">2.0 TON</button>
-      </div>
-
-      <div style="margin-top:10px; text-align:center;">
-        <button class="ton-buy-btn" style="width:100%; background:#1e293b; color:#00f3ff; border:1px solid #00f3ff;" onclick="verifyTonPayment()">
-          🔄 VERIFY TON PAYMENT
-        </button>
+        <button class="ton-buy-btn" onclick="buyWithTonConnect(2.0, 150000, 10)">2.0 TON</button>
       </div>
     </div>
   </div>
@@ -320,16 +379,8 @@
     const DB_URL = "https://" + "firebaseio.com" + "/flagwar_global";
     const MY_TON_WALLET = "UQD4i4t0mUG0Uy9aIvyeVwUiEV3I28iQiYBBuvM7caQ1xoNI";
     const BOT_USERNAME = "FlagWarGlobalbot";
+    const MANIFEST_URL = "https://" + "tuncay36-dotcom.github.io" + "/FlagWarGlobal/tonconnect-manifest.json";
 
-    const tg = window.Telegram && window.Telegram.WebApp;
-    if (tg) { tg.ready(); tg.expand(); }
-
-    const tgUser = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
-    const userId = (tgUser && tgUser.id) ? String(tgUser.id) : ("guest_" + Math.floor(Math.random() * 100000));
-    const startParam = (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) ? tg.initDataUnsafe.start_param : "";
-
-    // 193 BM ÜYESİ ÜLKE LİSTESİ (ISO KOD + İSİM + KITA KODU)
-    // Kıtalar: NA (K.Amerika), SA (G.Amerika), EU (Avrupa), TR (Türkiye/Orta Doğu), RU (Avrasya/Kuzey), AF (Afrika), AS (Asya), OC (Okyanusya)
     const NATIONS_RAW = [
       ["TR","Turkey","TR"],["US","United States","NA"],["BR","Brazil","SA"],["RU","Russia","RU"],["DE","Germany","EU"],
       ["IN","India","AS"],["IR","Iran","TR"],["GB","United Kingdom","EU"],["FR","France","EU"],["IT","Italy","EU"],
@@ -372,12 +423,17 @@
       ["MC","Monaco","EU"],["SM","San Marino","EU"],["LI","Liechtenstein","EU"]
     ];
 
-    const regionColors = {
-      TR: "#ff0055", NA: "#8b5cf6", SA: "#10b981", RU: "#3b82f6",
-      EU: "#f59e0b", AS: "#fb923c", AF: "#22c55e", OC: "#06b6d4"
+    const regionCoords = {
+      NA: { x: 145, y: 118, color: "#8b5cf6" },
+      SA: { x: 222, y: 285, color: "#10b981" },
+      EU: { x: 400, y: 112, color: "#f59e0b" },
+      TR: { x: 458, y: 164, color: "#ff0055" },
+      RU: { x: 585, y: 95,  color: "#3b82f6" },
+      AF: { x: 418, y: 235, color: "#22c55e" },
+      AS: { x: 595, y: 185, color: "#fb923c" },
+      OC: { x: 675, y: 312, color: "#06b6d4" }
     };
 
-    // ISO kodundan otomatik Emoji Bayrak üretici
     function codeToFlag(code) {
       return code.toUpperCase().replace(/./g, ch => String.fromCodePoint(127397 + ch.charCodeAt(0)));
     }
@@ -394,15 +450,13 @@
         label: `${flag} ${name}`,
         short: `${flag} ${code}`,
         region: reg,
-        color: regionColors[reg] || "#00f3ff"
+        color: (regionCoords[reg] && regionCoords[reg].color) || "#00f3ff"
       };
-      // İlk 10 ülkeye başlangıç puanı, diğerlerine 1.000 başlangıç puanı
       const baseScores = { TR: 42800, BR: 31400, RU: 28900, US: 24100, DE: 19500, IN: 18200, IR: 15600, AZ: 14200, UZ: 12100, GB: 11500 };
       globalPts[code] = baseScores[code] || Math.max(1000, 9500 - idx * 45);
       pendingDelta[code] = 0;
     });
 
-    // 193 Ülkeyi Dropdown Menüsüne Doldur
     const selectEl = document.getElementById("countrySelect");
     NATIONS_RAW.forEach(([code]) => {
       const opt = document.createElement("option");
@@ -411,6 +465,10 @@
       selectEl.appendChild(opt);
     });
 
+    let userId = "player_" + Math.floor(Math.random() * 100000);
+    let startParam = "";
+    let tonConnectUI = null;
+
     let userState = {
       score: 0,
       energy: 100,
@@ -418,78 +476,90 @@
       country: "TR",
       refCount: 0,
       refEarn: 0,
-      referredBy: null,
-      claimedTxs: [],
-      flashRegion: null
+      referredBy: null
     };
 
-    function drawSmoothPolygon(ctx, points, W, H) {
-      ctx.beginPath();
-      ctx.moveTo(points[0][0] * W, points[0][1] * H);
-      for (let i = 0; i < points.length; i++) {
-        const curr = points[i];
-        const next = points[(i + 1) % points.length];
-        const midX = ((curr[0] + next[0]) / 2) * W;
-        const midY = ((curr[1] + next[1]) / 2) * H;
-        ctx.quadraticCurveTo(curr[0] * W, curr[1] * H, midX, midY);
+    // Telegram & TON Connect SDK'ları yüklendikten sonra başlat
+    window.addEventListener("load", () => {
+      const tg = window.Telegram && window.Telegram.WebApp;
+      if (tg) {
+        tg.ready();
+        tg.expand();
+        if (tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.id) {
+          userId = String(tg.initDataUnsafe.user.id);
+        }
+        if (tg.initDataUnsafe && tg.initDataUnsafe.start_param) {
+          startParam = tg.initDataUnsafe.start_param;
+        }
       }
-      ctx.closePath();
+
+      try {
+        if (window.TON_CONNECT_UI) {
+          tonConnectUI = new TON_CONNECT_UI.TonConnectUI({
+            manifestUrl: MANIFEST_URL,
+            buttonRootId: "ton-connect-btn"
+          });
+        }
+      } catch (e) {}
+
+      initFirebase();
+    });
+
+    // RESMİ TON CONNECT İLE DOĞRUDAN CÜZDAN ÖDEMESİ (404 HATASI OLMAZ)
+    async function buyWithTonConnect(amountTon, bonusPts, multBoost) {
+      if (!tonConnectUI) {
+        alert("Please tap the Connect Wallet button at the top right first.");
+        return;
+      }
+      if (!tonConnectUI.connected) {
+        await tonConnectUI.openModal();
+        return;
+      }
+      const nanoTons = String(Math.floor(amountTon * 1000000000));
+      const transaction = {
+        validUntil: Math.floor(Date.now() / 1000) + 300,
+        messages: [
+          {
+            address: MY_TON_WALLET,
+            amount: nanoTons
+          }
+        ]
+      };
+      try {
+        await tonConnectUI.sendTransaction(transaction);
+        userState.score += bonusPts;
+        userState.multiplier = Math.max(userState.multiplier, multBoost);
+        globalPts[userState.country] += bonusPts;
+        pendingDelta[userState.country] += bonusPts;
+        await saveUserToDb();
+        renderUI();
+        alert("🎉 Payment confirmed! +" + bonusPts.toLocaleString() + " PTS added!");
+      } catch (err) {
+        alert("Transaction cancelled.");
+      }
     }
 
-    function drawWorldMap() {
-      const canvas = document.getElementById("worldMapCanvas");
-      if (!canvas) return;
-      const ctx = canvas.getContext("2d");
-      const rect = canvas.getBoundingClientRect();
-      canvas.width = rect.width || 330;
-      canvas.height = rect.height || 215;
+    function updateMapVisuals(flashReg) {
+      const meta = countryMeta[userState.country] || countryMeta.TR;
+      const activeReg = meta.region;
+      const coords = regionCoords[activeReg] || regionCoords.TR;
 
-      const W = canvas.width;
-      const H = canvas.height;
-      ctx.clearRect(0, 0, W, H);
-
-      const selMeta = countryMeta[userState.country] || countryMeta.TR;
-      const activeReg = selMeta.region;
-
-      const continents = [
-        { reg: "NA", fx: 0.17, fy: 0.30, poly: [[0.03,0.14],[0.16,0.09],[0.28,0.14],[0.31,0.26],[0.25,0.40],[0.19,0.52],[0.13,0.44],[0.07,0.33],[0.02,0.22]] },
-        { reg: "EU", fx: 0.36, fy: 0.11, poly: [[0.32,0.06],[0.40,0.05],[0.42,0.13],[0.35,0.16]] },
-        { reg: "SA", fx: 0.28, fy: 0.73, poly: [[0.21,0.55],[0.30,0.54],[0.37,0.66],[0.34,0.82],[0.28,0.95],[0.24,0.92],[0.23,0.75],[0.19,0.62]] },
-        { reg: "EU", fx: 0.49, fy: 0.23, poly: [[0.43,0.14],[0.52,0.11],[0.57,0.17],[0.56,0.30],[0.49,0.35],[0.43,0.33],[0.42,0.23]] },
-        { reg: "TR", fx: 0.57, fy: 0.40, poly: [[0.51,0.35],[0.63,0.34],[0.65,0.45],[0.58,0.51],[0.51,0.45]] },
-        { reg: "RU", fx: 0.75, fy: 0.21, poly: [[0.57,0.10],[0.76,0.08],[0.94,0.13],[0.96,0.26],[0.86,0.34],[0.66,0.33],[0.57,0.26]] },
-        { reg: "AF", fx: 0.50, fy: 0.65, poly: [[0.43,0.38],[0.51,0.41],[0.59,0.54],[0.56,0.76],[0.51,0.87],[0.47,0.82],[0.45,0.62],[0.40,0.49]] },
-        { reg: "AS", fx: 0.75, fy: 0.49, poly: [[0.65,0.35],[0.85,0.35],[0.89,0.50],[0.81,0.62],[0.74,0.65],[0.68,0.57],[0.64,0.45]] },
-        { reg: "OC", fx: 0.85, fy: 0.80, poly: [[0.77,0.70],[0.88,0.68],[0.94,0.78],[0.91,0.89],[0.81,0.90],[0.76,0.81]] }
-      ];
-
-      continents.forEach(c => {
-        const baseColor = regionColors[c.reg] || "#00f3ff";
-        const isFlashing = userState.flashRegion === c.reg;
-        const isSel = activeReg === c.reg;
-
-        ctx.save();
-        drawSmoothPolygon(ctx, c.poly, W, H);
-        ctx.shadowColor = isFlashing ? "#ffffff" : baseColor;
-        ctx.shadowBlur = isFlashing ? 26 : (isSel ? 18 : 8);
-        ctx.fillStyle = isFlashing ? "#ffffff" : baseColor;
-        ctx.globalAlpha = isFlashing ? 0.95 : (isSel ? 0.88 : 0.62);
-        ctx.fill();
-
-        ctx.globalAlpha = 0.9;
-        ctx.lineWidth = isSel ? 2.2 : 1.1;
-        ctx.strokeStyle = isSel ? "#ffd700" : "rgba(255,255,255,0.7)";
-        ctx.stroke();
-        ctx.restore();
-
-        // Seçili ülkenin bayrağını kendi kıtasının merkezinde göster
-        if (isSel && c.fy > 0.15) {
-          ctx.font = "18px sans-serif";
-          ctx.textAlign = "center";
-          ctx.textBaseline = "middle";
-          ctx.fillText(selMeta.flag, c.fx * W, c.fy * H);
+      ["NA", "SA", "EU", "TR", "RU", "AF", "AS", "OC"].forEach(r => {
+        const el = document.getElementById("map-" + r);
+        if (!el) return;
+        el.classList.toggle("selected-reg", r === activeReg);
+        if (flashReg && r === flashReg) {
+          el.classList.add("flash-hit");
+          setTimeout(() => el.classList.remove("flash-hit"), 150);
         }
       });
+
+      const pin = document.getElementById("activePinGroup");
+      const flagTxt = document.getElementById("mapFlagIcon");
+      if (pin && flagTxt) {
+        pin.setAttribute("transform", `translate(${coords.x}, ${coords.y})`);
+        flagTxt.textContent = meta.flag;
+      }
     }
 
     const feedMessages = [
@@ -516,7 +586,7 @@
     const fCtx = fxCanvas.getContext("2d");
     let sparks = [];
     function resizeFx() { fxCanvas.width = window.innerWidth; fxCanvas.height = window.innerHeight; }
-    window.addEventListener("resize", () => { resizeFx(); drawWorldMap(); });
+    window.addEventListener("resize", resizeFx);
     resizeFx();
 
     function burst(x, y, color) {
@@ -557,74 +627,12 @@
       userState.score += gain;
       globalPts[userState.country] = (globalPts[userState.country] || 0) + gain;
       pendingDelta[userState.country] = (pendingDelta[userState.country] || 0) + gain;
-      userState.flashRegion = meta.region;
 
+      const tg = window.Telegram && window.Telegram.WebApp;
       if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred("light");
       burst(e.clientX || 180, e.clientY || 420, meta.color);
       floatLabel(e.clientX || 180, e.clientY || 400, "+" + gain);
-      renderUI();
-
-      setTimeout(() => {
-        userState.flashRegion = null;
-        drawWorldMap();
-      }, 160);
-    }
-
-    // DÜZELTİLMİŞ EVRENSEL TONKEEPER ÖDEME BAĞLANTISI (tonkeeper.com)
-    function payTon(amountTon) {
-      const nano = Math.floor(amountTon * 1000000000);
-      const payUrl = "https://" + "tonkeeper.com" + "/transfer/" + MY_TON_WALLET + "?amount=" + nano + "&text=FW_" + userId;
-
-      if (tg && tg.openLink) {
-        tg.openLink(payUrl);
-      } else {
-        window.open(payUrl, "_blank");
-      }
-    }
-
-    async function verifyTonPayment() {
-      try {
-        const apiUrl = "https://" + "tonapi.io" + "/v2/blockchain/accounts/" + MY_TON_WALLET + "/transactions?limit=15";
-        const res = await fetch(apiUrl);
-        const data = await res.json();
-        const txs = data.transactions || [];
-        const tag = "FW_" + userId;
-        let credited = false;
-
-        for (const tx of txs) {
-          const hash = tx.hash;
-          const inMsg = tx.in_msg;
-          if (!inMsg || !inMsg.value) continue;
-          const comment = (inMsg.decoded_body && inMsg.decoded_body.text) ? inMsg.decoded_body.text : "";
-          if (comment === tag && !(userState.claimedTxs || []).includes(hash)) {
-            const tonPaid = Number(inMsg.value) / 1000000000;
-            let pts = 5000, mult = 2;
-            if (tonPaid >= 1.9) { pts = 150000; mult = 10; }
-            else if (tonPaid >= 0.45) { pts = 30000; mult = 5; }
-
-            userState.claimedTxs = [...(userState.claimedTxs || []), hash];
-            userState.score += pts;
-            userState.multiplier = Math.max(userState.multiplier, mult);
-            globalPts[userState.country] += pts;
-            pendingDelta[userState.country] += pts;
-            credited = true;
-            await saveUserToDb();
-            renderUI();
-            alert("🎉 Verified! +" + pts.toLocaleString() + " PTS added!");
-            break;
-          }
-        }
-        if (!credited) {
-          alert("No new confirmed TON transaction found yet. Wait 15 seconds after sending and tap Verify again.");
-        }
-      } catch (e) {
-        alert("Verification network busy, try again in 10 seconds.");
-      }
-    }
-
-    function copyWallet() {
-      navigator.clipboard.writeText(MY_TON_WALLET);
-      alert("💎 TON Wallet Copied:\n" + MY_TON_WALLET);
+      renderUI(meta.region);
     }
 
     function changeCountry() {
@@ -663,11 +671,10 @@
       document.querySelectorAll(".dock-btn").forEach(b => b.classList.remove("active"));
       document.getElementById("tab-" + name).classList.add("active");
       btn.classList.add("active");
-      if (name === "arena") setTimeout(drawWorldMap, 50);
       if (name === "rank") renderRankList();
     }
 
-    function renderUI() {
+    function renderUI(flashReg) {
       document.getElementById("userScore").innerText = userState.score.toLocaleString();
       document.getElementById("energyVal").innerText = userState.energy;
       document.getElementById("powerPct").innerText = userState.energy + "%";
@@ -690,7 +697,7 @@
         </div>
       `).join("");
 
-      drawWorldMap();
+      updateMapVisuals(flashReg);
     }
 
     async function initFirebase() {
@@ -792,7 +799,7 @@
       } catch (e) {}
     }, 3000);
 
-    initFirebase();
+    renderUI();
   </script>
 </body>
 </html>
