@@ -19,7 +19,7 @@ body{margin:0;padding:10px 10px 80px;background:#030612;color:#fff;font-family:s
 .t-card.one{border-color:#ffd700;background:linear-gradient(180deg,rgba(255,215,0,.22),rgba(15,23,55,.9))}
 .arena{position:relative;border-radius:22px;border:1.5px solid rgba(0,243,255,.45);background:#050b1f;overflow:hidden;box-shadow:0 0 30px rgba(0,243,255,.15);margin-bottom:10px}
 .map-wrap{position:relative;width:100%;height:215px;background:#040a1d;overflow:hidden}
-.map-img{width:100%;height:100%;object-fit:fill;display:block}
+.map-svg{width:100%;height:100%;display:block}
 .radar-grid{position:absolute;inset:0;background-image:linear-gradient(to right,rgba(0,243,255,.12) 1px,transparent 1px),linear-gradient(to bottom,rgba(0,243,255,.12) 1px,transparent 1px);background-size:20px 20px;pointer-events:none}
 .target-pin{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;transition:all .35s ease;z-index:10}
 .pulse-ring{width:44px;height:44px;border-radius:50%;border:2px solid #ffd700;background:rgba(255,0,85,.4);box-shadow:0 0 22px #ff0055;display:flex;align-items:center;justify-content:center;font-size:22px;animation:ping 1.2s infinite}
@@ -55,7 +55,21 @@ select{flex:1;background:#0a122e;color:#fff;border:1px solid #00f3ff;padding:9px
   <div class="top3" id="top3"></div>
   <div class="arena">
     <div class="map-wrap">
-      <img src="map.svg" class="map-img" alt="Map"/>
+      <!-- DOĞRUDAN GÖMÜLÜ DÜNYA HARİTASI (KESİN YÜKLENİR) -->
+      <svg class="map-svg" viewBox="0 0 1000 500" preserveAspectRatio="none">
+        <rect width="1000" height="500" fill="#040b1e"/>
+        <g fill="#0e3b70" stroke="#00f3ff" stroke-width="1.6">
+          <path d="M55,95 L135,65 L235,60 L295,95 L265,155 L215,215 L175,260 L145,215 L105,155 Z"/>
+          <path d="M305,40 L385,32 L405,72 L365,105 L315,95 Z"/>
+          <path d="M215,270 L285,268 L345,325 L315,415 L265,475 L235,465 L225,365 Z"/>
+          <path d="M445,145 L495,85 L545,75 L565,135 L545,185 L485,190 L445,175 Z"/>
+          <path d="M535,185 L615,182 L635,215 L595,235 L540,215 Z"/>
+          <path d="M565,80 L765,65 L935,90 L915,165 L785,175 L635,180 L565,155 Z"/>
+          <path d="M450,200 L535,205 L595,255 L575,375 L525,435 L485,365 L440,265 Z"/>
+          <path d="M625,180 L835,175 L865,265 L775,315 L705,325 L655,265 Z"/>
+          <path d="M785,355 L895,350 L925,415 L855,445 L780,415 Z"/>
+        </g>
+      </svg>
       <div class="radar-grid"></div>
       <div class="target-pin" id="pin" style="left:57%;top:41%"><div class="pulse-ring" id="pFlag">🇹🇷</div></div>
     </div>
@@ -169,7 +183,15 @@ let uid="u_"+Math.floor(Math.random()*1e6),tc=null,st={score:0,energy:100,mult:1
 window.addEventListener("load",()=>{
   const tg=window.Telegram&&window.Telegram.WebApp;
   if(tg){tg.ready();tg.expand();if(tg.initDataUnsafe?.user?.id)uid=String(tg.initDataUnsafe.user.id);}
-  try{if(window.TON_CONNECT_UI)tc=new TON_CONNECT_UI.TonConnectUI({manifestUrl:MANIFEST,buttonRootId:"ton-btn"});}catch(e){}
+  try{
+    if(window.TON_CONNECT_UI){
+      tc=new TON_CONNECT_UI.TonConnectUI({
+        manifestUrl:MANIFEST,
+        buttonRootId:"ton-btn",
+        uiOptions:{twaReturnUrl:"https://"+"t.me"+"/"+BOT+"/app"}
+      });
+    }
+  }catch(e){}
   sync();
 });
 
@@ -190,11 +212,11 @@ async function buy(ton,bonus,m){
   const statusEl=document.getElementById("payStatus");
   if(!tc){statusEl.innerText="⚠️ TON Connect yükleniyor, sayfayı yenileyin.";return;}
   if(!tc.connected){
-    statusEl.innerText="⏳ Cüzdan seçme ekranı açılıyor (Tonkeeper seçin)...";
+    statusEl.innerText="⏳ Cüzdan bağlayın...";
     await tc.openModal();
     return;
   }
-  statusEl.innerText="⏳ Cüzdan uygulamanızdan "+ton+" TON onayını verin...";
+  statusEl.innerText="⏳ Cüzdanınızda "+ton+" TON (ve ağ ücreti) olduğundan emin olup onaylayın...";
   try{
     await tc.sendTransaction({
       validUntil:Math.floor(Date.now()/1e3)+300,
@@ -204,7 +226,7 @@ async function buy(ton,bonus,m){
     await saveU();ui();
     statusEl.innerText="✅ Ödeme onaylandı! +"+bonus.toLocaleString()+" PTS eklendi!";
   }catch(e){
-    statusEl.innerText="❌ İşlem iptal edildi veya cüzdanda bakiye yetersiz.";
+    statusEl.innerText="❌ İşlem tamamlanmadı (Yetersiz TON bakiyesi veya iptal).";
   }
 }
 
