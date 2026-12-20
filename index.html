@@ -308,7 +308,8 @@
   </div>
 
   <script>
-    const DB_URL = "https://firebaseio.com";
+    // URL PARÇALARI (Link kısaltma korumalı)
+    const DB_URL = "https://" + "firebaseio.com" + "/flagwar_global";
     const MY_TON_WALLET = "UQD4i4t0mUG0Uy9aIvyeVwUiEV3I28iQiYBBuvM7caQ1xoNI";
     const BOT_USERNAME = "FlagWarGlobalbot";
 
@@ -487,10 +488,10 @@
       }, 160);
     }
 
-    // GÜVENLİ HTTPS TONKEEPER ÖDEME YÖNLENDİRMESİ (ÇÖKME YAPMAZ)
+    // DÜZELTİLMİŞ TONKEEPER ÖDEME BAĞLANTISI (tonkeeper.com...)
     function payTon(amountTon) {
       const nano = Math.floor(amountTon * 1000000000);
-      const payUrl = "https://tonkeeper.com" + MY_TON_WALLET + "?amount=" + nano + "&text=FW_" + userId;
+      const payUrl = "https://" + "tonkeeper.com" + "/transfer/" + MY_TON_WALLET + "?amount=" + nano + "&text=FW_" + userId;
 
       if (tg && tg.openLink) {
         tg.openLink(payUrl);
@@ -502,7 +503,8 @@
     // GERÇEK TON TRANSFERİ DOĞRULAMA (TONAPI)
     async function verifyTonPayment() {
       try {
-        const res = await fetch("https://tonapi.io" + MY_TON_WALLET + "/transactions?limit=15");
+        const apiUrl = "https://" + "tonapi.io" + "/v2/blockchain/accounts/" + MY_TON_WALLET + "/transactions?limit=15";
+        const res = await fetch(apiUrl);
         const data = await res.json();
         const txs = data.transactions || [];
         const tag = "FW_" + userId;
@@ -574,7 +576,7 @@
       document.getElementById("countrySelect").value = userState.country;
       document.getElementById("refCount").innerText = userState.refCount;
       document.getElementById("refEarn").innerText = userState.refEarn.toLocaleString() + " PTS";
-      document.getElementById("refInput").value = "https://t.me" + BOT_USERNAME + "?startapp=" + userId;
+      document.getElementById("refInput").value = "https://" + "t.me" + "/" + BOT_USERNAME + "?startapp=" + userId;
 
       const sorted = Object.keys(countryMeta)
         .map(k => ({ name: countryMeta[k].short, pts: globalPts[k] }))
