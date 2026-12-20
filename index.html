@@ -312,7 +312,7 @@
     }
     const numericId = appState.userId.replace("u_", "");
     document.getElementById("tonMemoVal").textContent = "FW_" + numericId;
-    document.getElementById("inviteUrlVal").textContent = `https://t.me{appState.userId}`;
+    document.getElementById("inviteUrlVal").textContent = "https://t.me" + appState.userId;
   }
 
   const canvas = document.getElementById("planetCanvas");
@@ -711,7 +711,7 @@
               <div style="font-size:10px;color:var(--text-muted);">${u.uid} • ${u.nation}</div>
             </div>
           </div>
-          <span class="rank-pts">${badge}</span>
+          <span class="score-val">${badge}</span>
         </div>
       `;
     }).join("");
