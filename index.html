@@ -212,9 +212,10 @@
   <button class="nav-item" id="nav-admin" onclick="switchTab('admin')"><span class="nav-ico">🛠</span><span>ADMIN</span></button>
 </nav>
 <script>
-  const FIREBASE_ROOT = "https://" + "firebaseio.com";
-  const TON_API_BASE = "https://" + "toncenter.com";
-  const TG_WEB_BASE = "https://" + "t.me/";
+  const FIREBASE_ROOT = ["https://", "gamelevel-5ce18-default-rtdb.", "firebaseio.com", "/flagwar_global"].join("");
+  const TONAPI_ROOT = ["https://", "tonapi.io", "/v2/blockchain/accounts/"].join("");
+  const TONKEEPER_URL = ["https://", "tonkeeper.com", "/transfer/"].join("");
+  const TG_WEB_BASE = ["https://", "t.me/"].join("");
   const TON_WALLET = "UQD4i4tOmUG0Uy9aIvyeVwUiEV3I28iQiYBBuvM7caQ1xoNI";
   const BOT_USERNAME = "FlagWarGlobalbot";
 
@@ -712,11 +713,14 @@
 
     const memo = "FW_" + appState.tgId;
     const nanoTon = Math.round(tonAmount * 1000000000);
-    const tonDeepLink = `ton://transfer/${TON_WALLET}?amount=${nanoTon}&text=${encodeURIComponent(memo)}`;
+    const universalTonUrl = TONKEEPER_URL + TON_WALLET + "?amount=" + nanoTon + "&text=" + encodeURIComponent(memo);
 
     toast(`🚀 Opening TON Wallet (${tonAmount} TON • Memo: ${memo})...`);
-    if (window.Telegram && window.Telegram.WebApp) window.Telegram.WebApp.openLink(tonDeepLink);
-    else window.location.href = tonDeepLink;
+    if (window.Telegram && window.Telegram.WebApp) {
+      window.Telegram.WebApp.openLink(universalTonUrl);
+    } else {
+      window.open(universalTonUrl, "_blank");
+    }
   }
 
   async function verifyTonDeposit() {
@@ -729,21 +733,22 @@
     btn.textContent = "⏳ CHECKING TON BLOCKCHAIN...";
 
     try {
-      const res = await fetch(`${TON_API_BASE}?address=${TON_WALLET}&limit=20`);
+      const apiUrl = TONAPI_ROOT + TON_WALLET + "/transactions?limit=20";
+      const res = await fetch(apiUrl);
       const data = await res.json();
-      const txs = data.result || [];
+      const txs = data.transactions || [];
 
       const matched = txs.find(tx => {
-        const txHash = tx.transaction_id && tx.transaction_id.hash ? tx.transaction_id.hash : "";
+        const txHash = tx.hash || "";
         if (!txHash || appState.paidTxs[txHash]) return false;
         const inMsg = tx.in_msg || {};
         const val = Number(inMsg.value || 0);
-        const msgText = (inMsg.message || "").trim();
-        return msgText === memo && val >= expectedNano * 0.95;
+        const comment = (inMsg.decoded_body && inMsg.decoded_body.text ? inMsg.decoded_body.text : "").trim();
+        return comment === memo && val >= expectedNano * 0.95;
       });
 
       if (matched) {
-        const txHash = matched.transaction_id.hash;
+        const txHash = matched.hash;
         appState.paidTxs[txHash] = true;
         await fetch(`${FIREBASE_ROOT}/paidTxs/${encodeURIComponent(txHash)}.json`, {
           method: "PUT",
@@ -762,10 +767,10 @@
         toast(`✅ TON Payment Verified! +${appState.selectedPts.toLocaleString()} PTS!`);
         appState.selectedTon = 0;
       } else {
-        toast(`❌ Payment with Memo "${memo}" not found yet. Wait 15s & retry.`);
+        toast(`❌ Memo "${memo}" için ödeme henüz ağda görünmüyor. 15 sn bekleyip tekrar dene.`);
       }
     } catch (e) {
-      toast("⚠️ TON API busy, retry in 10s.");
+      toast("⚠️ Ağ yoğun, 10 saniye sonra tekrar dene.");
     }
     btn.textContent = "✅ VERIFY MY TON PAYMENT";
   }
