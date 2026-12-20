@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>FLAG WAR - Global Arena</title>
+  <script src="https://telegram.org"></script>
+  <script src="https://unpkg.com"></script>
+  <style>
+    @import url('https://googleapis.com');
+
+    :root {
+      --bg: #050816;
+      --glass: rgba(16, 23, 52, 0.78);
+      --border: rgba(0, 243, 255, 0.28);
+      --cyan: #00f3ff;
+      --gold: #ffd700;
+      --pink: #ff0055;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+    body {
+      margin: 0; padding: 12px;
+      background: radial-gradient(circle at 50% 0%, #161b40 0%, #070b1e 60%, #03050e 100%);
+      color: #fff; font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100vh; padding-bottom: 85px; overflow-x: hidden;
+    }
+
+    #fxCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 60; }
+
+    .top-hud {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      background: var(--glass); backdrop-filter: blur(12px);
+      border: 1px solid var(--border); padding: 8px 12px; border-radius: 16px;
+      margin-bottom: 10px;
+    }
+    .score-pill {
+      background: rgba(255, 215, 0, 0.14); border: 1px solid rgba(255, 215, 0, 0.45);
+      padding: 6px 10px; border-radius: 12px; font-family: 'Orbitron', sans-serif;
+      font-weight: 800; font-size: 13px; color: var(--gold); white-space: nowrap;
+    }
+
+    .leader-strip { display: flex; gap: 6px; margin-bottom: 10px; }
+    .leader-item {
+      flex: 1; background: var(--glass); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px; padding: 6px 8px; text-align: center; font-size: 11px;
+    }
+    .leader-item.top1 { border-color: var(--gold); box-shadow: 0 0 12px rgba(255, 215, 0, 0.2); }
+
+    .arena-card {
+      background: linear-gradient(180deg, rgba(20, 30, 68, 0.85), rgba(8, 12, 30, 0.95));
+      border: 1.5px solid var(--border); border-radius: 22px; padding: 14px;
+      text-align: center; box-shadow: 0 0 30px rgba(0, 243, 255, 0.12);
+      margin-bottom: 12px;
+    }
+    #worldMapCanvas {
+      width: 100%; height: 185px; border-radius: 14px;
+      background: #040714; border: 1px solid rgba(0, 243, 255, 0.2);
+      margin-bottom: 10px; display: block;
+    }
+
+    .country-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 10px; gap: 8px;
+    }
+    select {
+      flex: 1; background: #090e26; color: #fff; border: 1px solid var(--cyan);
+      padding: 8px 10px; border-radius: 12px; font-weight: 700; font-size: 13px; outline: none;
+    }
+
+    .energy-track {
+      height: 9px; background: #060918; border-radius: 99px; overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.1); margin-bottom: 12px;
+    }
+    .energy-fill {
+      height: 100%; width: 100%;
+      background: linear-gradient(90deg, var(--pink), var(--cyan));
+      box-shadow: 0 0 10px var(--cyan); transition: width 0.2s;
+    }
+
+    .action-row { display: flex; gap: 8px; }
+    .attack-btn {
+      flex: 2; padding: 15px 10px; border: none; border-radius: 16px;
+      background: linear-gradient(135deg, #ff0055 0%, #ff6b00 100%);
+      color: #fff; font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 14px;
+      box-shadow: 0 5px 0 #7f1d1d, 0 8px 20px rgba(255, 0, 85, 0.45);
+      cursor: pointer; transition: transform 0.08s;
+    }
+    .attack-btn:active { transform: translateY(3px); }
+
+    .boost-btn {
+      flex: 1; padding: 12px 8px; border: none; border-radius: 16px;
+      background: linear-gradient(135deg, #ffd700 0%, #f59e0b 100%);
+      color: #1a0f00; font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 12px;
+      box-shadow: 0 5px 0 #78350f, 0 8px 20px rgba(255, 215, 0, 0.35);
+      cursor: pointer;
+    }
+
+    .glass-card {
+      background: var(--glass); backdrop-filter: blur(12px);
+      border: 1px solid var(--border); border-radius: 18px; padding: 14px; margin-bottom: 10px;
+    }
+    .shop-item {
+      display: flex; justify-content: space-between; align-items: center;
+      background: rgba(6, 10, 28, 0.85); border: 1px solid rgba(255, 215, 0, 0.25);
+      padding: 12px; border-radius: 14px; margin-bottom: 8px;
+    }
+    .ton-buy-btn {
+      background: linear-gradient(135deg, #0098ea, #00f3ff);
+      color: #030712; border: none; padding: 9px 14px; border-radius: 10px;
+      font-family: 'Orbitron', sans-serif; font-weight: 800; font-size: 12px; cursor: pointer;
+    }
+
+    .bottom-dock {
+      position: fixed; bottom: 10px; left: 12px; right: 12px;
+      background: rgba(12, 18, 42, 0.92); backdrop-filter: blur(16px);
+      border: 1px solid var(--border); border-radius: 20px;
+      display: flex; padding: 6px; z-index: 40;
+    }
+    .dock-btn {
+      flex: 1; background: transparent; border: none; color: #94a3b8;
+      padding: 9px 4px; border-radius: 14px; font-weight: 700; font-size: 12px; cursor: pointer;
+    }
+    .dock-btn.active { background: rgba(0, 243, 255, 0.18); color: var(--cyan); }
+    .tab { display: none; }
+    .tab.active { display: block; }
+
+    .float-txt {
+      position: fixed; font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 20px;
+      color: var(--gold); text-shadow: 0 0 10px rgba(255,215,0,0.8);
+      pointer-events: none; z-index: 70; animation: flyUp 0.9s ease-out forwards;
+    }
+    @keyframes flyUp {
+      0% { opacity: 1; transform: translateY(0) scale(0.9); }
+      100% { opacity: 0; transform: translateY(-75px) scale(1.2); }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="fxCanvas"></canvas>
+
+  <div class="top-hud">
+    <div class="score-pill">⚡ <span id="userScore">0</span> PTS</div>
+    <div id="ton-connect-btn"></div>
+  </div>
+
+  <!-- 1. SEKME: KÜRESEL ARENA -->
+  <div id="tab-arena" class="tab active">
+    <div class="leader-strip" id="leaderStrip"></div>
+
+    <div class="arena-card">
+      <canvas id="worldMapCanvas"></canvas>
+
+      <div class="country-bar">
+        <select id="countrySelect" onchange="changeCountry()">
+          <option value="TR">🇹🇷 TURKEY</option>
+          <option value="BR">🇧🇷 BRAZIL</option>
+          <option value="RU">🇷🇺 RUSSIA</option>
+          <option value="US">🇺🇸 USA</option>
+          <option value="DE">🇩🇪 GERMANY</option>
+          <option value="IN">🇮🇳 INDIA</option>
+          <option value="IR">🇮🇷 IRAN</option>
+        </select>
+        <div style="font-size:12px; font-weight:800; color:var(--cyan);">
+          ⚡ <span id="energyVal">100</span>/100
+        </div>
+      </div>
+
+      <div class="energy-track">
+        <div class="energy-fill" id="energyFill"></div>
+      </div>
+
+      <div class="action-row">
+        <button class="attack-btn" onclick="attackTap(event)">⚔️ ATTACK (<span id="tapPower">+10</span>)</button>
+        <button class="boost-btn" onclick="switchTab('shop', document.getElementById('navShop'))">⚡ x10 BOOST</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. SEKME: TON MAĞAZA -->
+  <div id="tab-shop" class="tab">
+    <div class="glass-card">
+      <h3 style="margin:0 0 4px 0; font-family:'Orbitron', sans-serif; color:var(--gold);">⚡ MEGA BOOST PACKS</h3>
+      <p style="margin:0 0 12px 0; font-size:12px; color:#94a3b8;">
+        Send TON directly to boost your country to #1 on the Global Leaderboard!
+      </p>
+
+      <div class="shop-item">
+        <div>
+          <div style="font-weight:800; font-size:14px;">🚀 x2 Permanent Tap Power</div>
+          <div style="font-size:11px; color:#94a3b8;">+5,000 Instant Country Points</div>
+        </div>
+        <button class="ton-buy-btn" onclick="buyWithTon(0.1, 5000, 2)">0.1 TON</button>
+      </div>
+
+      <div class="shop-item">
+        <div>
+          <div style="font-weight:800; font-size:14px;">💣 Nuclear Strike Pack</div>
+          <div style="font-size:11px; color:#94a3b8;">+30,000 Instant Country Points</div>
+        </div>
+        <button class="ton-buy-btn" onclick="buyWithTon(0.5, 30000, 5)">0.5 TON</button>
+      </div>
+
+      <div class="shop-item">
+        <div>
+          <div style="font-weight:800; font-size:14px;">👑 Emperor Flag Shield</div>
+          <div style="font-size:11px; color:#94a3b8;">+150,000 Points + VIP Badge</div>
+        </div>
+        <button class="ton-buy-btn" onclick="buyWithTon(2.0, 150000, 10)">2.0 TON</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. SEKME: DAVET (SQUAD) -->
+  <div id="tab-squad" class="tab">
+    <div class="glass-card" style="text-align:center;">
+      <h3 style="margin:0 0 6px 0; font-family:'Orbitron', sans-serif; color:var(--cyan);">🚀 CALL YOUR SQUAD</h3>
+      <p style="margin:0 0 12px 0; font-size:12px; color:#cbd5e1;">
+        Share your invite link in groups! Earn <b>+1,000 PTS</b> per friend + 10% Level-2 commission.
+      </p>
+      <div style="display:flex; gap:8px;">
+        <input type="text" id="refInput" readonly style="flex:1; background:#060a1c; border:1px solid var(--cyan); color:#fff; padding:10px; border-radius:10px; font-size:12px;" />
+        <button class="ton-buy-btn" onclick="copyRef()">COPY</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ALT MENÜ -->
+  <div class="bottom-dock">
+    <button class="dock-btn active" onclick="switchTab('arena', this)">🌍 ARENA</button>
+    <button class="dock-btn" id="navShop" onclick="switchTab('shop', this)">⚡ BOOST</button>
+    <button class="dock-btn" onclick="switchTab('squad', this)">🚀 SQUAD</button>
+  </div>
+
+  <script>
+    const MY_TON_WALLET = "UQD4i4t0mUG0Uy9aIvyeVwUiEV3I28iQiYBBuvM7caQ1xoNI";
+    const BOT_USERNAME = "FlagWarGlobalbot";
+    const MANIFEST_URL = window.location.origin + window.location.pathname.replace(/\/[^/]*$/, "/") + "tonconnect-manifest.json";
+
+    const tg = window.Telegram?.WebApp;
+    if (tg) { tg.ready(); tg.expand(); tg.setHeaderColor("#050816"); }
+
+    const tgUser = tg?.initDataUnsafe?.user;
+    const userId = tgUser?.id ? String(tgUser.id) : "player_1";
+
+    const tonConnectUI = new TON_CONNECT_UI.TonConnectUI({
+      manifestUrl: MANIFEST_URL,
+      buttonRootId: "ton-connect-btn"
+    });
+
+    const storeKey = "flagwar_" + userId;
+    let state = JSON.parse(localStorage.getItem(storeKey)) || {
+      score: 0,
+      energy: 100,
+      multiplier: 1,
+      country: "TR",
+      countries: {
+        TR: { name: "🇹🇷 TR", pts: 42800, color: "#ff0055" },
+        BR: { name: "🇧🇷 BR", pts: 31400, color: "#10b981" },
+        RU: { name: "🇷🇺 RU", pts: 28900, color: "#3b82f6" },
+        US: { name: "🇺🇸 US", pts: 24100, color: "#8b5cf6" },
+        DE: { name: "🇩🇪 DE", pts: 19500, color: "#f59e0b" },
+        IN: { name: "🇮🇳 IN", pts: 18200, color: "#fb923c" },
+        IR: { name: "🇮🇷 IR", pts: 15600, color: "#22c55e" }
+      }
+    };
+
+    function save() {
+      localStorage.setItem(storeKey, JSON.stringify(state));
+      renderUI();
+    }
+
+    setInterval(() => {
+      if (state.energy < 100) {
+        state.energy = Math.min(100, state.energy + 2);
+        save();
+      }
+    }, 1000);
+
+    const mapCanvas = document.getElementById("worldMapCanvas");
+    const mCtx = mapCanvas.getContext("2d");
+    function drawHexArena() {
+      mapCanvas.width = mapCanvas.offsetWidth;
+      mapCanvas.height = mapCanvas.offsetHeight;
+      mCtx.clearRect(0, 0, mapCanvas.width, mapCanvas.height);
+
+      const cols = 16, rows = 8;
+      const w = mapCanvas.width / cols;
+      const h = mapCanvas.height / rows;
+      const sorted = Object.values(state.countries).sort((a, b) => b.pts - a.pts);
+      const totalPts = sorted.reduce((s, c) => s + c.pts, 0) || 1;
+
+      let idx = 0;
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const ratio = idx / (cols * rows);
+          let acc = 0, chosen = sorted[0];
+          for (const item of sorted) {
+            acc += item.pts / totalPts;
+            if (ratio <= acc) { chosen = item; break; }
+          }
+          mCtx.fillStyle = chosen.color;
+          mCtx.globalAlpha = 0.78;
+          mCtx.beginPath();
+          mCtx.roundRect(c * w + 2, r * h + 2, w - 4, h - 4, 4);
+          mCtx.fill();
+          idx++;
+        }
+      }
+      mCtx.globalAlpha = 1;
+    }
+
+    const fxCanvas = document.getElementById("fxCanvas");
+    const fCtx = fxCanvas.getContext("2d");
+    let sparks = [];
+    function resizeFx() { fxCanvas.width = window.innerWidth; fxCanvas.height = window.innerHeight; }
+    window.addEventListener("resize", () => { resizeFx(); drawHexArena(); });
+    resizeFx();
+
+    function burst(x, y, color) {
+      for (let i = 0; i < 18; i++) {
+        const a = Math.random() * Math.PI * 2;
+        const s = 2 + Math.random() * 4;
+        sparks.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 1, color });
+      }
+    }
+    function animFx() {
+      fCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+      sparks.forEach((p, i) => {
+        p.x += p.vx; p.y += p.vy; p.life -= 0.03;
+        fCtx.globalAlpha = Math.max(0, p.life);
+        fCtx.fillStyle = p.color;
+        fCtx.beginPath(); fCtx.arc(p.x, p.y, 3.5, 0, Math.PI * 2); fCtx.fill();
+        if (p.life <= 0) sparks.splice(i, 1);
+      });
+      requestAnimationFrame(animFx);
+    }
+    animFx();
+
+    function floatLabel(x, y, txt) {
+      const d = document.createElement("div");
+      d.className = "float-txt";
+      d.innerText = txt;
+      d.style.left = (x - 25) + "px";
+      d.style.top = (y - 20) + "px";
+      document.body.appendChild(d);
+      setTimeout(() => d.remove(), 900);
+    }
+
+    function attackTap(e) {
+      if (state.energy < 5) return;
+      const gain = 10 * state.multiplier;
+      state.energy -= 5;
+      state.score += gain;
+      state.countries[state.country].pts += gain;
+
+      if (tg?.HapticFeedback) tg.HapticFeedback.impactOccurred("light");
+      const cColor = state.countries[state.country].color;
+      burst(e.clientX || 180, e.clientY || 420, cColor);
+      floatLabel(e.clientX || 180, e.clientY || 400, `+${gain}`);
+      save();
+    }
+
+    async function buyWithTon(tonAmount, bonusPts, multBoost) {
+      if (!tonConnectUI.connected) {
+        await tonConnectUI.openModal();
+        return;
+      }
+      const nanoTons = String(Math.floor(tonAmount * 1_000_000_000));
+      const transaction = {
+        validUntil: Math.floor(Date.now() / 1000) + 300,
+        messages: [
+          {
+            address: MY_TON_WALLET,
+            amount: nanoTons
+          }
+        ]
+      };
+      try {
+        await tonConnectUI.sendTransaction(transaction);
+        state.score += bonusPts;
+        state.countries[state.country].pts += bonusPts;
+        state.multiplier = Math.max(state.multiplier, multBoost);
+        save();
+        alert(`🎉 Payment successful! +${bonusPts} PTS added to ${state.countries[state.country].name}!`);
+      } catch (err) {
+        alert("Transaction cancelled or failed.");
+      }
+    }
+
+    function changeCountry() {
+      state.country = document.getElementById("countrySelect").value;
+      save();
+    }
+
+    function copyRef() {
+      const inp = document.getElementById("refInput");
+      inp.select();
+      navigator.clipboard.writeText(inp.value);
+      alert("Invite link copied!");
+    }
+
+    function switchTab(name, btn) {
+      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+      document.querySelectorAll(".dock-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("tab-" + name).classList.add("active");
+      btn.classList.add("active");
+    }
+
+    function renderUI() {
+      document.getElementById("userScore").innerText = state.score.toLocaleString();
+      document.getElementById("energyVal").innerText = state.energy;
+      document.getElementById("energyFill").style.width = state.energy + "%";
+      document.getElementById("tapPower").innerText = "+" + (10 * state.multiplier);
+      document.getElementById("countrySelect").value = state.country;
+      document.getElementById("refInput").value = `https://t.me{BOT_USERNAME}?startapp=${userId}`;
+
+      const sorted = Object.values(state.countries).sort((a, b) => b.pts - a.pts);
+      const total = sorted.reduce((s, c) => s + c.pts, 0) || 1;
+      document.getElementById("leaderStrip").innerHTML = sorted.slice(0, 3).map((c, i) => `
+        <div class="leader-item ${i === 0 ? "top1" : ""}">
+          <b>#${i + 1} ${c.name}</b><br/>
+          <span style="color:var(--gold); font-weight:800;">${((c.pts / total) * 100).toFixed(1)}%</span>
+        </div>
+      `).join("");
+
+      drawHexArena();
+    }
+
+    renderUI();
+  </script>
+</body>
+</html>
