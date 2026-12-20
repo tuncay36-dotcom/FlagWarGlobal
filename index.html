@@ -12,39 +12,41 @@ document.getElementById("s2").src="https://"+"unpkg.com"+"/@tonconnect/ui@2.0.9/
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
 body{margin:0;padding:10px 10px 82px;background:radial-gradient(circle at 50% 25%,#111e4a 0%,#05091a 55%,#02030a 100%);color:#fff;font-family:system-ui,-apple-system,sans-serif;overflow-x:hidden}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:90}
-.hud{display:flex;justify-content:space-between;align-items:center;background:rgba(14,22,54,.85);backdrop-filter:blur(12px);border:1px solid rgba(0,243,255,.35);padding:8px 12px;border-radius:16px;margin-bottom:8px;min-height:50px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
-.pts{background:linear-gradient(135deg,rgba(255,215,0,.22),rgba(245,158,11,.1));border:1px solid #ffd700;padding:6px 11px;border-radius:12px;font-weight:900;color:#ffd700;font-size:14px;text-shadow:0 0 8px rgba(255,215,0,.6)}
+.hud{display:flex;justify-content:space-between;align-items:center;background:rgba(14,22,54,.85);border:1px solid rgba(0,243,255,.35);padding:8px 12px;border-radius:16px;margin-bottom:8px;min-height:50px}
+.pts{background:rgba(255,215,0,.15);border:1px solid #ffd700;padding:6px 11px;border-radius:12px;font-weight:900;color:#ffd700;font-size:14px}
 .top3{display:flex;gap:6px;margin-bottom:8px}
 .t-card{flex:1;background:rgba(14,22,54,.8);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:6px;text-align:center;font-size:11px}
-.t-card.one{border-color:#ffd700;background:linear-gradient(180deg,rgba(255,215,0,.25),rgba(14,22,54,.9));box-shadow:0 0 15px rgba(255,215,0,.25)}
-.arena{position:relative;border-radius:24px;border:1.5px solid rgba(0,243,255,.4);background:radial-gradient(circle at 50% 40%,#0d2152 0%,#030716 100%);overflow:hidden;box-shadow:0 0 40px rgba(0,243,255,.18);margin-bottom:10px}
-.globe-box{position:relative;width:100%;height:230px;display:flex;align-items:center;justify-content:center}
+.t-card.one{border-color:#ffd700;background:linear-gradient(180deg,rgba(255,215,0,.25),rgba(14,22,54,.9))}
+.arena{position:relative;border-radius:24px;border:1.5px solid rgba(0,243,255,.4);background:radial-gradient(circle at 50% 40%,#0d2152 0%,#030716 100%);overflow:hidden;margin-bottom:10px}
+.globe-box{position:relative;width:100%;height:220px;display:flex;align-items:center;justify-content:center}
 #globeCanvas{width:100%;height:100%;display:block}
 .center-badge{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;display:flex;flex-direction:column;align-items:center}
-.flag-orb{width:54px;height:54px;border-radius:50%;background:rgba(5,10,28,.82);border:2px solid #ffd700;box-shadow:0 0 25px rgba(255,0,85,.8),inset 0 0 12px rgba(0,243,255,.6);display:flex;align-items:center;justify-content:center;font-size:28px;animation:pulseOrb 1.4s infinite}
-@keyframes pulseOrb{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-.c-tag{margin-top:4px;background:rgba(0,0,0,.75);border:1px solid rgba(0,243,255,.5);padding:2px 8px;border-radius:99px;font-size:10px;font-weight:800;color:#00f3ff;letter-spacing:.5px}
+.flag-orb{width:54px;height:54px;border-radius:50%;background:rgba(5,10,28,.82);border:2px solid #ffd700;box-shadow:0 0 25px rgba(255,0,85,.8);display:flex;align-items:center;justify-content:center;font-size:28px}
+.c-tag{margin-top:4px;background:rgba(0,0,0,.75);border:1px solid rgba(0,243,255,.5);padding:2px 8px;border-radius:99px;font-size:10px;font-weight:800;color:#00f3ff}
 .ctrl{padding:10px 12px 14px;background:linear-gradient(180deg,rgba(6,11,30,.85),#030612);border-top:1px solid rgba(0,243,255,.2)}
 .row{display:flex;gap:8px;align-items:center;margin-bottom:8px}
 select{flex:1;background:#0a1332;color:#fff;border:1px solid #00f3ff;padding:9px 10px;border-radius:12px;font-weight:800;font-size:13px;outline:none}
 .bar{height:9px;background:#02040c;border-radius:99px;overflow:hidden;border:1px solid rgba(0,243,255,.35);margin-bottom:10px}
-.fill{height:100%;width:100%;background:linear-gradient(90deg,#00f3ff,#a855f7,#ff0055);box-shadow:0 0 10px #00f3ff;transition:width .2s}
+.fill{height:100%;width:100%;background:linear-gradient(90deg,#00f3ff,#a855f7,#ff0055);transition:width .2s}
 .btns{display:flex;gap:8px}
-.atk{flex:2.2;padding:15px;border:1px solid rgba(255,255,255,.3);border-radius:16px;background:linear-gradient(180deg,#ff2a5f,#b91c1c);color:#fff;font-weight:900;font-size:15px;letter-spacing:.5px;box-shadow:0 5px 0 #5c0614,0 10px 25px rgba(255,0,85,.55);cursor:pointer}
-.atk:active{transform:translateY(3px);box-shadow:0 2px 0 #5c0614}
-.bst{flex:1;padding:12px 6px;border:1px solid rgba(255,255,255,.4);border-radius:16px;background:linear-gradient(180deg,#ffe033,#d97706);color:#1a0e00;font-weight:900;font-size:12px;box-shadow:0 5px 0 #78350f,0 8px 20px rgba(255,215,0,.4);cursor:pointer}
-.card{background:rgba(14,22,54,.9);border:1px solid rgba(0,243,255,.35);border-radius:18px;padding:14px;margin-bottom:10px}
+.atk{flex:2.2;padding:15px;border:1px solid rgba(255,255,255,.3);border-radius:16px;background:linear-gradient(180deg,#ff2a5f,#b91c1c);color:#fff;font-weight:900;font-size:15px;box-shadow:0 5px 0 #5c0614;cursor:pointer}
+.atk:active{transform:translateY(3px)}
+.bst{flex:1;padding:12px 6px;border:1px solid rgba(255,255,255,.4);border-radius:16px;background:linear-gradient(180deg,#ffe033,#d97706);color:#1a0e00;font-weight:900;font-size:12px;box-shadow:0 5px 0 #78350f;cursor:pointer}
+.card{background:rgba(14,22,54,.92);border:1px solid rgba(0,243,255,.35);border-radius:18px;padding:14px;margin-bottom:10px}
 .s-item{display:flex;justify-content:space-between;align-items:center;background:#060c22;border:1px solid rgba(255,215,0,.3);padding:12px;border-radius:14px;margin-bottom:8px}
 .buy{background:linear-gradient(135deg,#0098ea,#00f3ff);color:#020617;border:none;padding:9px 14px;border-radius:10px;font-weight:900;cursor:pointer}
-.r-list{max-height:58vh;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
-.r-row{display:flex;justify-content:space-between;background:#060c22;padding:9px 12px;border-radius:10px;font-size:13px;border:1px solid rgba(255,255,255,.08)}
-.dock{position:fixed;bottom:10px;left:10px;right:10px;background:rgba(10,16,40,.96);border:1px solid rgba(0,243,255,.35);border-radius:20px;display:flex;padding:5px;z-index:50;box-shadow:0 8px 25px rgba(0,0,0,.6)}
+.r-list{max-height:54vh;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
+.r-row{display:flex;justify-content:space-between;align-items:center;background:#060c22;padding:9px 12px;border-radius:10px;font-size:12px;border:1px solid rgba(255,255,255,.08)}
+.dock{position:fixed;bottom:10px;left:10px;right:10px;background:rgba(10,16,40,.96);border:1px solid rgba(0,243,255,.35);border-radius:20px;display:flex;padding:5px;z-index:50}
 .d-btn{flex:1;background:transparent;border:none;color:#94a3b8;padding:9px 2px;border-radius:14px;font-weight:800;font-size:11px;cursor:pointer}
 .d-btn.active{background:rgba(0,243,255,.2);color:#00f3ff}
 .tab{display:none}.tab.active{display:block}
 .ftxt{position:fixed;font-weight:900;font-size:21px;color:#ffd700;text-shadow:0 0 12px #ffd700;pointer-events:none;z-index:95;animation:up .8s forwards}
-@keyframes up{0%{opacity:1;transform:translateY(0) scale(.9)}100%{opacity:0;transform:translateY(-75px) scale(1.25)}}
+@keyframes up{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-75px)}}
 #payStatus{font-size:12px;color:#00f3ff;text-align:center;margin-top:8px;font-weight:700}
+.a-tabs{display:flex;gap:6px;margin-bottom:10px}
+.a-sub{flex:1;padding:8px;border-radius:10px;border:1px solid #00f3ff;background:#060c22;color:#fff;font-size:11px;font-weight:800;cursor:pointer}
+.a-sub.act{background:#00f3ff;color:#030612}
 </style>
 </head>
 <body>
@@ -74,7 +76,7 @@ select{flex:1;background:#0a1332;color:#fff;border:1px solid #00f3ff;padding:9px
 
 <div id="t-rank" class="tab">
   <div class="card">
-    <h3 style="margin:0 0 8px;color:#ffd700">🏆 193 NATIONS RANKING</h3>
+    <h3 style="margin:0 0 8px;color:#ffd700">🏆 193 NATIONS REAL RANKING</h3>
     <input id="qBox" oninput="drawRank()" placeholder="🔍 Search 193 countries..." style="width:100%;background:#050a1e;border:1px solid #00f3ff;color:#fff;padding:9px;border-radius:10px;margin-bottom:8px"/>
     <div class="r-list" id="rList"></div>
   </div>
@@ -101,17 +103,36 @@ select{flex:1;background:#0a1332;color:#fff;border:1px solid #00f3ff;padding:9px
   </div>
 </div>
 
+<!-- ADMIN PANELİ (SADECE @Tuncay3615 GÖRÜR) -->
+<div id="t-admin" class="tab">
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <h3 style="margin:0;color:#ff0055">🛠️ ADMIN (@Tuncay3615)</h3>
+      <button onclick="resetAll()" style="background:#ef4444;color:#fff;border:none;padding:7px 10px;border-radius:8px;font-weight:800;font-size:11px;cursor:pointer">🗑️ SIFIRLA</button>
+    </div>
+    <div id="aStats" style="font-size:12px;color:#00f3ff;margin-bottom:10px;font-weight:700"></div>
+    <div class="a-tabs">
+      <button class="a-sub act" id="subTap" onclick="showAdminList('taps')">⚔️ En Çok Basanlar</button>
+      <button class="a-sub" id="subLog" onclick="showAdminList('logins')">🚪 En Çok Girenler</button>
+      <button class="a-sub" id="subPay" onclick="showAdminList('pays')">💎 TON Yükleyenler</button>
+    </div>
+    <div class="r-list" id="adminList"></div>
+  </div>
+</div>
+
 <div class="dock">
   <button class="d-btn active" onclick="go('arena',this)">🌍 ARENA</button>
-  <button class="d-btn" onclick="go('rank',this)">🏆 193 RANK</button>
+  <button class="d-btn" onclick="go('rank',this)">🏆 RANK</button>
   <button class="d-btn" id="bNav" onclick="go('shop',this)">⚡ BOOST</button>
   <button class="d-btn" onclick="go('squad',this)">🚀 SQUAD</button>
+  <button class="d-btn" id="adminNav" style="display:none;color:#ff0055" onclick="go('admin',this)">🛠️ ADMIN</button>
 </div>
 
 <script>
 const DB="https://"+"firebaseio.com"+"/flagwar_global";
 const WALLET="UQD4i4t0mUG0Uy9aIvyeVwUiEV3I28iQiYBBuvM7caQ1xoNI";
 const BOT="FlagWarGlobalbot";
+const ADMIN_USER="Tuncay3615";
 const MANIFEST="https://"+"tuncay36-dotcom.github.io"+"/FlagWarGlobal/tonconnect-manifest.json";
 
 const RAW=[
@@ -159,18 +180,33 @@ const RAW=[
 const flagOf=c=>c.replace(/./g,x=>String.fromCodePoint(127397+x.charCodeAt(0)));
 const meta={},pts={},delta={};
 const sel=document.getElementById("cSel");
-RAW.forEach(([c,n],i)=>{
+// TÜM ÜLKELER GERÇEK 0 PUANDAN BAŞLAR
+RAW.forEach(([c,n])=>{
   meta[c]={c,n,f:flagOf(c)};
-  pts[c]=({TR:42800,BR:31400,RU:28900,US:24100,DE:19500,IN:18200,IR:15600}[c])||Math.max(1000,9000-i*40);
+  pts[c]=0;
   delta[c]=0;
   const o=document.createElement("option");o.value=c;o.textContent=meta[c].f+" "+n;sel.appendChild(o);
 });
 
-let uid="u_"+Math.floor(Math.random()*1e6),tc=null,st={score:0,energy:100,mult:1,country:"TR",refCount:0,refEarn:0};
+let uid="u_"+Math.floor(Math.random()*1e6),uname="",fname="Player",tc=null;
+let st={score:0,taps:0,logins:1,tonPaid:0,energy:100,mult:1,country:"TR",username:"",name:"Player",lastSeen:Date.now()};
+let allUsersCache={},allPaymentsCache=[],adminTabMode="taps";
 
 window.addEventListener("load",()=>{
   const tg=window.Telegram&&window.Telegram.WebApp;
-  if(tg){tg.ready();tg.expand();if(tg.initDataUnsafe?.user?.id)uid=String(tg.initDataUnsafe.user.id);}
+  if(tg){
+    tg.ready();tg.expand();
+    const u=tg.initDataUnsafe&&tg.initDataUnsafe.user;
+    if(u){
+      if(u.id)uid=String(u.id);
+      if(u.username)uname=u.username;
+      if(u.first_name)fname=u.first_name;
+    }
+  }
+  st.username=uname;st.name=fname;
+  if(uname.toLowerCase()===ADMIN_USER.toLowerCase()){
+    document.getElementById("adminNav").style.display="block";
+  }
   try{
     if(window.TON_CONNECT_UI){
       tc=new TON_CONNECT_UI.TonConnectUI({
@@ -180,114 +216,129 @@ window.addEventListener("load",()=>{
       });
     }
   }catch(e){}
-  sync();
+  sync(true);
 });
 
-// 3D DÖNEN HOLOGRAFİK DÜNYA KÜRESİ MOTORU
 const gCan=document.getElementById("globeCanvas"),gCtx=gCan.getContext("2d");
 let rot=0,boostSpin=0;
 const dots=[];
 for(let i=0;i<240;i++){
-  const lat=Math.acos(2*Math.random()-1)-Math.PI/2;
-  const lon=Math.random()*Math.PI*2;
-  // Gerçekçi kıta yoğunluğu maskesi
-  const isLand=Math.sin(lon*2+Math.cos(lat*3))>-.25;
-  dots.push({lat,lon,isLand,hot:Math.random()>.85});
+  const lat=Math.acos(2*Math.random()-1)-Math.PI/2,lon=Math.random()*Math.PI*2;
+  dots.push({lat,lon,isLand:Math.sin(lon*2+Math.cos(lat*3))>-.25,hot:Math.random()>.85});
 }
 (function drawGlobe(){
   const r=gCan.getBoundingClientRect();
-  if(gCan.width!==r.width||gCan.height!==r.height){gCan.width=r.width||320;gCan.height=r.height||230;}
+  if(gCan.width!==r.width||gCan.height!==r.height){gCan.width=r.width||320;gCan.height=r.height||220;}
   const W=gCan.width,H=gCan.height,cx=W/2,cy=H/2,R=Math.min(W,H)*0.41;
   gCtx.clearRect(0,0,W,H);
-
-  // Atmosfer Işık Halesi
   const grad=gCtx.createRadialGradient(cx,cy,R*0.75,cx,cy,R*1.28);
-  grad.addColorStop(0,"rgba(0,243,255,0.22)");
-  grad.addColorStop(0.6,"rgba(139,92,246,0.12)");
-  grad.addColorStop(1,"rgba(0,0,0,0)");
+  grad.addColorStop(0,"rgba(0,243,255,0.22)");grad.addColorStop(1,"rgba(0,0,0,0)");
   gCtx.fillStyle=grad;gCtx.beginPath();gCtx.arc(cx,cy,R*1.28,0,6.28);gCtx.fill();
 
-  // Küre Gövdesi
-  const sphereGrad=gCtx.createRadialGradient(cx-R*0.3,cy-R*0.3,R*0.1,cx,cy,R);
-  sphereGrad.addColorStop(0,"#163b82");
-  sphereGrad.addColorStop(0.7,"#08173d");
-  sphereGrad.addColorStop(1,"#03081c");
-  gCtx.fillStyle=sphereGrad;gCtx.beginPath();gCtx.arc(cx,cy,R,0,6.28);gCtx.fill();
+  const sGrad=gCtx.createRadialGradient(cx-R*0.3,cy-R*0.3,R*0.1,cx,cy,R);
+  sGrad.addColorStop(0,"#163b82");sGrad.addColorStop(0.7,"#08173d");sGrad.addColorStop(1,"#03081c");
+  gCtx.fillStyle=sGrad;gCtx.beginPath();gCtx.arc(cx,cy,R,0,6.28);gCtx.fill();
   gCtx.strokeStyle="rgba(0,243,255,0.45)";gCtx.lineWidth=1.5;gCtx.stroke();
 
-  // Dış Yörünge Halkası
-  gCtx.save();gCtx.translate(cx,cy);gCtx.rotate(-0.22);
-  gCtx.strokeStyle="rgba(255,215,0,0.35)";gCtx.lineWidth=1.2;
-  gCtx.beginPath();gCtx.ellipse(0,0,R*1.32,R*0.34,0,0,6.28);gCtx.stroke();
-  gCtx.restore();
-
-  // 3D Kıta Noktaları
-  rot+=0.008+boostSpin;
-  boostSpin*=0.92;
+  rot+=0.008+boostSpin;boostSpin*=0.92;
   dots.forEach(d=>{
     if(!d.isLand)return;
-    const lon=d.lon+rot;
-    const x=R*Math.cos(d.lat)*Math.sin(lon);
-    const y=R*Math.sin(d.lat);
-    const z=R*Math.cos(d.lat)*Math.cos(lon);
+    const lon=d.lon+rot,x=R*Math.cos(d.lat)*Math.sin(lon),y=R*Math.sin(d.lat),z=R*Math.cos(d.lat)*Math.cos(lon);
     if(z>0){
-      const scale=0.5+(z/R)*0.8;
+      const sc=0.5+(z/R)*0.8;
       gCtx.fillStyle=d.hot?"#ffd700":"#00f3ff";
       gCtx.globalAlpha=0.35+(z/R)*0.65;
-      gCtx.beginPath();gCtx.arc(cx+x,cy+y,1.8*scale,0,6.28);gCtx.fill();
+      gCtx.beginPath();gCtx.arc(cx+x,cy+y,1.8*sc,0,6.28);gCtx.fill();
     }
   });
-  gCtx.globalAlpha=1;
-  requestAnimationFrame(drawGlobe);
+  gCtx.globalAlpha=1;requestAnimationFrame(drawGlobe);
 })();
 
 const fx=document.getElementById("fx"),ctx=fx.getContext("2d");let sp=[];
 function rsz(){fx.width=innerWidth;fx.height=innerHeight}rsz();onresize=rsz;
-function boom(x,y){for(let i=0;i<22;i++){const a=Math.random()*6.28,v=2+Math.random()*6;sp.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:i%2?"#ffd700":"#00f3ff"})}}
-(function loop(){ctx.clearRect(0,0,fx.width,fx.height);sp.forEach((p,i)=>{p.x+=p.vx;p.y+=p.vy;p.l-=.03;ctx.globalAlpha=Math.max(0,p.l);ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,3.5,0,6.28);ctx.fill();if(p.l<=0)sp.splice(i,1)});requestAnimationFrame(loop)})();
+function boom(x,y){for(let i=0;i<20;i++){const a=Math.random()*6.28,v=2+Math.random()*5;sp.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1})}}
+(function loop(){ctx.clearRect(0,0,fx.width,fx.height);sp.forEach((p,i)=>{p.x+=p.vx;p.y+=p.vy;p.l-=.03;ctx.globalAlpha=Math.max(0,p.l);ctx.fillStyle="#ffd700";ctx.beginPath();ctx.arc(p.x,p.y,3.5,0,6.28);ctx.fill();if(p.l<=0)sp.splice(i,1)});requestAnimationFrame(loop)})();
 
 function tap(e){
   if(st.energy<5)return;
-  const g=10*st.mult;st.energy-=5;st.score+=g;pts[st.country]+=g;delta[st.country]+=g;
+  const g=10*st.mult;st.energy-=5;st.score+=g;st.taps=(st.taps||0)+1;st.lastSeen=Date.now();
+  pts[st.country]=(pts[st.country]||0)+g;delta[st.country]=(delta[st.country]||0)+g;
   boostSpin=0.14;
-  const tg=window.Telegram&&window.Telegram.WebApp;
-  if(tg&&tg.HapticFeedback)tg.HapticFeedback.impactOccurred("medium");
-  const x=e.clientX||innerWidth/2,y=e.clientY||240;
-  boom(x,y);
+  const x=e.clientX||innerWidth/2,y=e.clientY||240;boom(x,y);
   const d=document.createElement("div");d.className="ftxt";d.innerText="+"+g;d.style.left=(x-20)+"px";d.style.top=(y-25)+"px";document.body.appendChild(d);setTimeout(()=>d.remove(),800);
   ui();
 }
 
 async function buy(ton,bonus,m){
   const statusEl=document.getElementById("payStatus");
-  if(!tc){statusEl.innerText="⚠️ TON Connect yükleniyor, sayfayı yenileyin.";return;}
-  if(!tc.connected){
-    statusEl.innerText="⏳ Cüzdan bağlayın...";
-    await tc.openModal();
-    return;
-  }
-  statusEl.innerText="⏳ Cüzdanınızda "+ton+" TON olduğundan emin olup onaylayın...";
+  if(!tc){statusEl.innerText="⚠️ TON Connect yükleniyor...";return;}
+  if(!tc.connected){statusEl.innerText="⏳ Cüzdan bağlayın...";await tc.openModal();return;}
+  statusEl.innerText="⏳ Cüzdanınızdan "+ton+" TON onayını verin...";
   try{
-    await tc.sendTransaction({
-      validUntil:Math.floor(Date.now()/1e3)+300,
-      messages:[{address:WALLET,amount:String(Math.floor(ton*1e9))}]
-    });
-    st.score+=bonus;st.mult=Math.max(st.mult,m);pts[st.country]+=bonus;delta[st.country]+=bonus;
-    await saveU();ui();
-    statusEl.innerText="✅ Ödeme onaylandı! +"+bonus.toLocaleString()+" PTS eklendi!";
-  }catch(e){
-    statusEl.innerText="❌ İşlem tamamlanmadı (Yetersiz TON bakiyesi veya iptal).";
-  }
+    await tc.sendTransaction({validUntil:Math.floor(Date.now()/1e3)+300,messages:[{address:WALLET,amount:String(Math.floor(ton*1e9))}]});
+    st.score+=bonus;st.mult=Math.max(st.mult,m);st.tonPaid=(st.tonPaid||0)+ton;
+    pts[st.country]=(pts[st.country]||0)+bonus;delta[st.country]=(delta[st.country]||0)+bonus;
+    await saveU();
+    await fetch(`${DB}/payments.json`,{method:"POST",body:JSON.stringify({uid,username:st.username,name:st.name,ton,country:st.country,time:new Date().toLocaleString()})});
+    ui();statusEl.innerText="✅ Ödeme onaylandı! +"+bonus.toLocaleString()+" PTS eklendi!";
+  }catch(e){statusEl.innerText="❌ İşlem tamamlanmadı.";}
 }
 
 function setC(){st.country=sel.value;saveU();ui()}
 function cp(){const i=document.getElementById("rLink");i.select();navigator.clipboard.writeText(i.value);alert("Copied!")}
-function go(t,b){document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));document.querySelectorAll(".d-btn").forEach(x=>x.classList.remove("active"));document.getElementById("t-"+t).classList.add("active");b.classList.add("active");if(t==="rank")drawRank()}
+function go(t,b){
+  document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
+  document.querySelectorAll(".d-btn").forEach(x=>x.classList.remove("active"));
+  document.getElementById("t-"+t).classList.add("active");b.classList.add("active");
+  if(t==="rank")drawRank();
+  if(t==="admin")loadAdminData();
+}
 
 function drawRank(){
   const q=(document.getElementById("qBox").value||"").toLowerCase();
-  const arr=Object.keys(meta).map(k=>({c:k,n:meta[k].f+" "+meta[k].n,p:pts[k]})).sort((a,b)=>b.p-a.p);
-  document.getElementById("rList").innerHTML=arr.map((x,i)=>({...x,r:i+1})).filter(x=>x.n.toLowerCase().includes(q)).map(x=>`<div class="r-row" style="${x.c===st.country?'border-color:#ffd700':''}"><span><b>#${x.r}</b> ${x.n}</span><b style="color:#ffd700">${x.p.toLocaleString()}</b></div>`).join("");
+  const arr=Object.keys(meta).map(k=>({c:k,n:meta[k].f+" "+meta[k].n,p:pts[k]||0})).sort((a,b)=>b.p-a.p);
+  document.getElementById("rList").innerHTML=arr.map((x,i)=>({...x,r:i+1})).filter(x=>x.n.toLowerCase().includes(q)).map(x=>`<div class="r-row" style="${x.c===st.country?'border-color:#ffd700':''}"><span><b>#${x.r}</b> ${x.n}</span><b style="color:#ffd700">${x.p.toLocaleString()} PTS</b></div>`).join("");
+}
+
+// ADMIN PANELİ VERİ YÜKLEME VE SIFIRLAMA
+async function loadAdminData(){
+  try{
+    const [uRes,pRes]=await Promise.all([fetch(`${DB}/users.json`).then(r=>r.json()),fetch(`${DB}/payments.json`).then(r=>r.json())]);
+    allUsersCache=uRes||{};
+    allPaymentsCache=pRes?Object.values(pRes).reverse():[];
+    const uList=Object.values(allUsersCache);
+    const totalTon=allPaymentsCache.reduce((s,x)=>s+(Number(x.ton)||0),0);
+    document.getElementById("aStats").innerText=`Toplam Oyuncu: ${uList.length} | Toplam Yükleme: ${totalTon.toFixed(2)} TON`;
+    showAdminList(adminTabMode);
+  }catch(e){}
+}
+
+function showAdminList(mode){
+  adminTabMode=mode;
+  document.getElementById("subTap").classList.toggle("act",mode==="taps");
+  document.getElementById("subLog").classList.toggle("act",mode==="logins");
+  document.getElementById("subPay").classList.toggle("act",mode==="pays");
+  const box=document.getElementById("adminList");
+  const users=Object.entries(allUsersCache).map(([id,u])=>({id,...u}));
+
+  if(mode==="taps"){
+    users.sort((a,b)=>(b.score||0)-(a.score||0));
+    box.innerHTML=users.map((u,i)=>`<div class="r-row"><span><b>#${i+1}</b> ${u.name||"Oyuncu"} ${u.username?'(@'+u.username+')':'['+u.id+']'}</span><b style="color:#ffd700">${(u.score||0).toLocaleString()} PTS (${u.taps||0} basım)</b></div>`).join("")||"<div class='r-row'>Henüz veri yok</div>";
+  }else if(mode==="logins"){
+    users.sort((a,b)=>(b.logins||0)-(a.logins||0));
+    box.innerHTML=users.map((u,i)=>`<div class="r-row"><span><b>#${i+1}</b> ${u.name||"Oyuncu"} ${u.username?'(@'+u.username+')':'['+u.id+']'}</span><b style="color:#00f3ff">${u.logins||1} Giriş</b></div>`).join("")||"<div class='r-row'>Henüz veri yok</div>";
+  }else{
+    box.innerHTML=allPaymentsCache.map(p=>`<div class="r-row"><span>💎 ${p.name||"Oyuncu"} ${p.username?'(@'+p.username+')':''}<br/><small style="color:#94a3b8">${p.time||""}</small></span><b style="color:#10b981">+${p.ton} TON</b></div>`).join("")||"<div class='r-row'>Henüz TON yüklemesi yok</div>";
+  }
+}
+
+async function resetAll(){
+  if(!confirm("TÜM ülke puanları, kullanıcı skorları ve kayıtlar 0'a sıfırlansın mı?"))return;
+  Object.keys(pts).forEach(k=>{pts[k]=0;delta[k]=0;});
+  st.score=0;st.taps=0;st.mult=1;
+  await fetch(`${DB}.json`,{method:"DELETE"});
+  await saveU();ui();loadAdminData();
+  alert("✅ Tüm sıralama ve veriler sıfırlandı!");
 }
 
 function ui(){
@@ -300,19 +351,22 @@ function ui(){
   const m=meta[st.country]||meta.TR;
   document.getElementById("pFlag").innerText=m.f;
   document.getElementById("cTag").innerText=m.n.toUpperCase()+" • LIVE";
-  const arr=Object.keys(meta).map(k=>({n:meta[k].f+" "+k,p:pts[k]})).sort((a,b)=>b.p-a.p);
-  const tot=arr.reduce((s,x)=>s+x.p,0)||1;
-  document.getElementById("top3").innerHTML=arr.slice(0,3).map((x,i)=>`<div class="t-card ${i===0?'one':''}"><b>#${i+1} ${x.n}</b><br/><span style="color:#ffd700;font-weight:800">${((x.p/tot)*100).toFixed(1)}%</span></div>`).join("");
+  const arr=Object.keys(meta).map(k=>({n:meta[k].f+" "+k,p:pts[k]||0})).sort((a,b)=>b.p-a.p);
+  const tot=arr.reduce((s,x)=>s+x.p,0);
+  document.getElementById("top3").innerHTML=arr.slice(0,3).map((x,i)=>`<div class="t-card ${i===0&&x.p>0?'one':''}"><b>#${i+1} ${x.n}</b><br/><span style="color:#ffd700;font-weight:800">${tot>0?((x.p/tot)*100).toFixed(1)+'%':'0 PTS'}</span></div>`).join("");
 }
 
 async function saveU(){try{await fetch(`${DB}/users/${uid}.json`,{method:"PUT",body:JSON.stringify(st)})}catch(e){}}
-async function sync(){
+async function sync(isFirstLogin){
   ui();
   try{
     const [u,c]=await Promise.all([fetch(`${DB}/users/${uid}.json`).then(r=>r.json()),fetch(`${DB}/countries.json`).then(r=>r.json())]);
-    if(c)Object.keys(c).forEach(k=>{if(typeof c[k]==="number")pts[k]=c[k]});
-    if(u)st={...st,...u};else await saveU();
-    ui();
+    if(c)Object.keys(pts).forEach(k=>{pts[k]=typeof c[k]==="number"?c[k]:0;});
+    if(u){
+      st={...st,...u,username:uname||u.username||"",name:fname||u.name||"Player"};
+      if(isFirstLogin)st.logins=(st.logins||0)+1;
+    }
+    await saveU();ui();
   }catch(e){}
 }
 
@@ -321,7 +375,7 @@ setInterval(async()=>{
   try{
     const hp=Object.values(delta).some(v=>v>0);
     const c=await fetch(`${DB}/countries.json`).then(r=>r.json());
-    if(c)Object.keys(c).forEach(k=>{if(typeof c[k]==="number")pts[k]=c[k]+(delta[k]||0)});
+    if(c)Object.keys(pts).forEach(k=>{pts[k]=(typeof c[k]==="number"?c[k]:0)+(delta[k]||0);});
     if(hp){Object.keys(delta).forEach(k=>delta[k]=0);await fetch(`${DB}/countries.json`,{method:"PUT",body:JSON.stringify(pts)});await saveU();}
     ui();
   }catch(e){}
