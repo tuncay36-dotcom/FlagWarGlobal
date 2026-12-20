@@ -214,7 +214,6 @@
 <script>
   const FIREBASE_ROOT = ["https://", "gamelevel-5ce18-default-rtdb.", "firebaseio.com", "/flagwar_global"].join("");
   const TONAPI_ROOT = ["https://", "tonapi.io", "/v2/blockchain/accounts/"].join("");
-  const TONKEEPER_URL = ["https://", "tonkeeper.com", "/transfer/"].join("");
   const TG_WEB_BASE = ["https://", "t.me/"].join("");
   const TON_WALLET = "UQD4i4tOmUG0Uy9aIvyeVwUiEV3I28iQiYBBuvM7caQ1xoNI";
   const BOT_USERNAME = "FlagWarGlobalbot";
@@ -713,14 +712,14 @@
 
     const memo = "FW_" + appState.tgId;
     const nanoTon = Math.round(tonAmount * 1000000000);
-    const universalTonUrl = TONKEEPER_URL + TON_WALLET + "?amount=" + nanoTon + "&text=" + encodeURIComponent(memo);
+    const nativeTonUri = "ton:" + "//transfer/" + TON_WALLET + "?amount=" + nanoTon + "&text=" + encodeURIComponent(memo);
 
-    toast(`🚀 Opening TON Wallet (${tonAmount} TON • Memo: ${memo})...`);
-    if (window.Telegram && window.Telegram.WebApp) {
-      window.Telegram.WebApp.openLink(universalTonUrl);
-    } else {
-      window.open(universalTonUrl, "_blank");
-    }
+    toast(`🚀 Cüzdan açılıyor (${tonAmount} TON • Memo: ${memo})...`);
+    const link = document.createElement("a");
+    link.href = nativeTonUri;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
   }
 
   async function verifyTonDeposit() {
