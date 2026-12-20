@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
-<title>FLAG WAR</title>
+<title>FLAG WAR 3D</title>
 <script id="s1"></script><script id="s2"></script>
 <script>
 document.getElementById("s1").src="https://"+"telegram.org"+"/js/telegram-web-app.js";
@@ -10,40 +10,40 @@ document.getElementById("s2").src="https://"+"unpkg.com"+"/@tonconnect/ui@2.0.9/
 </script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
-body{margin:0;padding:10px 10px 80px;background:#030612;color:#fff;font-family:system-ui,-apple-system,sans-serif;overflow-x:hidden}
+body{margin:0;padding:10px 10px 82px;background:radial-gradient(circle at 50% 25%,#111e4a 0%,#05091a 55%,#02030a 100%);color:#fff;font-family:system-ui,-apple-system,sans-serif;overflow-x:hidden}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:90}
-.hud{display:flex;justify-content:space-between;align-items:center;background:rgba(15,23,55,.9);border:1px solid rgba(0,243,255,.35);padding:8px 12px;border-radius:16px;margin-bottom:8px;min-height:50px}
-.pts{background:rgba(255,215,0,.15);border:1px solid #ffd700;padding:5px 10px;border-radius:12px;font-weight:900;color:#ffd700;font-size:14px}
+.hud{display:flex;justify-content:space-between;align-items:center;background:rgba(14,22,54,.85);backdrop-filter:blur(12px);border:1px solid rgba(0,243,255,.35);padding:8px 12px;border-radius:16px;margin-bottom:8px;min-height:50px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.pts{background:linear-gradient(135deg,rgba(255,215,0,.22),rgba(245,158,11,.1));border:1px solid #ffd700;padding:6px 11px;border-radius:12px;font-weight:900;color:#ffd700;font-size:14px;text-shadow:0 0 8px rgba(255,215,0,.6)}
 .top3{display:flex;gap:6px;margin-bottom:8px}
-.t-card{flex:1;background:rgba(15,23,55,.85);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:6px;text-align:center;font-size:11px}
-.t-card.one{border-color:#ffd700;background:linear-gradient(180deg,rgba(255,215,0,.22),rgba(15,23,55,.9))}
-.arena{position:relative;border-radius:22px;border:1.5px solid rgba(0,243,255,.45);background:#050b1f;overflow:hidden;box-shadow:0 0 30px rgba(0,243,255,.15);margin-bottom:10px}
-.map-wrap{position:relative;width:100%;height:215px;background:#040a1d;overflow:hidden}
-.map-svg{width:100%;height:100%;display:block}
-.radar-grid{position:absolute;inset:0;background-image:linear-gradient(to right,rgba(0,243,255,.12) 1px,transparent 1px),linear-gradient(to bottom,rgba(0,243,255,.12) 1px,transparent 1px);background-size:20px 20px;pointer-events:none}
-.target-pin{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;transition:all .35s ease;z-index:10}
-.pulse-ring{width:44px;height:44px;border-radius:50%;border:2px solid #ffd700;background:rgba(255,0,85,.4);box-shadow:0 0 22px #ff0055;display:flex;align-items:center;justify-content:center;font-size:22px;animation:ping 1.2s infinite}
-@keyframes ping{0%{transform:scale(.95)}50%{transform:scale(1.12)}100%{transform:scale(.95)}}
-.ctrl{padding:10px 12px 14px;background:linear-gradient(180deg,rgba(8,14,36,.95),#040714)}
+.t-card{flex:1;background:rgba(14,22,54,.8);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:6px;text-align:center;font-size:11px}
+.t-card.one{border-color:#ffd700;background:linear-gradient(180deg,rgba(255,215,0,.25),rgba(14,22,54,.9));box-shadow:0 0 15px rgba(255,215,0,.25)}
+.arena{position:relative;border-radius:24px;border:1.5px solid rgba(0,243,255,.4);background:radial-gradient(circle at 50% 40%,#0d2152 0%,#030716 100%);overflow:hidden;box-shadow:0 0 40px rgba(0,243,255,.18);margin-bottom:10px}
+.globe-box{position:relative;width:100%;height:230px;display:flex;align-items:center;justify-content:center}
+#globeCanvas{width:100%;height:100%;display:block}
+.center-badge{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;display:flex;flex-direction:column;align-items:center}
+.flag-orb{width:54px;height:54px;border-radius:50%;background:rgba(5,10,28,.82);border:2px solid #ffd700;box-shadow:0 0 25px rgba(255,0,85,.8),inset 0 0 12px rgba(0,243,255,.6);display:flex;align-items:center;justify-content:center;font-size:28px;animation:pulseOrb 1.4s infinite}
+@keyframes pulseOrb{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.c-tag{margin-top:4px;background:rgba(0,0,0,.75);border:1px solid rgba(0,243,255,.5);padding:2px 8px;border-radius:99px;font-size:10px;font-weight:800;color:#00f3ff;letter-spacing:.5px}
+.ctrl{padding:10px 12px 14px;background:linear-gradient(180deg,rgba(6,11,30,.85),#030612);border-top:1px solid rgba(0,243,255,.2)}
 .row{display:flex;gap:8px;align-items:center;margin-bottom:8px}
-select{flex:1;background:#0a122e;color:#fff;border:1px solid #00f3ff;padding:9px;border-radius:12px;font-weight:800;font-size:13px;outline:none}
+select{flex:1;background:#0a1332;color:#fff;border:1px solid #00f3ff;padding:9px 10px;border-radius:12px;font-weight:800;font-size:13px;outline:none}
 .bar{height:9px;background:#02040c;border-radius:99px;overflow:hidden;border:1px solid rgba(0,243,255,.35);margin-bottom:10px}
-.fill{height:100%;width:100%;background:linear-gradient(90deg,#00f3ff,#a855f7,#ff0055);transition:width .2s}
+.fill{height:100%;width:100%;background:linear-gradient(90deg,#00f3ff,#a855f7,#ff0055);box-shadow:0 0 10px #00f3ff;transition:width .2s}
 .btns{display:flex;gap:8px}
-.atk{flex:2.2;padding:14px;border:none;border-radius:16px;background:linear-gradient(180deg,#ff2a5f,#b91c1c);color:#fff;font-weight:900;font-size:15px;box-shadow:0 5px 0 #5c0614,0 8px 20px rgba(255,0,85,.5);cursor:pointer}
-.atk:active{transform:translateY(3px)}
-.bst{flex:1;padding:12px 6px;border:none;border-radius:16px;background:linear-gradient(180deg,#ffe033,#d97706);color:#1a0e00;font-weight:900;font-size:12px;box-shadow:0 5px 0 #78350f;cursor:pointer}
-.card{background:rgba(15,23,55,.9);border:1px solid rgba(0,243,255,.35);border-radius:18px;padding:14px;margin-bottom:10px}
+.atk{flex:2.2;padding:15px;border:1px solid rgba(255,255,255,.3);border-radius:16px;background:linear-gradient(180deg,#ff2a5f,#b91c1c);color:#fff;font-weight:900;font-size:15px;letter-spacing:.5px;box-shadow:0 5px 0 #5c0614,0 10px 25px rgba(255,0,85,.55);cursor:pointer}
+.atk:active{transform:translateY(3px);box-shadow:0 2px 0 #5c0614}
+.bst{flex:1;padding:12px 6px;border:1px solid rgba(255,255,255,.4);border-radius:16px;background:linear-gradient(180deg,#ffe033,#d97706);color:#1a0e00;font-weight:900;font-size:12px;box-shadow:0 5px 0 #78350f,0 8px 20px rgba(255,215,0,.4);cursor:pointer}
+.card{background:rgba(14,22,54,.9);border:1px solid rgba(0,243,255,.35);border-radius:18px;padding:14px;margin-bottom:10px}
 .s-item{display:flex;justify-content:space-between;align-items:center;background:#060c22;border:1px solid rgba(255,215,0,.3);padding:12px;border-radius:14px;margin-bottom:8px}
 .buy{background:linear-gradient(135deg,#0098ea,#00f3ff);color:#020617;border:none;padding:9px 14px;border-radius:10px;font-weight:900;cursor:pointer}
 .r-list{max-height:58vh;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
 .r-row{display:flex;justify-content:space-between;background:#060c22;padding:9px 12px;border-radius:10px;font-size:13px;border:1px solid rgba(255,255,255,.08)}
-.dock{position:fixed;bottom:10px;left:10px;right:10px;background:rgba(10,16,40,.96);border:1px solid rgba(0,243,255,.35);border-radius:20px;display:flex;padding:5px;z-index:50}
+.dock{position:fixed;bottom:10px;left:10px;right:10px;background:rgba(10,16,40,.96);border:1px solid rgba(0,243,255,.35);border-radius:20px;display:flex;padding:5px;z-index:50;box-shadow:0 8px 25px rgba(0,0,0,.6)}
 .d-btn{flex:1;background:transparent;border:none;color:#94a3b8;padding:9px 2px;border-radius:14px;font-weight:800;font-size:11px;cursor:pointer}
 .d-btn.active{background:rgba(0,243,255,.2);color:#00f3ff}
 .tab{display:none}.tab.active{display:block}
-.ftxt{position:fixed;font-weight:900;font-size:20px;color:#ffd700;text-shadow:0 0 10px #ffd700;pointer-events:none;z-index:95;animation:up .8s forwards}
-@keyframes up{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-70px)}}
+.ftxt{position:fixed;font-weight:900;font-size:21px;color:#ffd700;text-shadow:0 0 12px #ffd700;pointer-events:none;z-index:95;animation:up .8s forwards}
+@keyframes up{0%{opacity:1;transform:translateY(0) scale(.9)}100%{opacity:0;transform:translateY(-75px) scale(1.25)}}
 #payStatus{font-size:12px;color:#00f3ff;text-align:center;margin-top:8px;font-weight:700}
 </style>
 </head>
@@ -54,24 +54,12 @@ select{flex:1;background:#0a122e;color:#fff;border:1px solid #00f3ff;padding:9px
 <div id="t-arena" class="tab active">
   <div class="top3" id="top3"></div>
   <div class="arena">
-    <div class="map-wrap">
-      <!-- DOĞRUDAN GÖMÜLÜ DÜNYA HARİTASI (KESİN YÜKLENİR) -->
-      <svg class="map-svg" viewBox="0 0 1000 500" preserveAspectRatio="none">
-        <rect width="1000" height="500" fill="#040b1e"/>
-        <g fill="#0e3b70" stroke="#00f3ff" stroke-width="1.6">
-          <path d="M55,95 L135,65 L235,60 L295,95 L265,155 L215,215 L175,260 L145,215 L105,155 Z"/>
-          <path d="M305,40 L385,32 L405,72 L365,105 L315,95 Z"/>
-          <path d="M215,270 L285,268 L345,325 L315,415 L265,475 L235,465 L225,365 Z"/>
-          <path d="M445,145 L495,85 L545,75 L565,135 L545,185 L485,190 L445,175 Z"/>
-          <path d="M535,185 L615,182 L635,215 L595,235 L540,215 Z"/>
-          <path d="M565,80 L765,65 L935,90 L915,165 L785,175 L635,180 L565,155 Z"/>
-          <path d="M450,200 L535,205 L595,255 L575,375 L525,435 L485,365 L440,265 Z"/>
-          <path d="M625,180 L835,175 L865,265 L775,315 L705,325 L655,265 Z"/>
-          <path d="M785,355 L895,350 L925,415 L855,445 L780,415 Z"/>
-        </g>
-      </svg>
-      <div class="radar-grid"></div>
-      <div class="target-pin" id="pin" style="left:57%;top:41%"><div class="pulse-ring" id="pFlag">🇹🇷</div></div>
+    <div class="globe-box" onclick="tap(event)">
+      <canvas id="globeCanvas"></canvas>
+      <div class="center-badge">
+        <div class="flag-orb" id="pFlag">🇹🇷</div>
+        <div class="c-tag" id="cTag">TURKEY • LIVE</div>
+      </div>
     </div>
     <div class="ctrl">
       <div class="row"><select id="cSel" onchange="setC()"></select><b style="color:#00f3ff;font-size:12px">⚡<span id="en">100</span>%</b></div>
@@ -127,52 +115,52 @@ const BOT="FlagWarGlobalbot";
 const MANIFEST="https://"+"tuncay36-dotcom.github.io"+"/FlagWarGlobal/tonconnect-manifest.json";
 
 const RAW=[
-["TR","Turkey",57,41],["US","United States",18,32],["BR","Brazil",28,68],["RU","Russia",72,24],["DE","Germany",50,30],
-["IN","India",72,48],["IR","Iran",61,43],["GB","United Kingdom",46,28],["FR","France",48,32],["IT","Italy",51,35],
-["ES","Spain",46,36],["AZ","Azerbaijan",60,38],["UZ","Uzbekistan",65,37],["KZ","Kazakhstan",65,31],["PK","Pakistan",68,44],
-["ID","Indonesia",79,56],["JP","Japan",86,38],["KR","South Korea",82,38],["CN","China",76,40],["SA","Saudi Arabia",58,47],
-["AE","UAE",61,47],["EG","Egypt",54,46],["NG","Nigeria",49,55],["ZA","South Africa",53,76],["AR","Argentina",27,78],
-["MX","Mexico",16,44],["CA","Canada",18,22],["AU","Australia",85,78],["UA","Ukraine",55,31],["PL","Poland",52,30],
-["NL","Netherlands",49,29],["BE","Belgium",48,30],["SE","Sweden",51,22],["NO","Norway",49,21],["FI","Finland",54,21],
-["DK","Denmark",50,27],["CH","Switzerland",49,33],["AT","Austria",51,32],["GR","Greece",53,37],["PT","Portugal",45,36],
-["RO","Romania",54,34],["BG","Bulgaria",54,35],["HU","Hungary",52,33],["CZ","Czechia",51,31],["SK","Slovakia",52,32],
-["RS","Serbia",53,34],["HR","Croatia",51,34],["BA","Bosnia",52,34],["AL","Albania",53,36],["MK","North Macedonia",53,36],
-["ME","Montenegro",52,35],["SI","Slovenia",51,33],["LT","Lithuania",54,28],["LV","Latvia",54,27],["EE","Estonia",54,25],
-["BY","Belarus",55,28],["MD","Moldova",55,33],["IE","Ireland",45,28],["IS","Iceland",43,19],["LU","Luxembourg",49,31],
-["MT","Malta",51,38],["CY","Cyprus",56,41],["GE","Georgia",59,37],["AM","Armenia",59,38],["IQ","Iraq",59,42],
-["SY","Syria",57,41],["JO","Jordan",57,43],["LB","Lebanon",56,42],["IL","Israel",56,43],["KW","Kuwait",60,45],
-["QA","Qatar",61,46],["BH","Bahrain",61,46],["OM","Oman",62,49],["YE","Yemen",60,51],["AF","Afghanistan",66,42],
-["TM","Turkmenistan",63,38],["TJ","Tajikistan",67,39],["KG","Kyrgyzstan",68,37],["MN","Mongolia",75,31],["KP","North Korea",82,36],
-["VN","Vietnam",77,49],["TH","Thailand",75,50],["MY","Malaysia",76,55],["SG","Singapore",76,56],["PH","Philippines",82,51],
-["MM","Myanmar",74,47],["KH","Cambodia",76,51],["LA","Laos",76,48],["BD","Bangladesh",73,47],["LK","Sri Lanka",71,54],
-["NP","Nepal",72,45],["BT","Bhutan",73,45],["MV","Maldives",68,56],["BN","Brunei",79,55],["TL","Timor-Leste",82,59],
-["MA","Morocco",45,42],["DZ","Algeria",48,44],["TN","Tunisia",50,41],["LY","Libya",52,45],["SD","Sudan",54,51],
-["SS","South Sudan",54,55],["ET","Ethiopia",57,54],["KE","Kenya",57,58],["TZ","Tanzania",56,62],["UG","Uganda",55,57],
-["GH","Ghana",47,55],["CI","Cote d'Ivoire",46,55],["SN","Senegal",44,51],["CM","Cameroon",50,56],["CD","DR Congo",53,60],
-["CG","Congo",51,59],["AO","Angola",51,65],["ZM","Zambia",54,66],["ZW","Zimbabwe",55,69],["MZ","Mozambique",56,68],
-["MG","Madagascar",59,69],["ML","Mali",46,50],["BF","Burkina Faso",47,52],["NE","Niger",50,50],["TD","Chad",52,51],
-["SO","Somalia",59,55],["RW","Rwanda",55,59],["BI","Burundi",55,60],["BJ","Benin",48,54],["TG","Togo",48,54],
-["SL","Sierra Leone",45,54],["LR","Liberia",45,55],["GN","Guinea",45,53],["GW","Guinea-Bissau",44,53],["GM","Gambia",44,52],
-["MR","Mauritania",45,48],["GA","Gabon",50,59],["GQ","Eq. Guinea",50,58],["CF","Central Africa",52,55],["ER","Eritrea",57,51],
-["DJ","Djibouti",58,52],["NA","Namibia",51,71],["BW","Botswana",53,71],["LS","Lesotho",54,75],["SZ","Eswatini",55,73],
-["MW","Malawi",56,65],["MU","Mauritius",62,69],["SC","Seychelles",61,60],["KM","Comoros",58,65],["CV","Cabo Verde",41,51],
-["ST","Sao Tome",49,58],["CO","Colombia",24,56],["VE","Venezuela",26,55],["PE","Peru",24,63],["CL","Chile",25,77],
-["EC","Ecuador",23,58],["BO","Bolivia",27,66],["PY","Paraguay",29,71],["UY","Uruguay",30,76],["GY","Guyana",28,56],
-["SR","Suriname",29,56],["CU","Cuba",22,45],["DO","Dominican Rep.",24,47],["HT","Haiti",24,47],["JM","Jamaica",23,48],
-["TT","Trinidad",27,52],["BS","Bahamas",23,44],["BB","Barbados",27,51],["LC","Saint Lucia",27,51],["VC","St. Vincent",27,51],
-["GD","Grenada",27,52],["AG","Antigua",27,49],["DM","Dominica",27,50],["KN","St. Kitts",26,49],["GT","Guatemala",19,48],
-["HN","Honduras",20,48],["SV","El Salvador",19,49],["NI","Nicaragua",20,49],["CR","Costa Rica",21,51],["PA","Panama",22,52],
-["BZ","Belize",19,47],["NZ","New Zealand",92,86],["FJ","Fiji",94,72],["PG","Papua N.G.",86,61],["SB","Solomon Isl.",90,63],
-["VU","Vanuatu",92,69],["WS","Samoa",96,67],["TO","Tonga",95,72],["KI","Kiribati",94,58],["FM","Micronesia",88,54],
-["MH","Marshall Isl.",92,53],["PW","Palau",84,55],["NR","Nauru",91,59],["TV","Tuvalu",94,63],["AD","Andorra",48,35],
-["MC","Monaco",49,35],["SM","San Marino",51,35],["LI","Liechtenstein",50,32]
+["TR","Turkey"],["US","United States"],["BR","Brazil"],["RU","Russia"],["DE","Germany"],
+["IN","India"],["IR","Iran"],["GB","United Kingdom"],["FR","France"],["IT","Italy"],
+["ES","Spain"],["AZ","Azerbaijan"],["UZ","Uzbekistan"],["KZ","Kazakhstan"],["PK","Pakistan"],
+["ID","Indonesia"],["JP","Japan"],["KR","South Korea"],["CN","China"],["SA","Saudi Arabia"],
+["AE","UAE"],["EG","Egypt"],["NG","Nigeria"],["ZA","South Africa"],["AR","Argentina"],
+["MX","Mexico"],["CA","Canada"],["AU","Australia"],["UA","Ukraine"],["PL","Poland"],
+["NL","Netherlands"],["BE","Belgium"],["SE","Sweden"],["NO","Norway"],["FI","Finland"],
+["DK","Denmark"],["CH","Switzerland"],["AT","Austria"],["GR","Greece"],["PT","Portugal"],
+["RO","Romania"],["BG","Bulgaria"],["HU","Hungary"],["CZ","Czechia"],["SK","Slovakia"],
+["RS","Serbia"],["HR","Croatia"],["BA","Bosnia"],["AL","Albania"],["MK","North Macedonia"],
+["ME","Montenegro"],["SI","Slovenia"],["LT","Lithuania"],["LV","Latvia"],["EE","Estonia"],
+["BY","Belarus"],["MD","Moldova"],["IE","Ireland"],["IS","Iceland"],["LU","Luxembourg"],
+["MT","Malta"],["CY","Cyprus"],["GE","Georgia"],["AM","Armenia"],["IQ","Iraq"],
+["SY","Syria"],["JO","Jordan"],["LB","Lebanon"],["IL","Israel"],["KW","Kuwait"],
+["QA","Qatar"],["BH","Bahrain"],["OM","Oman"],["YE","Yemen"],["AF","Afghanistan"],
+["TM","Turkmenistan"],["TJ","Tajikistan"],["KG","Kyrgyzstan"],["MN","Mongolia"],["KP","North Korea"],
+["VN","Vietnam"],["TH","Thailand"],["MY","Malaysia"],["SG","Singapore"],["PH","Philippines"],
+["MM","Myanmar"],["KH","Cambodia"],["LA","Laos"],["BD","Bangladesh"],["LK","Sri Lanka"],
+["NP","Nepal"],["BT","Bhutan"],["MV","Maldives"],["BN","Brunei"],["TL","Timor-Leste"],
+["MA","Morocco"],["DZ","Algeria"],["TN","Tunisia"],["LY","Libya"],["SD","Sudan"],
+["SS","South Sudan"],["ET","Ethiopia"],["KE","Kenya"],["TZ","Tanzania"],["UG","Uganda"],
+["GH","Ghana"],["CI","Cote d'Ivoire"],["SN","Senegal"],["CM","Cameroon"],["CD","DR Congo"],
+["CG","Congo"],["AO","Angola"],["ZM","Zambia"],["ZW","Zimbabwe"],["MZ","Mozambique"],
+["MG","Madagascar"],["ML","Mali"],["BF","Burkina Faso"],["NE","Niger"],["TD","Chad"],
+["SO","Somalia"],["RW","Rwanda"],["BI","Burundi"],["BJ","Benin"],["TG","Togo"],
+["SL","Sierra Leone"],["LR","Liberia"],["GN","Guinea"],["GW","Guinea-Bissau"],["GM","Gambia"],
+["MR","Mauritania"],["GA","Gabon"],["GQ","Eq. Guinea"],["CF","Central Africa"],["ER","Eritrea"],
+["DJ","Djibouti"],["NA","Namibia"],["BW","Botswana"],["LS","Lesotho"],["SZ","Eswatini"],
+["MW","Malawi"],["MU","Mauritius"],["SC","Seychelles"],["KM","Comoros"],["CV","Cabo Verde"],
+["ST","Sao Tome"],["CO","Colombia"],["VE","Venezuela"],["PE","Peru"],["CL","Chile"],
+["EC","Ecuador"],["BO","Bolivia"],["PY","Paraguay"],["UY","Uruguay"],["GY","Guyana"],
+["SR","Suriname"],["CU","Cuba"],["DO","Dominican Rep."],["HT","Haiti"],["JM","Jamaica"],
+["TT","Trinidad"],["BS","Bahamas"],["BB","Barbados"],["LC","Saint Lucia"],["VC","St. Vincent"],
+["GD","Grenada"],["AG","Antigua"],["DM","Dominica"],["KN","St. Kitts"],["GT","Guatemala"],
+["HN","Honduras"],["SV","El Salvador"],["NI","Nicaragua"],["CR","Costa Rica"],["PA","Panama"],
+["BZ","Belize"],["NZ","New Zealand"],["FJ","Fiji"],["PG","Papua N.G."],["SB","Solomon Isl."],
+["VU","Vanuatu"],["WS","Samoa"],["TO","Tonga"],["KI","Kiribati"],["FM","Micronesia"],
+["MH","Marshall Isl."],["PW","Palau"],["NR","Nauru"],["TV","Tuvalu"],["AD","Andorra"],
+["MC","Monaco"],["SM","San Marino"],["LI","Liechtenstein"]
 ];
 
 const flagOf=c=>c.replace(/./g,x=>String.fromCodePoint(127397+x.charCodeAt(0)));
 const meta={},pts={},delta={};
 const sel=document.getElementById("cSel");
-RAW.forEach(([c,n,x,y],i)=>{
-  meta[c]={c,n,f:flagOf(c),x,y};
+RAW.forEach(([c,n],i)=>{
+  meta[c]={c,n,f:flagOf(c)};
   pts[c]=({TR:42800,BR:31400,RU:28900,US:24100,DE:19500,IN:18200,IR:15600}[c])||Math.max(1000,9000-i*40);
   delta[c]=0;
   const o=document.createElement("option");o.value=c;o.textContent=meta[c].f+" "+n;sel.appendChild(o);
@@ -195,16 +183,78 @@ window.addEventListener("load",()=>{
   sync();
 });
 
+// 3D DÖNEN HOLOGRAFİK DÜNYA KÜRESİ MOTORU
+const gCan=document.getElementById("globeCanvas"),gCtx=gCan.getContext("2d");
+let rot=0,boostSpin=0;
+const dots=[];
+for(let i=0;i<240;i++){
+  const lat=Math.acos(2*Math.random()-1)-Math.PI/2;
+  const lon=Math.random()*Math.PI*2;
+  // Gerçekçi kıta yoğunluğu maskesi
+  const isLand=Math.sin(lon*2+Math.cos(lat*3))>-.25;
+  dots.push({lat,lon,isLand,hot:Math.random()>.85});
+}
+(function drawGlobe(){
+  const r=gCan.getBoundingClientRect();
+  if(gCan.width!==r.width||gCan.height!==r.height){gCan.width=r.width||320;gCan.height=r.height||230;}
+  const W=gCan.width,H=gCan.height,cx=W/2,cy=H/2,R=Math.min(W,H)*0.41;
+  gCtx.clearRect(0,0,W,H);
+
+  // Atmosfer Işık Halesi
+  const grad=gCtx.createRadialGradient(cx,cy,R*0.75,cx,cy,R*1.28);
+  grad.addColorStop(0,"rgba(0,243,255,0.22)");
+  grad.addColorStop(0.6,"rgba(139,92,246,0.12)");
+  grad.addColorStop(1,"rgba(0,0,0,0)");
+  gCtx.fillStyle=grad;gCtx.beginPath();gCtx.arc(cx,cy,R*1.28,0,6.28);gCtx.fill();
+
+  // Küre Gövdesi
+  const sphereGrad=gCtx.createRadialGradient(cx-R*0.3,cy-R*0.3,R*0.1,cx,cy,R);
+  sphereGrad.addColorStop(0,"#163b82");
+  sphereGrad.addColorStop(0.7,"#08173d");
+  sphereGrad.addColorStop(1,"#03081c");
+  gCtx.fillStyle=sphereGrad;gCtx.beginPath();gCtx.arc(cx,cy,R,0,6.28);gCtx.fill();
+  gCtx.strokeStyle="rgba(0,243,255,0.45)";gCtx.lineWidth=1.5;gCtx.stroke();
+
+  // Dış Yörünge Halkası
+  gCtx.save();gCtx.translate(cx,cy);gCtx.rotate(-0.22);
+  gCtx.strokeStyle="rgba(255,215,0,0.35)";gCtx.lineWidth=1.2;
+  gCtx.beginPath();gCtx.ellipse(0,0,R*1.32,R*0.34,0,0,6.28);gCtx.stroke();
+  gCtx.restore();
+
+  // 3D Kıta Noktaları
+  rot+=0.008+boostSpin;
+  boostSpin*=0.92;
+  dots.forEach(d=>{
+    if(!d.isLand)return;
+    const lon=d.lon+rot;
+    const x=R*Math.cos(d.lat)*Math.sin(lon);
+    const y=R*Math.sin(d.lat);
+    const z=R*Math.cos(d.lat)*Math.cos(lon);
+    if(z>0){
+      const scale=0.5+(z/R)*0.8;
+      gCtx.fillStyle=d.hot?"#ffd700":"#00f3ff";
+      gCtx.globalAlpha=0.35+(z/R)*0.65;
+      gCtx.beginPath();gCtx.arc(cx+x,cy+y,1.8*scale,0,6.28);gCtx.fill();
+    }
+  });
+  gCtx.globalAlpha=1;
+  requestAnimationFrame(drawGlobe);
+})();
+
 const fx=document.getElementById("fx"),ctx=fx.getContext("2d");let sp=[];
 function rsz(){fx.width=innerWidth;fx.height=innerHeight}rsz();onresize=rsz;
-function boom(x,y){for(let i=0;i<18;i++){const a=Math.random()*6.28,v=2+Math.random()*5;sp.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1})}}
-(function loop(){ctx.clearRect(0,0,fx.width,fx.height);sp.forEach((p,i)=>{p.x+=p.vx;p.y+=p.vy;p.l-=.03;ctx.globalAlpha=Math.max(0,p.l);ctx.fillStyle="#ffd700";ctx.beginPath();ctx.arc(p.x,p.y,3.5,0,6.28);ctx.fill();if(p.l<=0)sp.splice(i,1)});requestAnimationFrame(loop)})();
+function boom(x,y){for(let i=0;i<22;i++){const a=Math.random()*6.28,v=2+Math.random()*6;sp.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:i%2?"#ffd700":"#00f3ff"})}}
+(function loop(){ctx.clearRect(0,0,fx.width,fx.height);sp.forEach((p,i)=>{p.x+=p.vx;p.y+=p.vy;p.l-=.03;ctx.globalAlpha=Math.max(0,p.l);ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,3.5,0,6.28);ctx.fill();if(p.l<=0)sp.splice(i,1)});requestAnimationFrame(loop)})();
 
 function tap(e){
   if(st.energy<5)return;
   const g=10*st.mult;st.energy-=5;st.score+=g;pts[st.country]+=g;delta[st.country]+=g;
-  boom(e.clientX||180,e.clientY||400);
-  const d=document.createElement("div");d.className="ftxt";d.innerText="+"+g;d.style.left=(e.clientX||170)+"px";d.style.top=(e.clientY||380)+"px";document.body.appendChild(d);setTimeout(()=>d.remove(),800);
+  boostSpin=0.14;
+  const tg=window.Telegram&&window.Telegram.WebApp;
+  if(tg&&tg.HapticFeedback)tg.HapticFeedback.impactOccurred("medium");
+  const x=e.clientX||innerWidth/2,y=e.clientY||240;
+  boom(x,y);
+  const d=document.createElement("div");d.className="ftxt";d.innerText="+"+g;d.style.left=(x-20)+"px";d.style.top=(y-25)+"px";document.body.appendChild(d);setTimeout(()=>d.remove(),800);
   ui();
 }
 
@@ -216,7 +266,7 @@ async function buy(ton,bonus,m){
     await tc.openModal();
     return;
   }
-  statusEl.innerText="⏳ Cüzdanınızda "+ton+" TON (ve ağ ücreti) olduğundan emin olup onaylayın...";
+  statusEl.innerText="⏳ Cüzdanınızda "+ton+" TON olduğundan emin olup onaylayın...";
   try{
     await tc.sendTransaction({
       validUntil:Math.floor(Date.now()/1e3)+300,
@@ -247,8 +297,9 @@ function ui(){
   document.getElementById("pwr").innerText="+"+(10*st.mult);
   sel.value=st.country;
   document.getElementById("rLink").value="https://"+"t.me"+"/"+BOT+"?startapp="+uid;
-  const m=meta[st.country]||meta.TR,pin=document.getElementById("pin");
-  pin.style.left=m.x+"%";pin.style.top=m.y+"%";document.getElementById("pFlag").innerText=m.f;
+  const m=meta[st.country]||meta.TR;
+  document.getElementById("pFlag").innerText=m.f;
+  document.getElementById("cTag").innerText=m.n.toUpperCase()+" • LIVE";
   const arr=Object.keys(meta).map(k=>({n:meta[k].f+" "+k,p:pts[k]})).sort((a,b)=>b.p-a.p);
   const tot=arr.reduce((s,x)=>s+x.p,0)||1;
   document.getElementById("top3").innerHTML=arr.slice(0,3).map((x,i)=>`<div class="t-card ${i===0?'one':''}"><b>#${i+1} ${x.n}</b><br/><span style="color:#ffd700;font-weight:800">${((x.p/tot)*100).toFixed(1)}%</span></div>`).join("");
