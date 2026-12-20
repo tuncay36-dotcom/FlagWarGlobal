@@ -180,7 +180,6 @@ const RAW=[
 const flagOf=c=>c.replace(/./g,x=>String.fromCodePoint(127397+x.charCodeAt(0)));
 const meta={},pts={},delta={};
 const sel=document.getElementById("cSel");
-// TÜM ÜLKELER GERÇEK 0 PUANDAN BAŞLAR
 RAW.forEach(([c,n])=>{
   meta[c]={c,n,f:flagOf(c)};
   pts[c]=0;
@@ -212,7 +211,22 @@ window.addEventListener("load",()=>{
       tc=new TON_CONNECT_UI.TonConnectUI({
         manifestUrl:MANIFEST,
         buttonRootId:"ton-btn",
-        uiOptions:{twaReturnUrl:"https://"+"t.me"+"/"+BOT+"/app"}
+        walletsListConfiguration:{
+          includeWallets:[
+            {
+              appName:"telegram-wallet",
+              name:"Wallet",
+              imageUrl:"https://"+"wallet.tg"+"/images/logo-288.png",
+              aboutUrl:"https://"+"wallet.tg",
+              universalLink:"https://"+"t.me"+"/wallet?attach=wallet",
+              bridgeUrl:"https://"+"bridge.tonapi.io"+"/bridge",
+              platforms:["ios","android","macos","windows","linux"]
+            }
+          ]
+        },
+        uiOptions:{
+          twaReturnUrl:"https://"+"t.me"+"/"+BOT+"/app"
+        }
       });
     }
   }catch(e){}
@@ -272,8 +286,8 @@ function tap(e){
 async function buy(ton,bonus,m){
   const statusEl=document.getElementById("payStatus");
   if(!tc){statusEl.innerText="⚠️ TON Connect yükleniyor...";return;}
-  if(!tc.connected){statusEl.innerText="⏳ Cüzdan bağlayın...";await tc.openModal();return;}
-  statusEl.innerText="⏳ Cüzdanınızdan "+ton+" TON onayını verin...";
+  if(!tc.connected){statusEl.innerText="⏳ Telegram Wallet bağlayın...";await tc.openModal();return;}
+  statusEl.innerText="⏳ Telegram Wallet içinden "+ton+" TON onayını verin...";
   try{
     await tc.sendTransaction({validUntil:Math.floor(Date.now()/1e3)+300,messages:[{address:WALLET,amount:String(Math.floor(ton*1e9))}]});
     st.score+=bonus;st.mult=Math.max(st.mult,m);st.tonPaid=(st.tonPaid||0)+ton;
@@ -300,7 +314,6 @@ function drawRank(){
   document.getElementById("rList").innerHTML=arr.map((x,i)=>({...x,r:i+1})).filter(x=>x.n.toLowerCase().includes(q)).map(x=>`<div class="r-row" style="${x.c===st.country?'border-color:#ffd700':''}"><span><b>#${x.r}</b> ${x.n}</span><b style="color:#ffd700">${x.p.toLocaleString()} PTS</b></div>`).join("");
 }
 
-// ADMIN PANELİ VERİ YÜKLEME VE SIFIRLAMA
 async function loadAdminData(){
   try{
     const [uRes,pRes]=await Promise.all([fetch(`${DB}/users.json`).then(r=>r.json()),fetch(`${DB}/payments.json`).then(r=>r.json())]);
