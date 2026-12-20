@@ -51,7 +51,7 @@ input{width:100%;padding:9px 11px;border-radius:10px;border:1px solid rgba(148,1
 // 📌 ADRESLER VE AYARLAR (EN ÜSTTE - BURADAN KOLAYCA DEĞİŞTİREBİLİRSİN)
 // =====================================================================
 const WALLET     = "UQD4i4t0mUG0Uy9aIvyeVwUiEV3I28iQiYBbuvM7caQ1xoNI";
-const DB         = "https://firebaseio.com";
+const DB         = "https://" + "firebaseio.com" + "/flagwar_global";
 const BOT        = "FlagWarGlobalbot";
 const ADMIN_USER = "Tuncay3615";
 // =====================================================================
@@ -105,8 +105,8 @@ const ADMIN_USER = "Tuncay3615";
     <div class="card">
       <h3 style="margin:0 0 8px;color:#ffd700">💎 INSTANT TON BOOSTS</h3>
       <div class="pay-box">
-        1. Tap <b>PAY TON</b> or copy the TON address & Memo tag below.<br>
-        2. Send <b>0.1 / 0.5 / 2.0 TON</b> from <b>@wallet, Tonkeeper, or any exchange</b>.<br>
+        1. Tap <b>0.1 / 0.5 / 2.0 TON</b> button or copy the address & Memo tag below.<br>
+        2. Send TON from <b>@wallet, Tonkeeper, or any exchange</b>.<br>
         3. Tap <b>Verify Payment</b> to get points instantly!
         <div class="code-pill">
           <span id="wShort">...</span>
@@ -275,10 +275,12 @@ async function verifyBlockchain(){
   const statusEl=document.getElementById("payStatus");
   statusEl.innerText="⏳ Checking TON blockchain transactions...";
   const myTag=("FW_"+uid).trim();
+  const api1="https://" + "tonapi.io" + "/v2/blockchain/accounts/" + WALLET + "/transactions?limit=25";
+  const api2="https://" + "toncenter.com" + "/api/v2/getTransactions?address=" + WALLET + "&limit=25";
   try{
     let txs=[];
     try{
-      const res=await fetch("https://tonapi.io"+WALLET+"/transactions?limit=25");
+      const res=await fetch(api1);
       if(res.ok){
         const data=await res.json();
         txs=(data.transactions||[]).map(tx=>({
@@ -290,7 +292,7 @@ async function verifyBlockchain(){
     }catch(e){}
 
     if(!txs.length){
-      const res2=await fetch("https://toncenter.com"+WALLET+"&limit=25");
+      const res2=await fetch(api2);
       const data2=await res2.json();
       if(data2.ok){
         txs=(data2.result||[]).map(tx=>({
@@ -399,7 +401,7 @@ function ui(){
   document.getElementById("atkPwr").innerText="+"+(10*(st.mult||1));
   sel.value=st.country;
   document.getElementById("memoTag").innerText="FW_"+uid;
-  document.getElementById("rLink").value="https://t.me"+BOT+"?start="+uid;
+  document.getElementById("rLink").value="https://" + "t.me/" + BOT + "?start=" + uid;
   const m=meta[st.country]||meta.TR;
   document.getElementById("pFlag").innerText=m.f;
   document.getElementById("cTag").innerText=m.n.toUpperCase();
