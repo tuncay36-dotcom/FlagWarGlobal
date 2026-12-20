@@ -8,9 +8,9 @@
 <style>
   :root {
     --bg-void: #03060c;
-    --bg-panel: rgba(9, 16, 29, 0.85);
-    --border-cyan: rgba(56, 189, 248, 0.28);
-    --border-gold: rgba(245, 158, 11, 0.55);
+    --bg-panel: rgba(9, 16, 29, 0.9);
+    --border-cyan: rgba(56, 189, 248, 0.3);
+    --border-gold: rgba(245, 158, 11, 0.6);
     --cyan: #38bdf8;
     --cyan-bright: #7dd3fc;
     --gold: #f59e0b;
@@ -22,83 +22,56 @@
   }
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
   body {
-    background: radial-gradient(circle at 50% 22%, #0d1f3d 0%, #03060c 74%);
+    background: radial-gradient(circle at 50% 18%, #0e2447 0%, #03060c 72%);
     color: var(--text-main);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     min-height: 100vh;
     overflow-x: hidden;
-    padding-bottom: 88px;
+    padding-bottom: 90px;
   }
   body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
+    content: ""; position: fixed; inset: 0;
     background-image:
-      radial-gradient(rgba(255,255,255,0.14) 1px, transparent 1px),
-      linear-gradient(rgba(56, 189, 248, 0.035) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(56, 189, 248, 0.035) 1px, transparent 1px);
-    background-size: 55px 55px, 32px 32px, 32px 32px;
-    pointer-events: none;
-    z-index: 0;
+      radial-gradient(rgba(255,255,255,0.16) 1px, transparent 1px),
+      linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+    background-size: 50px 50px, 30px 30px, 30px 30px;
+    pointer-events: none; z-index: 0;
   }
   .hud-header {
     position: sticky; top: 0; z-index: 30;
     display: flex; align-items: center; justify-content: space-between;
-    padding: 11px 14px; background: rgba(3, 6, 12, 0.92);
+    padding: 11px 14px; background: rgba(3, 6, 12, 0.94);
     backdrop-filter: blur(16px); border-bottom: 1px solid var(--border-cyan);
   }
   .brand-wrap { display: flex; align-items: center; gap: 8px; }
-  .live-beacon {
-    width: 8px; height: 8px; border-radius: 50%;
-    background: var(--emerald); box-shadow: 0 0 10px var(--emerald);
-    animation: beaconPulse 1.5s infinite;
-  }
+  .live-beacon { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 10px var(--emerald); animation: beaconPulse 1.5s infinite; }
   .brand-title {
-    font-weight: 900; font-size: 14px; letter-spacing: 1.6px; text-transform: uppercase;
+    font-weight: 900; font-size: 14px; letter-spacing: 1.5px; text-transform: uppercase;
     background: linear-gradient(90deg, #ffffff, #38bdf8, #fbbf24);
     -webkit-background-clip: text; -webkit-text-fill-color: transparent;
   }
   .hud-right { display: flex; align-items: center; gap: 7px; }
-  .pts-badge {
-    background: rgba(15, 23, 42, 0.95); border: 1px solid var(--border-cyan);
-    padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: 800;
-    color: var(--cyan-bright); font-variant-numeric: tabular-nums;
-  }
-  .shop-btn {
-    background: linear-gradient(135deg, #f59e0b, #b45309);
-    border: 1px solid var(--gold-bright); padding: 6px 10px; border-radius: 8px;
-    font-size: 11px; font-weight: 900; color: #fff; cursor: pointer;
-  }
+  .pts-badge { background: rgba(15, 23, 42, 0.96); border: 1px solid var(--border-cyan); padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: 800; color: var(--cyan-bright); }
+  .shop-btn { background: linear-gradient(135deg, #f59e0b, #b45309); border: 1px solid var(--gold-bright); padding: 6px 10px; border-radius: 8px; font-size: 11px; font-weight: 900; color: #fff; cursor: pointer; }
   .container { position: relative; z-index: 10; max-width: 480px; margin: 0 auto; padding: 12px 14px; }
-  .view-section { display: none; animation: fadeSlide 0.2s ease-out; }
+  .view-section { display: none; }
   .view-section.active { display: block; }
   .planet-stage {
-    position: relative;
-    background: linear-gradient(180deg, rgba(11, 21, 40, 0.9) 0%, rgba(5, 10, 20, 0.96) 100%);
+    position: relative; background: linear-gradient(180deg, rgba(12, 24, 48, 0.92) 0%, rgba(5, 10, 20, 0.97) 100%);
     border: 1px solid var(--border-cyan); border-radius: 18px; padding: 14px; margin-bottom: 14px;
-    overflow: hidden; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.75), inset 0 0 30px rgba(56, 189, 248, 0.12);
+    overflow: hidden; box-shadow: 0 20px 45px rgba(0, 0, 0, 0.8), inset 0 0 32px rgba(56, 189, 248, 0.14);
   }
   .stage-topbar { display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 5; margin-bottom: 4px; }
-  .nation-picker {
-    display: flex; align-items: center; gap: 8px; background: rgba(4, 9, 18, 0.92);
-    border: 1px solid var(--border-gold); padding: 6px 10px; border-radius: 10px; max-width: 68%;
-  }
+  .nation-picker { display: flex; align-items: center; gap: 8px; background: rgba(4, 9, 18, 0.94); border: 1px solid var(--border-gold); padding: 6px 10px; border-radius: 10px; max-width: 68%; }
   .nation-select { background: transparent; color: #fff; border: none; font-weight: 800; font-size: 12px; outline: none; width: 100%; }
   .nation-select option { background: #09101d; color: #fff; }
-  .sync-pill {
-    font-size: 10px; font-weight: 800; color: var(--emerald);
-    background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35);
-    padding: 4px 8px; border-radius: 6px;
-  }
-  .globe-viewport { position: relative; width: 100%; height: 268px; display: flex; align-items: center; justify-content: center; cursor: pointer; touch-action: manipulation; }
-  #planetCanvas { width: 268px; height: 268px; display: block; }
+  .sync-pill { font-size: 10px; font-weight: 800; color: var(--emerald); background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35); padding: 4px 8px; border-radius: 6px; }
+  .globe-viewport { position: relative; width: 100%; height: 274px; display: flex; align-items: center; justify-content: center; cursor: pointer; touch-action: manipulation; }
+  #planetCanvas { width: 274px; height: 274px; display: block; }
   .core-hud-emblem { position: absolute; pointer-events: none; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-  .emblem-flag { font-size: 56px; filter: drop-shadow(0 0 22px rgba(56, 189, 248, 0.85)); transition: transform 0.08s cubic-bezier(0.2, 0.9, 0.3, 1.4); }
-  .emblem-sub {
-    margin-top: 4px; font-size: 9px; font-weight: 900; letter-spacing: 2px;
-    color: var(--cyan-bright); background: rgba(3, 6, 12, 0.8);
-    border: 1px solid rgba(56, 189, 248, 0.35); padding: 2px 8px; border-radius: 99px;
-  }
+  .emblem-flag { font-size: 58px; filter: drop-shadow(0 0 24px rgba(56, 189, 248, 0.9)); transition: transform 0.08s cubic-bezier(0.2, 0.9, 0.3, 1.4); }
+  .emblem-sub { margin-top: 4px; font-size: 9px; font-weight: 900; letter-spacing: 2px; color: var(--cyan-bright); background: rgba(3, 6, 12, 0.85); border: 1px solid rgba(56, 189, 248, 0.4); padding: 2px 9px; border-radius: 99px; }
   .reactor-stats { display: flex; justify-content: space-between; font-size: 11px; font-weight: 800; color: var(--text-muted); margin-bottom: 6px; }
   .reactor-bar { width: 100%; height: 9px; background: rgba(3, 6, 12, 0.95); border-radius: 6px; border: 1px solid rgba(56, 189, 248, 0.25); overflow: hidden; margin-bottom: 12px; }
   .reactor-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #0284c7, #38bdf8, #fbbf24); box-shadow: 0 0 14px var(--cyan); transition: width 0.18s ease; }
@@ -106,42 +79,51 @@
     width: 100%; padding: 15px; border-radius: 12px; border: 1px solid #fca5a5;
     background: linear-gradient(180deg, #ef4444 0%, #991b1b 100%);
     color: #fff; font-size: 14px; font-weight: 900; letter-spacing: 1.5px; text-transform: uppercase;
-    cursor: pointer; box-shadow: 0 8px 24px rgba(220, 38, 38, 0.5);
+    cursor: pointer; box-shadow: 0 8px 24px rgba(220, 38, 38, 0.55);
   }
   .btn-strike:active { transform: scale(0.97); }
   .panel-card { background: var(--bg-panel); border: 1px solid var(--border-cyan); border-radius: 14px; padding: 14px; margin-bottom: 14px; backdrop-filter: blur(14px); }
   .panel-head { font-size: 12px; font-weight: 900; letter-spacing: 1.2px; text-transform: uppercase; color: var(--cyan); margin-bottom: 11px; display: flex; align-items: center; justify-content: space-between; }
-  .search-input { width: 100%; background: rgba(4, 9, 18, 0.92); border: 1px solid var(--border-cyan); color: #fff; padding: 9px 12px; border-radius: 9px; font-size: 12px; margin-bottom: 10px; outline: none; }
-  .rank-row { display: flex; align-items: center; justify-content: space-between; padding: 9px 11px; background: rgba(5, 11, 22, 0.78); border: 1px solid rgba(148, 163, 184, 0.14); border-radius: 10px; margin-bottom: 7px; }
-  .rank-row.gold-rank { border-color: rgba(251, 191, 36, 0.55); background: linear-gradient(90deg, rgba(245, 158, 11, 0.16), rgba(5, 11, 22, 0.85)); }
+  .search-input { width: 100%; background: rgba(4, 9, 18, 0.94); border: 1px solid var(--border-cyan); color: #fff; padding: 10px 12px; border-radius: 9px; font-size: 12px; margin-bottom: 10px; outline: none; }
+  .rank-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 11px; background: rgba(5, 11, 22, 0.85); border: 1px solid rgba(148, 163, 184, 0.16); border-radius: 10px; margin-bottom: 8px; }
+  .rank-row.gold-rank { border-color: rgba(251, 191, 36, 0.6); background: linear-gradient(90deg, rgba(245, 158, 11, 0.18), rgba(5, 11, 22, 0.88)); }
   .rank-left { display: flex; align-items: center; gap: 9px; }
-  .rank-pos { font-weight: 900; font-size: 12px; color: var(--text-muted); min-width: 28px; }
+  .rank-pos { font-weight: 900; font-size: 12px; color: var(--text-muted); min-width: 26px; }
   .rank-row.gold-rank .rank-pos { color: var(--gold-bright); }
   .rank-pts { font-weight: 800; font-size: 12px; color: var(--cyan-bright); }
-  .wallet-panel { background: rgba(4, 9, 18, 0.94); border: 1px dashed var(--border-gold); border-radius: 11px; padding: 11px; margin-bottom: 12px; }
-  .copy-strip { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: rgba(15, 23, 42, 0.95); border: 1px solid rgba(56, 189, 248, 0.22); padding: 7px 9px; border-radius: 8px; margin-top: 6px; }
+  .wallet-panel { background: rgba(4, 9, 18, 0.95); border: 1px dashed var(--border-gold); border-radius: 11px; padding: 11px; margin-bottom: 12px; }
+  .copy-strip { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: rgba(15, 23, 42, 0.96); border: 1px solid rgba(56, 189, 248, 0.25); padding: 8px 10px; border-radius: 8px; margin-top: 6px; }
   .mono-code { font-family: monospace; font-size: 11px; color: #e2e8f0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .btn-copy { background: rgba(56, 189, 248, 0.16); border: 1px solid var(--cyan); color: var(--cyan-bright); font-size: 10px; font-weight: 800; padding: 4px 8px; border-radius: 6px; cursor: pointer; flex-shrink: 0; }
-  .armory-card { display: flex; align-items: center; justify-content: space-between; padding: 12px; background: linear-gradient(135deg, rgba(14, 24, 43, 0.95), rgba(7, 13, 24, 0.95)); border: 1px solid var(--border-cyan); border-radius: 12px; margin-bottom: 9px; }
+  .btn-copy { background: rgba(56, 189, 248, 0.18); border: 1px solid var(--cyan); color: var(--cyan-bright); font-size: 10px; font-weight: 800; padding: 5px 9px; border-radius: 6px; cursor: pointer; flex-shrink: 0; }
+  .armory-card { display: flex; align-items: center; justify-content: space-between; padding: 12px; background: linear-gradient(135deg, rgba(14, 24, 43, 0.96), rgba(7, 13, 24, 0.96)); border: 1px solid var(--border-cyan); border-radius: 12px; margin-bottom: 9px; }
   .armory-card h4 { font-size: 13px; font-weight: 800; color: #fff; margin-bottom: 3px; }
   .armory-card p { font-size: 11px; color: var(--gold-bright); font-weight: 700; }
   .btn-ton-pay { background: linear-gradient(135deg, #0284c7, #0369a1); border: 1px solid #38bdf8; color: #fff; font-weight: 900; font-size: 12px; padding: 9px 13px; border-radius: 9px; cursor: pointer; }
   .btn-verify-ton { width: 100%; padding: 13px; margin-top: 4px; border-radius: 10px; border: 1px solid var(--emerald); background: linear-gradient(135deg, #059669, #047857); color: #fff; font-weight: 900; font-size: 12px; letter-spacing: 1px; cursor: pointer; }
+  .adm-kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+  .adm-kpi { background: rgba(4, 10, 22, 0.96); border: 1px solid rgba(245, 158, 11, 0.4); border-radius: 10px; padding: 10px 6px; text-align: center; }
+  .adm-kpi span { display: block; font-size: 10px; color: var(--text-muted); font-weight: 700; margin-bottom: 3px; }
+  .adm-kpi strong { font-size: 14px; color: var(--gold-bright); font-weight: 900; }
   .admin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
-  .btn-filter { background: rgba(15, 23, 42, 0.95); border: 1px solid var(--border-cyan); color: #e2e8f0; padding: 9px 8px; border-radius: 8px; font-size: 11px; font-weight: 800; cursor: pointer; }
-  .btn-filter.active { border-color: var(--gold-bright); color: var(--gold-bright); background: rgba(245, 158, 11, 0.14); }
-  .btn-reset { background: rgba(127, 29, 29, 0.55); border: 1px solid var(--crimson); color: #fca5a5; }
-  .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 40; display: flex; justify-content: space-around; background: rgba(3, 6, 12, 0.95); backdrop-filter: blur(18px); border-top: 1px solid var(--border-cyan); padding: 8px 4px 12px; }
+  .btn-filter { background: rgba(15, 23, 42, 0.96); border: 1px solid var(--border-cyan); color: #e2e8f0; padding: 10px 8px; border-radius: 8px; font-size: 11px; font-weight: 800; cursor: pointer; }
+  .btn-filter.active { border-color: var(--gold-bright); color: var(--gold-bright); background: rgba(245, 158, 11, 0.16); }
+  .btn-reset { background: rgba(127, 29, 29, 0.6); border: 1px solid var(--crimson); color: #fca5a5; }
+  .adm-user-card { background: rgba(5, 11, 22, 0.92); border: 1px solid rgba(56, 189, 248, 0.25); border-radius: 11px; padding: 11px; margin-bottom: 9px; }
+  .adm-user-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .adm-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+  .adm-mini-btn { background: rgba(56, 189, 248, 0.16); border: 1px solid var(--cyan); color: var(--cyan-bright); font-size: 10px; font-weight: 800; padding: 5px 8px; border-radius: 6px; cursor: pointer; }
+  .adm-mini-btn.gold { background: rgba(245, 158, 11, 0.16); border-color: var(--gold); color: var(--gold-bright); }
+  .adm-mini-btn.red { background: rgba(239, 68, 68, 0.16); border-color: var(--crimson); color: #fca5a5; }
+  .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 40; display: flex; justify-content: space-around; background: rgba(3, 6, 12, 0.96); backdrop-filter: blur(18px); border-top: 1px solid var(--border-cyan); padding: 8px 4px 12px; }
   .nav-item { background: none; border: none; color: var(--text-muted); display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 10px; font-weight: 800; cursor: pointer; padding: 4px 8px; border-radius: 8px; }
-  .nav-item.active { color: var(--cyan-bright); background: rgba(56, 189, 248, 0.12); }
+  .nav-item.active { color: var(--cyan-bright); background: rgba(56, 189, 248, 0.14); }
   .nav-ico { font-size: 17px; }
   .dmg-pop { position: fixed; pointer-events: none; font-weight: 900; font-size: 19px; color: var(--gold-bright); text-shadow: 0 0 12px rgba(239, 68, 68, 0.95); z-index: 99; animation: popRise 0.72s ease-out forwards; }
-  .toast-banner { position: fixed; top: 62px; left: 50%; transform: translateX(-50%); background: rgba(9, 16, 29, 0.97); border: 1px solid var(--cyan); color: #fff; padding: 9px 16px; border-radius: 99px; font-size: 12px; font-weight: 700; z-index: 100; display: none; white-space: nowrap; }
+  .toast-banner { position: fixed; top: 62px; left: 50%; transform: translateX(-50%); background: rgba(9, 16, 29, 0.98); border: 1px solid var(--cyan); color: #fff; padding: 9px 16px; border-radius: 99px; font-size: 12px; font-weight: 700; z-index: 100; display: none; white-space: nowrap; }
   .stage-shake { animation: shakeBox 0.16s ease-in-out; }
   @keyframes beaconPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
   @keyframes popRise { 0% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(-62px); } }
   @keyframes shakeBox { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(-3px, 2px); } 50% { transform: translate(3px, -2px); } }
-  @keyframes fadeSlide { from { opacity: 0; } to { opacity: 1; } }
 </style>
 </head>
 <body>
@@ -158,10 +140,10 @@
     <div class="planet-stage" id="planetStage">
       <div class="stage-topbar">
         <div class="nation-picker"><span id="miniFlag">🇹🇷</span><select id="nationSelect" class="nation-select" onchange="onNationChange()"></select></div>
-        <div class="sync-pill" id="dbBadge">● LIVE DB</div>
+        <div class="sync-pill" id="dbBadge">● CONNECTING...</div>
       </div>
       <div class="globe-viewport" id="globeTouchArea">
-        <canvas id="planetCanvas" width="536" height="536"></canvas>
+        <canvas id="planetCanvas" width="548" height="548"></canvas>
         <div class="core-hud-emblem">
           <div class="emblem-flag" id="centerFlag">🇹🇷</div>
           <div class="emblem-sub" id="centerCode">TURKEY • ORBITAL</div>
@@ -173,9 +155,10 @@
     </div>
     <div class="panel-card">
       <div class="panel-head"><span>🏆 TOP 3 LIVE SUPERPOWERS</span><span style="color:var(--text-muted);font-size:10px;">193 NATIONS</span></div>
-      <div id="top3Container"><div class="rank-row"><span style="font-size:12px;color:var(--text-muted);">Syncing satellite feed...</span></div></div>
+      <div id="top3Container"></div>
     </div>
   </section>
+
   <section id="tab-rank" class="view-section">
     <div class="panel-card">
       <div class="panel-head"><span>🌐 193 NATIONS REAL RANKING</span><span style="color:var(--gold-bright);font-size:10px;">GLOBAL</span></div>
@@ -183,38 +166,49 @@
       <div id="fullLeaderboard"></div>
     </div>
   </section>
+
   <section id="tab-boost" class="view-section">
     <div class="panel-card">
       <div class="panel-head"><span>💎 INSTANT TON BOOSTS</span><span style="color:var(--emerald);font-size:10px;">ON-CHAIN</span></div>
       <div class="wallet-panel">
-        <div style="font-size:11px;font-weight:800;color:var(--gold-bright);">1. Copy Wallet &amp; Memo tag:</div>
-        <div class="copy-strip"><span class="mono-code" id="tonWalletVal">UQD4i4t0mU_FLAGWAR_GLOBAL_WALLET_caQ1xoNI</span><button class="btn-copy" onclick="copyField('tonWalletVal', 'Wallet copied')">COPY WALLET</button></div>
-        <div class="copy-strip"><span class="mono-code">Memo: <strong id="tonMemoVal" style="color:var(--cyan-bright);">FW_0</strong></span><button class="btn-copy" onclick="copyField('tonMemoVal', 'Memo copied')">COPY MEMO</button></div>
+        <div style="font-size:11px;font-weight:800;color:var(--gold-bright);">1. Tap package to open TON Wallet or copy details:</div>
+        <div class="copy-strip"><span class="mono-code" id="tonWalletVal">UQD4i4t0mU-7x89_FLAGWAR_WALLET_caQ1xoNI</span><button class="btn-copy" onclick="copyField('tonWalletVal', 'Wallet copied')">COPY WALLET</button></div>
+        <div class="copy-strip"><span class="mono-code">Memo / Comment: <strong id="tonMemoVal" style="color:var(--cyan-bright);">FW_TG</strong></span><button class="btn-copy" onclick="copyField('tonMemoVal', 'Memo copied')">COPY MEMO</button></div>
       </div>
-      <div class="armory-card"><div><h4>🚀 x2 Tap Power</h4><p>+5,000 Country PTS &amp; Permanent x2</p></div><button class="btn-ton-pay" onclick="chooseTonPack(0.1, 5000, 2)">0.1 TON</button></div>
-      <div class="armory-card"><div><h4>💣 Nuclear Strike</h4><p>+30,000 Country PTS</p></div><button class="btn-ton-pay" onclick="chooseTonPack(0.5, 30000, 1)">0.5 TON</button></div>
-      <div class="armory-card"><div><h4>👑 Emperor Shield</h4><p>+150,000 Country PTS</p></div><button class="btn-ton-pay" onclick="chooseTonPack(2.0, 150000, 1)">2.0 TON</button></div>
-      <button class="btn-verify-ton" onclick="verifyTonDeposit()">✅ VERIFY MY TON PAYMENT</button>
+      <div class="armory-card"><div><h4>🚀 x2 Tap Power</h4><p>+5,000 Country PTS &amp; Permanent x2</p></div><button class="btn-ton-pay" onclick="payWithTon(0.1, 5000, 2)">0.1 TON</button></div>
+      <div class="armory-card"><div><h4>💣 Nuclear Strike</h4><p>+30,000 Country PTS</p></div><button class="btn-ton-pay" onclick="payWithTon(0.5, 30000, 1)">0.5 TON</button></div>
+      <div class="armory-card"><div><h4>👑 Emperor Shield</h4><p>+150,000 Country PTS</p></div><button class="btn-ton-pay" onclick="payWithTon(2.0, 150000, 1)">2.0 TON</button></div>
+      <button class="btn-verify-ton" id="verifyBtn" onclick="verifyTonDeposit()">✅ VERIFY MY TON PAYMENT</button>
     </div>
   </section>
+
   <section id="tab-squad" class="view-section">
     <div class="panel-card">
-      <div class="panel-head"><span>🚀 INVITE SQUAD</span><span style="color:var(--cyan);font-size:10px;">LEVEL-2 BONUS</span></div>
+      <div class="panel-head"><span>🚀 INVITE SQUAD</span><span id="myTgIdBadge" style="color:var(--cyan);font-size:10px;">ID: WAITING TG</span></div>
       <p style="font-size:12px;color:var(--text-muted);line-height:1.5;margin-bottom:11px;">Earn <strong style="color:#fff;">+1,000 PTS</strong> per friend + <strong style="color:var(--gold-bright);">10% Level-2</strong> bonus!</p>
-      <div class="copy-strip" style="padding:10px;"><span class="mono-code" id="inviteUrlVal">https://t.me</span><button class="btn-copy" onclick="copyField('inviteUrlVal', 'Invite link copied')">COPY</button></div>
-      <div style="margin-top:12px;display:flex;justify-content:space-between;font-size:12px;background:rgba(5,11,22,0.8);padding:10px 12px;border-radius:10px;border:1px solid var(--border-cyan);"><span style="color:var(--text-muted);">Squad Recruits:</span><strong id="squadTotalTxt" style="color:var(--cyan-bright);">0 Friends</strong></div>
+      <div class="copy-strip" style="padding:10px;"><span class="mono-code" id="inviteUrlVal">Open inside Telegram to get invite link</span><button class="btn-copy" onclick="copyField('inviteUrlVal', 'Invite link copied')">COPY</button></div>
+      <div style="margin-top:10px;"><button class="btn-verify-ton" style="background:linear-gradient(135deg,#0284c7,#0369a1);border-color:#38bdf8;" onclick="shareTelegramInvite()">📤 SHARE INVITE IN TELEGRAM</button></div>
+      <div style="margin-top:12px;display:flex;justify-content:space-between;font-size:12px;background:rgba(5,11,22,0.85);padding:10px 12px;border-radius:10px;border:1px solid var(--border-cyan);"><span style="color:var(--text-muted);">Squad Recruits:</span><strong id="squadTotalTxt" style="color:var(--cyan-bright);">0 Friends</strong></div>
+      <div id="squadListContainer" style="margin-top:10px;"></div>
     </div>
   </section>
+
   <section id="tab-admin" class="view-section">
     <div class="panel-card" style="border-color: var(--border-gold);">
-      <div class="panel-head"><span style="color:var(--gold-bright);">🛠 ADMIN (@Tuncay3615)</span><span id="adminTotalUsers" style="color:var(--emerald);font-size:10px;">LIVE</span></div>
+      <div class="panel-head"><span style="color:var(--gold-bright);">🛠 COMMAND CENTER (@Tuncay3615)</span><span id="adminTotalUsers" style="color:var(--emerald);font-size:10px;">LIVE</span></div>
+      <div class="adm-kpi-grid">
+        <div class="adm-kpi"><span>GERÇEK ÜYE</span><strong id="kpiUsers">0</strong></div>
+        <div class="adm-kpi"><span>TOPLAM PUAN</span><strong id="kpiPts">0</strong></div>
+        <div class="adm-kpi"><span>TOPLAM TON</span><strong id="kpiTon">0 TON</strong></div>
+      </div>
+      <input type="text" id="adminSearchInput" class="search-input" placeholder="🔍 Gerçek Telegram ID veya kullanıcı adı ara..." oninput="renderAdminTable(appState.adminTab)">
       <div class="admin-grid">
         <button class="btn-filter active" id="btn-f-taps" onclick="renderAdminTable('taps')">⚔ En Çok Basanlar</button>
         <button class="btn-filter" id="btn-f-joins" onclick="renderAdminTable('joins')">🚪 En Çok Girenler</button>
         <button class="btn-filter" id="btn-f-ton" onclick="renderAdminTable('ton')">💎 TON Yükleyenler</button>
-        <button class="btn-filter btn-reset" onclick="resetSeasonData()">🗑 SIFIRLA</button>
+        <button class="btn-filter btn-reset" onclick="resetSeasonData()">🗑 SEZONU SIFIRLA</button>
       </div>
-      <div id="adminListBox"><div class="rank-row"><span style="font-size:12px;color:var(--text-muted);">Yükleniyor...</span></div></div>
+      <div id="adminListBox"></div>
     </div>
   </section>
 </main>
@@ -227,6 +221,8 @@
 </nav>
 <script>
   const FIREBASE_ROOT = "https://firebaseio.com";
+  const TON_WALLET = "UQD4i4t0mU-7x89_FLAGWAR_WALLET_caQ1xoNI";
+  const BOT_USERNAME = "FlagWarGlobalbot";
 
   const RAW_COUNTRIES = [
     ["AF","Afghanistan"],["AL","Albania"],["DZ","Algeria"],["AD","Andorra"],["AO","Angola"],
@@ -275,14 +271,12 @@
   }
 
   const COUNTRIES = RAW_COUNTRIES.map(([code, name]) => ({
-    code,
-    name: name.toUpperCase(),
-    flag: codeToFlag(code)
+    code, name: name.toUpperCase(), flag: codeToFlag(code)
   }));
 
   let appState = {
-    userId: "u_832449",
-    username: "Tuncay3615",
+    tgId: null,
+    username: "",
     nation: "TR",
     pts: 0,
     energy: 100,
@@ -291,6 +285,7 @@
     tonSpent: 0,
     joins: 1,
     referrals: 0,
+    referredBy: "",
     selectedTon: 0,
     selectedPts: 0,
     selectedMult: 1,
@@ -300,45 +295,56 @@
   };
 
   function bootTelegramUser() {
+    const urlParams = new URLSearchParams(window.location.search);
+    let startParam = urlParams.get("start") || urlParams.get("tgWebAppStartParam") || "";
+
     if (window.Telegram && window.Telegram.WebApp) {
       const tg = window.Telegram.WebApp;
       tg.ready();
       tg.expand();
-      if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
-        const u = tg.initDataUnsafe.user;
-        appState.userId = "u_" + u.id;
-        appState.username = u.username || u.first_name || appState.userId;
+      if (tg.initDataUnsafe) {
+        if (tg.initDataUnsafe.start_param) startParam = tg.initDataUnsafe.start_param;
+        if (tg.initDataUnsafe.user && tg.initDataUnsafe.user.id) {
+          const u = tg.initDataUnsafe.user;
+          appState.tgId = String(u.id);
+          appState.username = u.username || u.first_name || ("ID_" + u.id);
+        }
       }
     }
-    const numericId = appState.userId.replace("u_", "");
-    document.getElementById("tonMemoVal").textContent = "FW_" + numericId;
-    document.getElementById("inviteUrlVal").textContent = "https://t.me" + appState.userId;
+
+    const cleanRef = startParam.replace("u_", "").trim();
+    if (cleanRef && /^\d+$/.test(cleanRef) && cleanRef !== appState.tgId) {
+      appState.referredBy = cleanRef;
+    }
+
+    document.getElementById("tonWalletVal").textContent = TON_WALLET;
+    if (appState.tgId) {
+      document.getElementById("myTgIdBadge").textContent = "TG ID: " + appState.tgId;
+      document.getElementById("tonMemoVal").textContent = "FW_" + appState.tgId;
+      document.getElementById("inviteUrlVal").textContent = "https://t.me" + BOT_USERNAME + "?start=" + appState.tgId;
+    } else {
+      document.getElementById("myTgIdBadge").textContent = "OUTSIDE TELEGRAM";
+      document.getElementById("tonMemoVal").textContent = "OPEN_IN_TELEGRAM";
+      document.getElementById("inviteUrlVal").textContent = "https://t.me" + BOT_USERNAME;
+    }
   }
 
   const canvas = document.getElementById("planetCanvas");
   const ctx = canvas.getContext("2d");
-  let yaw = 0;
-  let spinVelocity = 0.0055;
-  let shockwave = 0;
-  const particles = [];
-
-  const spherePoints = [];
-  const latSteps = 16;
-  const lonSteps = 28;
-  for (let i = 1; i < latSteps; i++) {
-    const phi = (Math.PI * i) / latSteps;
-    for (let j = 0; j < lonSteps; j++) {
-      const theta = (2 * Math.PI * j) / lonSteps;
-      const isHotspot = (Math.sin(phi * 3) * Math.cos(theta * 2)) > 0.25;
+  let yaw = 0, spinVelocity = 0.0055, shockwave = 0;
+  const particles = [], spherePoints = [];
+  for (let i = 1; i < 16; i++) {
+    const phi = (Math.PI * i) / 16;
+    for (let j = 0; j < 28; j++) {
+      const theta = (2 * Math.PI * j) / 28;
       spherePoints.push({
         x: Math.sin(phi) * Math.cos(theta),
         y: Math.cos(phi),
         z: Math.sin(phi) * Math.sin(theta),
-        hot: isHotspot
+        hot: (Math.sin(phi * 3) * Math.cos(theta * 2)) > 0.25
       });
     }
   }
-
   const satellites = [
     { angle: 0, speed: 0.022, tilt: 0.32, color: "#38bdf8" },
     { angle: 2.1, speed: -0.018, tilt: -0.38, color: "#fbbf24" },
@@ -349,137 +355,66 @@
     for (let i = 0; i < 18; i++) {
       const ang = Math.random() * Math.PI * 2;
       const spd = 2.5 + Math.random() * 5.5;
-      particles.push({
-        x: canvas.width / 2,
-        y: canvas.height / 2,
-        vx: Math.cos(ang) * spd,
-        vy: Math.sin(ang) * spd,
-        life: 1.0,
-        color: Math.random() > 0.4 ? "#fbbf24" : "#38bdf8"
-      });
+      particles.push({ x: 274, y: 274, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, life: 1.0, color: Math.random() > 0.4 ? "#fbbf24" : "#38bdf8" });
     }
   }
 
   function animate3DPlanet() {
-    const W = canvas.width;
-    const H = canvas.height;
-    const cx = W / 2;
-    const cy = H / 2;
-    const R = 178 + shockwave * 14;
-
+    const W = canvas.width, H = canvas.height, cx = W / 2, cy = H / 2;
+    const R = 182 + shockwave * 14;
     ctx.clearRect(0, 0, W, H);
 
     const corona = ctx.createRadialGradient(cx, cy, R * 0.55, cx, cy, R * 1.32);
     corona.addColorStop(0, "rgba(14, 165, 233, 0.24)");
-    corona.addColorStop(0.65, "rgba(2, 132, 199, 0.10)");
     corona.addColorStop(1, "rgba(3, 6, 12, 0)");
     ctx.fillStyle = corona;
-    ctx.beginPath();
-    ctx.arc(cx, cy, R * 1.32, 0, Math.PI * 2);
-    ctx.fill();
+    ctx.beginPath(); ctx.arc(cx, cy, R * 1.32, 0, Math.PI * 2); ctx.fill();
 
     const coreGrad = ctx.createRadialGradient(cx - R * 0.28, cy - R * 0.28, R * 0.1, cx, cy, R);
     coreGrad.addColorStop(0, "rgba(18, 42, 78, 0.92)");
-    coreGrad.addColorStop(0.75, "rgba(7, 16, 34, 0.95)");
     coreGrad.addColorStop(1, "rgba(3, 8, 18, 0.98)");
     ctx.fillStyle = coreGrad;
-    ctx.beginPath();
-    ctx.arc(cx, cy, R, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.strokeStyle = "rgba(56, 189, 248, 0.42)";
-    ctx.lineWidth = 2;
-    ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "rgba(56, 189, 248, 0.45)"; ctx.lineWidth = 2; ctx.stroke();
 
     if (shockwave > 0.01) {
-      ctx.strokeStyle = `rgba(251, 191, 36, ${shockwave * 0.85})`;
-      ctx.lineWidth = 3.5;
-      ctx.beginPath();
-      ctx.arc(cx, cy, R + (1 - shockwave) * 58, 0, Math.PI * 2);
-      ctx.stroke();
+      ctx.strokeStyle = `rgba(251, 191, 36, ${shockwave * 0.85})`; ctx.lineWidth = 3.5;
+      ctx.beginPath(); ctx.arc(cx, cy, R + (1 - shockwave) * 58, 0, Math.PI * 2); ctx.stroke();
       shockwave *= 0.86;
     }
 
     yaw += spinVelocity;
     spinVelocity += (0.0055 - spinVelocity) * 0.07;
-    const sinY = Math.sin(yaw);
-    const cosY = Math.cos(yaw);
+    const sinY = Math.sin(yaw), cosY = Math.cos(yaw);
 
-    const projected = [];
     for (let i = 0; i < spherePoints.length; i++) {
       const p = spherePoints[i];
       const rx = p.x * cosY - p.z * sinY;
       const rz = p.z * cosY + p.x * sinY;
-      const ry = p.y;
       const persp = 360 / (360 - rz * R * 0.5);
-      projected.push({
-        px: cx + rx * R * persp,
-        py: cy + ry * R * persp,
-        z: rz,
-        hot: p.hot
-      });
-    }
-
-    ctx.lineWidth = 0.8;
-    for (let i = 0; i < projected.length; i++) {
-      const a = projected[i];
-      if (a.z < 0.05) continue;
-      if ((i + 1) % lonSteps !== 0) {
-        const b = projected[i + 1];
-        if (b && b.z > 0.05) {
-          ctx.strokeStyle = `rgba(56, 189, 248, ${a.z * 0.28})`;
-          ctx.beginPath();
-          ctx.moveTo(a.px, a.py);
-          ctx.lineTo(b.px, b.py);
-          ctx.stroke();
-        }
-      }
-      const dotR = a.hot ? 2.8 : 1.7;
-      ctx.fillStyle = a.hot
-        ? `rgba(251, 191, 36, ${0.35 + a.z * 0.65})`
-        : `rgba(56, 189, 248, ${0.25 + a.z * 0.7})`;
-      ctx.beginPath();
-      ctx.arc(a.px, a.py, dotR, 0, Math.PI * 2);
-      ctx.fill();
+      const px = cx + rx * R * persp, py = cy + p.y * R * persp;
+      ctx.fillStyle = p.hot ? `rgba(251, 191, 36, ${rz > 0 ? 0.9 : 0.2})` : `rgba(56, 189, 248, ${rz > 0 ? 0.85 : 0.18})`;
+      ctx.beginPath(); ctx.arc(px, py, p.hot ? 2.8 : 1.8, 0, Math.PI * 2); ctx.fill();
     }
 
     satellites.forEach(sat => {
       sat.angle += sat.speed;
-      ctx.save();
-      ctx.translate(cx, cy);
-      ctx.rotate(sat.tilt);
-      ctx.strokeStyle = "rgba(125, 211, 252, 0.22)";
-      ctx.lineWidth = 1.4;
-      ctx.beginPath();
-      ctx.ellipse(0, 0, R * 1.24, R * 0.34, 0, 0, Math.PI * 2);
-      ctx.stroke();
-
-      const sx = Math.cos(sat.angle) * R * 1.24;
-      const sy = Math.sin(sat.angle) * R * 0.34;
+      ctx.save(); ctx.translate(cx, cy); ctx.rotate(sat.tilt);
+      ctx.strokeStyle = "rgba(125, 211, 252, 0.22)"; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.ellipse(0, 0, R * 1.24, R * 0.34, 0, 0, Math.PI * 2); ctx.stroke();
       ctx.fillStyle = sat.color;
-      ctx.beginPath();
-      ctx.arc(sx, sy, 4, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.beginPath(); ctx.arc(Math.cos(sat.angle) * R * 1.24, Math.sin(sat.angle) * R * 0.34, 4, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
     });
 
     for (let i = particles.length - 1; i >= 0; i--) {
       const pt = particles[i];
-      pt.x += pt.vx;
-      pt.y += pt.vy;
-      pt.life -= 0.045;
-      if (pt.life <= 0) {
-        particles.splice(i, 1);
-        continue;
-      }
-      ctx.fillStyle = pt.color;
-      ctx.globalAlpha = pt.life;
-      ctx.beginPath();
-      ctx.arc(pt.x, pt.y, 2.8, 0, Math.PI * 2);
-      ctx.fill();
+      pt.x += pt.vx; pt.y += pt.vy; pt.life -= 0.045;
+      if (pt.life <= 0) { particles.splice(i, 1); continue; }
+      ctx.fillStyle = pt.color; ctx.globalAlpha = pt.life;
+      ctx.beginPath(); ctx.arc(pt.x, pt.y, 2.8, 0, Math.PI * 2); ctx.fill();
       ctx.globalAlpha = 1;
     }
-
     requestAnimationFrame(animate3DPlanet);
   }
 
@@ -504,28 +439,19 @@
   }
 
   function fireOrbitalStrike(e) {
-    if (appState.energy < 2) {
-      toast("⚡ Reactor recharging! Wait 2 seconds.");
-      return;
-    }
-
+    if (appState.energy < 2) { toast("⚡ Reactor recharging!"); return; }
     const dmg = appState.basePower * appState.multiplier;
     appState.pts += dmg;
     appState.energy = Math.max(0, appState.energy - 2);
     appState.scores[appState.nation] = (Number(appState.scores[appState.nation]) || 0) + dmg;
 
-    spinVelocity = 0.095;
-    shockwave = 1.0;
-    spawnImpactSparks();
-
+    spinVelocity = 0.095; shockwave = 1.0; spawnImpactSparks();
     const flagEl = document.getElementById("centerFlag");
     flagEl.style.transform = "scale(1.24)";
     setTimeout(() => { flagEl.style.transform = "scale(1)"; }, 85);
 
     const stage = document.getElementById("planetStage");
-    stage.classList.remove("stage-shake");
-    void stage.offsetWidth;
-    stage.classList.add("stage-shake");
+    stage.classList.remove("stage-shake"); void stage.offsetWidth; stage.classList.add("stage-shake");
 
     popDamage(e, `+${dmg}`);
     updateCombatHUD();
@@ -536,8 +462,7 @@
 
   function popDamage(e, label) {
     const el = document.createElement("div");
-    el.className = "dmg-pop";
-    el.textContent = label;
+    el.className = "dmg-pop"; el.textContent = label;
     const x = e && e.clientX ? e.clientX : window.innerWidth / 2;
     const y = e && e.clientY ? e.clientY : 250;
     el.style.left = (x - 18 + (Math.random() * 28 - 14)) + "px";
@@ -567,10 +492,7 @@
   let syncDebounce = null;
   function queueFirebaseSync() {
     clearTimeout(syncDebounce);
-    syncDebounce = setTimeout(() => {
-      pushUserSync();
-      pushNationSync();
-    }, 550);
+    syncDebounce = setTimeout(() => { pushUserSync(); pushNationSync(); }, 550);
   }
 
   async function pullFirebaseState() {
@@ -585,35 +507,51 @@
       if (nationsObj && typeof nationsObj === "object") appState.scores = nationsObj;
       if (usersObj && typeof usersObj === "object") {
         appState.users = usersObj;
-        if (usersObj[appState.userId]) {
-          const saved = usersObj[appState.userId];
-          appState.pts = Number(saved.pts || 0);
-          appState.nation = saved.nation || appState.nation;
-          appState.multiplier = Number(saved.multiplier || 1);
-          appState.tonSpent = Number(saved.tonSpent || 0);
-          appState.joins = Number(saved.joins || 1) + 1;
-          appState.referrals = Number(saved.referrals || 0);
+        if (appState.tgId && usersObj[appState.tgId]) {
+          const existing = usersObj[appState.tgId];
+          appState.pts = Number(existing.pts || 0);
+          appState.nation = existing.nation || appState.nation;
+          appState.multiplier = Number(existing.multiplier || 1);
+          appState.tonSpent = Number(existing.tonSpent || 0);
+          appState.joins = Number(existing.joins || 1) + 1;
+          appState.referrals = Number(existing.referrals || 0);
+          appState.referredBy = existing.referredBy || appState.referredBy;
           document.getElementById("nationSelect").value = appState.nation;
-          document.getElementById("squadTotalTxt").textContent = `${appState.referrals} Friends`;
           refreshFlagHUD();
+        } else if (appState.tgId && appState.referredBy && usersObj[appState.referredBy]) {
+          const inviter = usersObj[appState.referredBy];
+          await fetch(`${FIREBASE_ROOT}/users/${appState.referredBy}.json`, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              pts: Number(inviter.pts || 0) + 1000,
+              referrals: Number(inviter.referrals || 0) + 1
+            })
+          });
+          appState.pts = 500;
+          toast("🎁 Referral bonus +500 PTS activated!");
         }
       }
-      document.getElementById("dbBadge").textContent = "● LIVE DB";
+
+      document.getElementById("dbBadge").textContent = appState.tgId ? `● TG: ${appState.tgId}` : "● LIVE DB";
+      updateSquadUI();
       updateCombatHUD();
       renderAdminTable(appState.adminTab);
-      pushUserSync();
+      if (appState.tgId) await pushUserSync();
     } catch (err) {
-      document.getElementById("dbBadge").textContent = "● LOCAL CACHE";
+      document.getElementById("dbBadge").textContent = "● DB ERROR";
       renderLeaderboards();
     }
   }
 
   async function pushUserSync() {
+    if (!appState.tgId) return;
     try {
-      await fetch(`${FIREBASE_ROOT}/users/${appState.userId}.json`, {
+      await fetch(`${FIREBASE_ROOT}/users/${appState.tgId}.json`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          tgId: appState.tgId,
           username: appState.username,
           nation: appState.nation,
           pts: appState.pts,
@@ -621,6 +559,7 @@
           tonSpent: appState.tonSpent,
           joins: appState.joins,
           referrals: appState.referrals,
+          referredBy: appState.referredBy,
           updatedAt: Date.now()
         })
       });
@@ -637,20 +576,35 @@
     } catch (e) {}
   }
 
+  function updateSquadUI() {
+    if (!appState.tgId) return;
+    const myRecruits = Object.entries(appState.users || {}).filter(([id, u]) => String(u.referredBy) === appState.tgId);
+    const count = Math.max(appState.referrals, myRecruits.length);
+    document.getElementById("squadTotalTxt").textContent = `${count} Friends`;
+    document.getElementById("squadListContainer").innerHTML = myRecruits.map(([id, u]) => `
+      <div class="rank-row">
+        <div class="rank-left"><span>🎖</span><strong style="font-size:12px;">@${u.username || id} (${id})</strong></div>
+        <span class="rank-pts">+1,000 PTS</span>
+      </div>
+    `).join("");
+  }
+
+  function shareTelegramInvite() {
+    if (!appState.tgId) { toast("⚠️ Oyunu Telegram botu içinden başlatmalısın!"); return; }
+    const link = document.getElementById("inviteUrlVal").textContent;
+    const text = encodeURIComponent("🌍 Join my Squad in FLAG WAR 3D! Tap for your country & win TON rewards!");
+    const shareUrl = `https://t.me{encodeURIComponent(link)}&text=${text}`;
+    if (window.Telegram && window.Telegram.WebApp) window.Telegram.WebApp.openTelegramLink(shareUrl);
+    else window.open(shareUrl, "_blank");
+  }
+
   function renderLeaderboards() {
     const query = (document.getElementById("nationSearch").value || "").trim().toUpperCase();
-    const ranked = COUNTRIES.map(c => ({
-      ...c,
-      pts: Number(appState.scores[c.code] || 0)
-    })).sort((a, b) => b.pts - a.pts);
+    const ranked = COUNTRIES.map(c => ({ ...c, pts: Number(appState.scores[c.code] || 0) })).sort((a, b) => b.pts - a.pts);
 
     document.getElementById("top3Container").innerHTML = ranked.slice(0, 3).map((c, idx) => `
       <div class="rank-row ${idx === 0 ? 'gold-rank' : ''}">
-        <div class="rank-left">
-          <span class="rank-pos">#${idx + 1}</span>
-          <span style="font-size:20px;">${c.flag}</span>
-          <strong style="font-size:12px;">${c.name}</strong>
-        </div>
+        <div class="rank-left"><span class="rank-pos">#${idx + 1}</span><span style="font-size:20px;">${c.flag}</span><strong style="font-size:12px;">${c.name}</strong></div>
         <span class="rank-pts">${c.pts.toLocaleString()} PTS</span>
       </div>
     `).join("");
@@ -660,11 +614,7 @@
       const realRank = ranked.findIndex(r => r.code === c.code) + 1;
       return `
         <div class="rank-row ${realRank === 1 ? 'gold-rank' : ''}">
-          <div class="rank-left">
-            <span class="rank-pos">#${realRank}</span>
-            <span style="font-size:18px;">${c.flag}</span>
-            <span style="font-size:12px;font-weight:700;">${c.name}</span>
-          </div>
+          <div class="rank-left"><span class="rank-pos">#${realRank}</span><span style="font-size:18px;">${c.flag}</span><span style="font-size:12px;font-weight:700;">${c.name}</span></div>
           <span class="rank-pts">${c.pts.toLocaleString()}</span>
         </div>
       `;
@@ -673,91 +623,143 @@
 
   function renderAdminTable(mode) {
     appState.adminTab = mode;
-    ["taps", "joins", "ton"].forEach(m => {
-      document.getElementById("btn-f-" + m).classList.toggle("active", m === mode);
-    });
+    ["taps", "joins", "ton"].forEach(m => document.getElementById("btn-f-" + m).classList.toggle("active", m === mode));
+
+    const searchQ = (document.getElementById("adminSearchInput")?.value || "").toLowerCase().trim();
+    const list = Object.entries(appState.users || {})
+      .filter(([uid]) => /^\d+$/.test(uid))
+      .map(([uid, u]) => ({
+        uid,
+        username: u.username || ("ID_" + uid),
+        nation: u.nation || "TR",
+        pts: Number(u.pts || 0),
+        joins: Number(u.joins || 1),
+        tonSpent: Number(u.tonSpent || 0),
+        referrals: Number(u.referrals || 0)
+      }));
+
+    const totalPts = list.reduce((acc, u) => acc + u.pts, 0);
+    const totalTon = list.reduce((acc, u) => acc + u.tonSpent, 0);
+    document.getElementById("kpiUsers").textContent = list.length;
+    document.getElementById("kpiPts").textContent = totalPts.toLocaleString();
+    document.getElementById("kpiTon").textContent = totalTon.toFixed(1) + " TON";
+    document.getElementById("adminTotalUsers").textContent = `${list.length} GERÇEK TG`;
+
+    let filtered = searchQ ? list.filter(u => u.username.toLowerCase().includes(searchQ) || u.uid.includes(searchQ)) : list;
+    if (mode === "taps") filtered.sort((a, b) => b.pts - a.pts);
+    if (mode === "joins") filtered.sort((a, b) => b.joins - a.joins);
+    if (mode === "ton") filtered.sort((a, b) => b.tonSpent - a.tonSpent);
 
     const box = document.getElementById("adminListBox");
-    const list = Object.entries(appState.users || {}).map(([uid, u]) => ({
-      uid,
-      username: u.username || uid,
-      nation: u.nation || "TR",
-      pts: Number(u.pts || 0),
-      joins: Number(u.joins || 1),
-      tonSpent: Number(u.tonSpent || 0)
-    }));
-
-    document.getElementById("adminTotalUsers").textContent = `${list.length} COMMANDERS`;
-
-    if (list.length === 0) {
-      box.innerHTML = `<div class="rank-row"><span style="font-size:12px;color:var(--text-muted);">Henüz kayıtlı kullanıcı bulunamadı.</span></div>`;
+    if (filtered.length === 0) {
+      box.innerHTML = `<div class="rank-row"><span style="font-size:12px;color:var(--text-muted);">Henüz gerçek Telegram ID kaydı yok.</span></div>`;
       return;
     }
 
-    if (mode === "taps") list.sort((a, b) => b.pts - a.pts);
-    if (mode === "joins") list.sort((a, b) => b.joins - a.joins);
-    if (mode === "ton") list.sort((a, b) => b.tonSpent - a.tonSpent);
-
-    box.innerHTML = list.slice(0, 40).map((u, idx) => {
-      let badge = `${u.pts.toLocaleString()} PTS`;
-      if (mode === "joins") badge = `${u.joins} Giriş`;
-      if (mode === "ton") badge = `${u.tonSpent} TON`;
-      return `
-        <div class="rank-row">
-          <div class="rank-left">
-            <span class="rank-pos">#${idx + 1}</span>
-            <div>
-              <div style="font-size:12px;font-weight:800;">@${u.username}</div>
-              <div style="font-size:10px;color:var(--text-muted);">${u.uid} • ${u.nation}</div>
-            </div>
+    box.innerHTML = filtered.slice(0, 50).map((u, idx) => `
+      <div class="adm-user-card">
+        <div class="adm-user-top">
+          <div>
+            <strong style="font-size:13px;color:#fff;">#${idx + 1} @${u.username}</strong>
+            <div style="font-size:10px;color:var(--cyan-bright);">TG ID: ${u.uid} • ${u.nation} • ${u.joins} Giriş • ${u.referrals} Davet</div>
           </div>
-          <span class="score-val">${badge}</span>
+          <div style="text-align:right;">
+            <div style="font-size:12px;font-weight:900;color:var(--cyan-bright);">${u.pts.toLocaleString()} PTS</div>
+            <div style="font-size:10px;font-weight:800;color:var(--gold-bright);">${u.tonSpent} TON</div>
+          </div>
         </div>
-      `;
-    }).join("");
+        <div class="adm-actions">
+          <button class="adm-mini-btn" onclick="adminAddPts('${u.uid}', 5000)">+5K PTS</button>
+          <button class="adm-mini-btn gold" onclick="adminAddPts('${u.uid}', 50000)">+50K PTS</button>
+          <button class="adm-mini-btn red" onclick="adminDeleteUser('${u.uid}')">Sil</button>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  async function adminAddPts(uid, amount) {
+    const target = appState.users[uid];
+    if (!target) return;
+    await fetch(`${FIREBASE_ROOT}/users/${uid}.json`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ pts: Number(target.pts || 0) + amount })
+    });
+    toast(`✅ TG ID ${uid} hesabına +${amount.toLocaleString()} PTS eklendi!`);
+    pullFirebaseState();
+  }
+
+  async function adminDeleteUser(uid) {
+    if (!confirm(`TG ID ${uid} kaydı silinsin mi?`)) return;
+    await fetch(`${FIREBASE_ROOT}/users/${uid}.json`, { method: "DELETE" });
+    toast("🗑 Kayıt silindi.");
+    pullFirebaseState();
   }
 
   async function resetSeasonData() {
     if (!confirm("DİKKAT: Tüm ülke sıralama puanları sıfırlanacak. Emin misin?")) return;
     appState.scores = {};
-    try {
-      await fetch(`${FIREBASE_ROOT}/nations.json`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({})
-      });
-      toast("🗑 Sezon puanları sıfırlandı!");
-      updateCombatHUD();
-    } catch (e) {
-      toast("Veritabanı bağlantı hatası.");
-    }
+    await fetch(`${FIREBASE_ROOT}/nations.json`, {
+      method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({})
+    });
+    toast("🗑 Sezon puanları sıfırlandı!");
+    updateCombatHUD();
   }
 
-  function chooseTonPack(ton, pts, mult) {
-    appState.selectedTon = ton;
-    appState.selectedPts = pts;
-    appState.selectedMult = mult;
-    toast(`Selected ${ton} TON pack. Send TON with Memo & click Verify.`);
+  function payWithTon(tonAmount, ptsReward, multReward) {
+    if (!appState.tgId) { toast("⚠️ Ödeme için oyunu Telegram içinden başlatmalısın!"); return; }
+    appState.selectedTon = tonAmount;
+    appState.selectedPts = ptsReward;
+    appState.selectedMult = multReward;
+
+    const memo = "FW_" + appState.tgId;
+    const nanoTon = Math.round(tonAmount * 1000000000);
+    const tonDeepLink = `ton://transfer/${TON_WALLET}?amount=${nanoTon}&text=${encodeURIComponent(memo)}`;
+
+    toast(`🚀 Opening TON Wallet (${tonAmount} TON • Memo: ${memo})...`);
+    if (window.Telegram && window.Telegram.WebApp) window.Telegram.WebApp.openLink(tonDeepLink);
+    else window.location.href = tonDeepLink;
   }
 
   async function verifyTonDeposit() {
-    if (!appState.selectedTon) {
-      toast("Select a TON package first (0.1 / 0.5 / 2.0 TON).");
-      return;
-    }
-    toast("🔍 Verifying TON transaction for " + document.getElementById("tonMemoVal").textContent + "...");
-    setTimeout(async () => {
-      appState.pts += appState.selectedPts;
-      appState.tonSpent += appState.selectedTon;
-      if (appState.selectedMult > 1) appState.multiplier = appState.selectedMult;
-      appState.scores[appState.nation] = (Number(appState.scores[appState.nation]) || 0) + appState.selectedPts;
+    if (!appState.tgId) { toast("⚠️ Telegram ID algılanamadı."); return; }
+    if (!appState.selectedTon) { toast("Önce 0.1 / 0.5 / 2.0 TON paketlerinden birine dokun!"); return; }
 
-      await pushUserSync();
-      await pushNationSync();
-      updateCombatHUD();
-      toast(`✅ Verified! +${appState.selectedPts.toLocaleString()} PTS deployed!`);
-      appState.selectedTon = 0;
-    }, 1100);
+    const memo = "FW_" + appState.tgId;
+    const expectedNano = Math.round(appState.selectedTon * 1000000000);
+    const btn = document.getElementById("verifyBtn");
+    btn.textContent = "⏳ CHECKING TON BLOCKCHAIN...";
+
+    try {
+      const res = await fetch(`https://toncenter.com{TON_WALLET}&limit=15`);
+      const data = await res.json();
+      const txs = data.result || [];
+
+      const matched = txs.find(tx => {
+        const inMsg = tx.in_msg || {};
+        const val = Number(inMsg.value || 0);
+        const msgText = (inMsg.message || "").trim();
+        return msgText === memo && val >= expectedNano * 0.95;
+      });
+
+      if (matched) {
+        appState.pts += appState.selectedPts;
+        appState.tonSpent += appState.selectedTon;
+        if (appState.selectedMult > 1) appState.multiplier = appState.selectedMult;
+        appState.scores[appState.nation] = (Number(appState.scores[appState.nation]) || 0) + appState.selectedPts;
+
+        await pushUserSync();
+        await pushNationSync();
+        updateCombatHUD();
+        toast(`✅ TON Payment Verified! +${appState.selectedPts.toLocaleString()} PTS!`);
+        appState.selectedTon = 0;
+      } else {
+        toast(`❌ Payment with Memo "${memo}" not found yet. Wait 15s & retry.`);
+      }
+    } catch (e) {
+      toast("⚠️ TON API busy, retry in 10s.");
+    }
+    btn.textContent = "✅ VERIFY MY TON PAYMENT";
   }
 
   function switchTab(name) {
@@ -765,7 +767,7 @@
     document.querySelectorAll(".nav-item").forEach(b => b.classList.remove("active"));
     document.getElementById("tab-" + name).classList.add("active");
     document.getElementById("nav-" + name).classList.add("active");
-    if (name === "admin") pullFirebaseState();
+    if (name === "admin" || name === "squad") pullFirebaseState();
   }
 
   function copyField(id, msg) {
@@ -776,10 +778,9 @@
 
   function toast(msg) {
     const el = document.getElementById("toastBanner");
-    el.textContent = msg;
-    el.style.display = "block";
+    el.textContent = msg; el.style.display = "block";
     clearTimeout(window._tTimer);
-    window._tTimer = setTimeout(() => { el.style.display = "none"; }, 2600);
+    window._tTimer = setTimeout(() => { el.style.display = "none"; }, 2800);
   }
 
   bootTelegramUser();
