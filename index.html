@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>FLAG WAR - Global Arena</title>
+  <script src="https://telegram.org"></script>
   <style>
     :root {
       --bg: #040714;
@@ -24,7 +25,6 @@
 
     #fxCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 60; }
 
-    /* Üst HUD Bar */
     .top-hud {
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
       background: var(--glass); border: 1px solid var(--border);
@@ -49,7 +49,6 @@
       box-shadow: 0 0 12px rgba(0, 152, 234, 0.5);
     }
 
-    /* Liderlik Şeridi */
     .leader-strip { display: flex; gap: 6px; margin-bottom: 6px; }
     .leader-item {
       flex: 1; background: var(--glass); border: 1px solid rgba(255,255,255,0.12);
@@ -71,7 +70,6 @@
     }
     @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
 
-    /* Gerçek Dünya Haritası Sahnesi */
     .map-stage {
       position: relative;
       background: radial-gradient(circle at 50% 45%, #122456 0%, #050a1f 100%);
@@ -88,10 +86,9 @@
     }
 
     #worldMapCanvas {
-      width: 100%; height: 205px; display: block;
+      width: 100%; height: 210px; display: block;
     }
 
-    /* Ülke Seçimi ve Enerji */
     .controls-box { padding: 0 8px; }
     .country-row {
       display: flex; justify-content: space-between; align-items: center;
@@ -117,7 +114,6 @@
       box-shadow: 0 0 12px var(--cyan); transition: width 0.2s;
     }
 
-    /* 3D Saldırı ve Boost Butonları */
     .action-row { display: flex; gap: 8px; }
     .attack-btn {
       flex: 2.2; padding: 14px 10px; border: 1px solid rgba(255,255,255,0.3); border-radius: 16px;
@@ -195,7 +191,7 @@
       <div class="globe-icon">🌍</div>
       <div class="score-pill">⚡ <span id="userScore">0</span> PTS</div>
     </div>
-    <button class="wallet-btn" id="walletBtn" onclick="connectWallet()">💎 Connect TON</button>
+    <button class="wallet-btn" id="walletBtn" onclick="copyWallet()">💎 UQD4...xoNI</button>
   </div>
 
   <!-- 1. SEKME: KÜRESEL DÜNYA HARİTASI ARENASI -->
@@ -251,7 +247,7 @@
     <div class="glass-card">
       <h3 style="margin:0 0 4px 0; color:var(--gold);">⚡ MEGA BOOST PACKS</h3>
       <p style="margin:0 0 12px 0; font-size:12px; color:#94a3b8;">
-        Send TON via Tonkeeper / Telegram Wallet to boost your country to #1!
+        Send TON via Tonkeeper to boost your country to #1 on the Global Map!
       </p>
 
       <div class="shop-item">
@@ -259,7 +255,7 @@
           <div style="font-weight:800; font-size:14px;">🚀 x2 Permanent Tap Power</div>
           <div style="font-size:11px; color:#94a3b8;">+5,000 Instant Country Points</div>
         </div>
-        <button class="ton-buy-btn" onclick="payTon(0.1, 5000, 2)">0.1 TON</button>
+        <button class="ton-buy-btn" onclick="payTon(0.1)">0.1 TON</button>
       </div>
 
       <div class="shop-item">
@@ -267,7 +263,7 @@
           <div style="font-weight:800; font-size:14px;">💣 Nuclear Strike Pack</div>
           <div style="font-size:11px; color:#94a3b8;">+30,000 Instant Country Points</div>
         </div>
-        <button class="ton-buy-btn" onclick="payTon(0.5, 30000, 5)">0.5 TON</button>
+        <button class="ton-buy-btn" onclick="payTon(0.5)">0.5 TON</button>
       </div>
 
       <div class="shop-item">
@@ -275,7 +271,13 @@
           <div style="font-weight:800; font-size:14px;">👑 Emperor Flag Shield</div>
           <div style="font-size:11px; color:#94a3b8;">+150,000 Points + VIP Badge</div>
         </div>
-        <button class="ton-buy-btn" onclick="payTon(2.0, 150000, 10)">2.0 TON</button>
+        <button class="ton-buy-btn" onclick="payTon(2.0)">2.0 TON</button>
+      </div>
+
+      <div style="margin-top:10px; text-align:center;">
+        <button class="ton-buy-btn" style="width:100%; background:#1e293b; color:#00f3ff; border:1px solid #00f3ff;" onclick="verifyTonPayment()">
+          🔄 VERIFY TON PAYMENT
+        </button>
       </div>
     </div>
   </div>
@@ -306,6 +308,7 @@
   </div>
 
   <script>
+    const DB_URL = "https://firebaseio.com";
     const MY_TON_WALLET = "UQD4i4t0mUG0Uy9aIvyeVwUiEV3I28iQiYBBuvM7caQ1xoNI";
     const BOT_USERNAME = "FlagWarGlobalbot";
 
@@ -313,7 +316,8 @@
     if (tg) { tg.ready(); tg.expand(); }
 
     const tgUser = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
-    const userId = (tgUser && tgUser.id) ? String(tgUser.id) : "player_777";
+    const userId = (tgUser && tgUser.id) ? String(tgUser.id) : ("guest_" + Math.floor(Math.random() * 100000));
+    const startParam = (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) ? tg.initDataUnsafe.start_param : "";
 
     const countryMeta = {
       TR: { name: "🇹🇷 TURKEY", short: "🇹🇷 TR", color: "#ff0055", flag: "🇹🇷" },
@@ -325,87 +329,87 @@
       IR: { name: "🇮🇷 IRAN", short: "🇮🇷 IR", color: "#22c55e", flag: "🇮🇷" }
     };
 
-    const storeKey = "flagwar_v3_" + userId;
-    let state = JSON.parse(localStorage.getItem(storeKey)) || {
+    let globalPts = { TR: 42800, BR: 31400, RU: 28900, US: 24100, DE: 19500, IN: 18200, IR: 15600 };
+    let pendingDelta = { TR: 0, BR: 0, RU: 0, US: 0, DE: 0, IN: 0, IR: 0 };
+
+    let userState = {
       score: 0,
       energy: 100,
       multiplier: 1,
       country: "TR",
-      walletConnected: false,
       refCount: 0,
       refEarn: 0,
-      flashCountry: null,
-      pts: { TR: 42800, BR: 31400, RU: 28900, US: 24100, DE: 19500, IN: 18200, IR: 15600 }
+      referredBy: null,
+      claimedTxs: [],
+      flashCountry: null
     };
 
-    function save() {
-      localStorage.setItem(storeKey, JSON.stringify(state));
-      renderUI();
+    function drawSmoothPolygon(ctx, points, W, H) {
+      ctx.beginPath();
+      ctx.moveTo(points[0][0] * W, points[0][1] * H);
+      for (let i = 0; i < points.length; i++) {
+        const curr = points[i];
+        const next = points[(i + 1) % points.length];
+        const midX = ((curr[0] + next[0]) / 2) * W;
+        const midY = ((curr[1] + next[1]) / 2) * H;
+        ctx.quadraticCurveTo(curr[0] * W, curr[1] * H, midX, midY);
+      }
+      ctx.closePath();
     }
 
-    // GERÇEK DÜNYA KITALARI VE PARLAYAN BÖLGELER ÇİZİMİ (CANVAS)
     function drawWorldMap() {
       const canvas = document.getElementById("worldMapCanvas");
       if (!canvas) return;
       const ctx = canvas.getContext("2d");
       const rect = canvas.getBoundingClientRect();
       canvas.width = rect.width || 330;
-      canvas.height = rect.height || 205;
+      canvas.height = rect.height || 210;
 
       const W = canvas.width;
       const H = canvas.height;
       ctx.clearRect(0, 0, W, H);
 
-      // Kıtaların Koordinat Poligonları (Oransal 0-1 arası)
       const regions = [
-        { key: "US", flag: "🇺🇸", fx: 0.17, fy: 0.30, poly: [[0.06,0.16],[0.24,0.13],[0.30,0.24],[0.26,0.42],[0.19,0.52],[0.14,0.45],[0.09,0.32]] },
-        { key: "BR", flag: "🇧🇷", fx: 0.27, fy: 0.72, poly: [[0.22,0.56],[0.31,0.56],[0.36,0.70],[0.31,0.90],[0.25,0.94],[0.23,0.75]] },
-        { key: "DE", flag: "🇩🇪", fx: 0.50, fy: 0.24, poly: [[0.44,0.15],[0.56,0.14],[0.58,0.31],[0.51,0.36],[0.45,0.34],[0.43,0.24]] },
-        { key: "TR", flag: "🇹🇷", fx: 0.57, fy: 0.42, poly: [[0.52,0.36],[0.64,0.35],[0.66,0.47],[0.59,0.53],[0.53,0.46]] },
-        { key: "RU", flag: "🇷🇺", fx: 0.74, fy: 0.22, poly: [[0.58,0.11],[0.90,0.12],[0.95,0.27],[0.86,0.36],[0.65,0.34],[0.58,0.26]] },
-        { key: "IR", flag: "🇮🇷", fx: 0.50, fy: 0.65, poly: [[0.44,0.40],[0.53,0.43],[0.59,0.56],[0.55,0.82],[0.49,0.85],[0.46,0.64],[0.42,0.52]] },
-        { key: "IN", flag: "🇮🇳", fx: 0.74, fy: 0.50, poly: [[0.66,0.37],[0.84,0.37],[0.87,0.54],[0.76,0.64],[0.69,0.61],[0.65,0.48]] },
-        { key: "AU", flag: "🇦🇺", fx: 0.85, fy: 0.80, poly: [[0.78,0.71],[0.91,0.71],[0.94,0.85],[0.85,0.91],[0.77,0.84]] }
+        { key: "US", flag: "🇺🇸", fx: 0.17, fy: 0.30, poly: [[0.04,0.14],[0.16,0.10],[0.27,0.14],[0.31,0.25],[0.26,0.38],[0.21,0.48],[0.17,0.53],[0.13,0.44],[0.08,0.34],[0.03,0.22]] },
+        { key: "DE", flag: "", fx: 0, fy: 0, poly: [[0.32,0.06],[0.39,0.05],[0.41,0.13],[0.35,0.16]] },
+        { key: "BR", flag: "🇧🇷", fx: 0.28, fy: 0.72, poly: [[0.21,0.55],[0.29,0.54],[0.36,0.65],[0.34,0.80],[0.28,0.94],[0.24,0.92],[0.23,0.75],[0.19,0.62]] },
+        { key: "DE", flag: "🇩🇪", fx: 0.50, fy: 0.24, poly: [[0.43,0.14],[0.52,0.11],[0.57,0.17],[0.56,0.30],[0.49,0.35],[0.43,0.33],[0.42,0.23]] },
+        { key: "TR", flag: "🇹🇷", fx: 0.57, fy: 0.40, poly: [[0.51,0.35],[0.62,0.34],[0.65,0.44],[0.58,0.50],[0.51,0.45]] },
+        { key: "RU", flag: "🇷🇺", fx: 0.75, fy: 0.21, poly: [[0.57,0.10],[0.76,0.08],[0.94,0.13],[0.96,0.26],[0.86,0.34],[0.66,0.33],[0.57,0.26]] },
+        { key: "IR", flag: "🇮🇷", fx: 0.50, fy: 0.65, poly: [[0.43,0.38],[0.51,0.41],[0.59,0.53],[0.56,0.75],[0.51,0.86],[0.47,0.82],[0.45,0.62],[0.40,0.49]] },
+        { key: "IN", flag: "🇮🇳", fx: 0.74, fy: 0.49, poly: [[0.65,0.35],[0.85,0.35],[0.89,0.49],[0.81,0.61],[0.74,0.65],[0.68,0.57],[0.64,0.45]] },
+        { key: "AU", flag: "🇦🇺", fx: 0.85, fy: 0.80, poly: [[0.77,0.70],[0.88,0.68],[0.94,0.78],[0.91,0.89],[0.81,0.90],[0.76,0.81]] }
       ];
 
       regions.forEach(reg => {
         const meta = countryMeta[reg.key] || { color: "#06b6d4" };
-        const isFlashing = state.flashCountry === reg.key;
-        const isSelected = state.country === reg.key;
+        const isFlashing = userState.flashCountry === reg.key;
+        const isSelected = userState.country === reg.key;
 
         ctx.save();
-        ctx.beginPath();
-        reg.poly.forEach((pt, idx) => {
-          const x = pt[0] * W;
-          const y = pt[1] * H;
-          if (idx === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        });
-        ctx.closePath();
+        drawSmoothPolygon(ctx, reg.poly, W, H);
 
-        // Neon Glow & Dolgu
         ctx.shadowColor = isFlashing ? "#ffffff" : meta.color;
-        ctx.shadowBlur = isFlashing ? 24 : (isSelected ? 16 : 8);
+        ctx.shadowBlur = isFlashing ? 25 : (isSelected ? 18 : 10);
         ctx.fillStyle = isFlashing ? "#ffffff" : meta.color;
         ctx.globalAlpha = isFlashing ? 0.95 : (isSelected ? 0.88 : 0.68);
         ctx.fill();
 
-        // Kıta Sınır Çizgisi
         ctx.globalAlpha = 0.9;
-        ctx.lineWidth = isSelected ? 2 : 1.2;
-        ctx.strokeStyle = isSelected ? "#ffd700" : "rgba(255,255,255,0.7)";
+        ctx.lineWidth = isSelected ? 2.2 : 1.2;
+        ctx.strokeStyle = isSelected ? "#ffd700" : "rgba(255,255,255,0.75)";
         ctx.stroke();
         ctx.restore();
 
-        // Bayrak İkonu
-        ctx.font = "16px sans-serif";
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillText(reg.flag, reg.fx * W, reg.fy * H);
+        if (reg.flag) {
+          ctx.font = "16px sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(reg.flag, reg.fx * W, reg.fy * H);
+        }
       });
     }
 
-    // Canlı Savaş Akışı
     const feedMessages = [
       "🔥 @emre_99 tapped x50 for 🇹🇷 TURKEY • @lucas_br boosted 🇧🇷 BRAZIL",
       "⚡ @vlad_x launched Mega Strike for 🇷🇺 RUSSIA (+5,000 PTS)",
@@ -419,15 +423,13 @@
       document.getElementById("onlineCount").innerText = (14800 + Math.floor(Math.random() * 250)).toLocaleString();
     }, 3500);
 
-    // Enerji Yenileme
     setInterval(() => {
-      if (state.energy < 100) {
-        state.energy = Math.min(100, state.energy + 2);
+      if (userState.energy < 100) {
+        userState.energy = Math.min(100, userState.energy + 2);
         renderUI();
       }
     }, 1000);
 
-    // Partikül Efekti
     const fxCanvas = document.getElementById("fxCanvas");
     const fCtx = fxCanvas.getContext("2d");
     let sparks = [];
@@ -466,48 +468,86 @@
     }
 
     function attackTap(e) {
-      if (state.energy < 5) return;
-      const gain = 10 * state.multiplier;
-      state.energy -= 5;
-      state.score += gain;
-      state.pts[state.country] += gain;
-      state.flashCountry = state.country;
+      if (userState.energy < 5) return;
+      const gain = 10 * userState.multiplier;
+      userState.energy -= 5;
+      userState.score += gain;
+      globalPts[userState.country] += gain;
+      pendingDelta[userState.country] += gain;
+      userState.flashCountry = userState.country;
 
       if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred("light");
-      burst(e.clientX || 180, e.clientY || 420, countryMeta[state.country].color);
+      burst(e.clientX || 180, e.clientY || 420, countryMeta[userState.country].color);
       floatLabel(e.clientX || 180, e.clientY || 400, "+" + gain);
-      save();
+      renderUI();
 
       setTimeout(() => {
-        state.flashCountry = null;
+        userState.flashCountry = null;
         drawWorldMap();
       }, 160);
     }
 
-    // TON Cüzdan Bağlantısı & Doğrudan Tonkeeper Ödemesi
-    function connectWallet() {
-      state.walletConnected = true;
-      save();
-      alert("💎 TON Wallet Ready! Select any boost pack in the BOOST tab to pay directly via Tonkeeper / Telegram Wallet.");
+    // GÜVENLİ HTTPS TONKEEPER ÖDEME YÖNLENDİRMESİ (ÇÖKME YAPMAZ)
+    function payTon(amountTon) {
+      const nano = Math.floor(amountTon * 1000000000);
+      const payUrl = "https://tonkeeper.com" + MY_TON_WALLET + "?amount=" + nano + "&text=FW_" + userId;
+
+      if (tg && tg.openLink) {
+        tg.openLink(payUrl);
+      } else {
+        window.open(payUrl, "_blank");
+      }
     }
 
-    function payTon(amountTon, bonusPts, mult) {
-      const nano = Math.floor(amountTon * 1000000000);
-      const tonLink = "ton://transfer/" + MY_TON_WALLET + "?amount=" + nano + "&text=FlagWarBoost";
-      if (tg && tg.openLink) {
-        tg.openLink(tonLink);
-      } else {
-        window.location.href = tonLink;
+    // GERÇEK TON TRANSFERİ DOĞRULAMA (TONAPI)
+    async function verifyTonPayment() {
+      try {
+        const res = await fetch("https://tonapi.io" + MY_TON_WALLET + "/transactions?limit=15");
+        const data = await res.json();
+        const txs = data.transactions || [];
+        const tag = "FW_" + userId;
+        let credited = false;
+
+        for (const tx of txs) {
+          const hash = tx.hash;
+          const inMsg = tx.in_msg;
+          if (!inMsg || !inMsg.value) continue;
+          const comment = (inMsg.decoded_body && inMsg.decoded_body.text) ? inMsg.decoded_body.text : "";
+          if (comment === tag && !(userState.claimedTxs || []).includes(hash)) {
+            const tonPaid = Number(inMsg.value) / 1000000000;
+            let pts = 5000, mult = 2;
+            if (tonPaid >= 1.9) { pts = 150000; mult = 10; }
+            else if (tonPaid >= 0.45) { pts = 30000; mult = 5; }
+
+            userState.claimedTxs = [...(userState.claimedTxs || []), hash];
+            userState.score += pts;
+            userState.multiplier = Math.max(userState.multiplier, mult);
+            globalPts[userState.country] += pts;
+            pendingDelta[userState.country] += pts;
+            credited = true;
+            await saveUserToDb();
+            renderUI();
+            alert("🎉 Verified! +" + pts.toLocaleString() + " PTS added!");
+            break;
+          }
+        }
+        if (!credited) {
+          alert("No new confirmed TON transaction found yet. Wait 15 seconds after sending and tap Verify again.");
+        }
+      } catch (e) {
+        alert("Verification network busy, try again in 10 seconds.");
       }
-      state.score += bonusPts;
-      state.pts[state.country] += bonusPts;
-      state.multiplier = Math.max(state.multiplier, mult);
-      save();
+    }
+
+    function copyWallet() {
+      navigator.clipboard.writeText(MY_TON_WALLET);
+      alert("💎 TON Wallet Copied:\n" + MY_TON_WALLET);
     }
 
     function changeCountry() {
-      state.country = document.getElementById("countrySelect").value;
-      save();
+      userState.country = document.getElementById("countrySelect").value;
+      saveUserToDb();
+      renderUI();
     }
 
     function copyRef() {
@@ -526,19 +566,18 @@
     }
 
     function renderUI() {
-      document.getElementById("userScore").innerText = state.score.toLocaleString();
-      document.getElementById("energyVal").innerText = state.energy;
-      document.getElementById("powerPct").innerText = state.energy + "%";
-      document.getElementById("energyFill").style.width = state.energy + "%";
-      document.getElementById("tapPower").innerText = "+" + (10 * state.multiplier);
-      document.getElementById("countrySelect").value = state.country;
-      document.getElementById("refCount").innerText = state.refCount;
-      document.getElementById("refEarn").innerText = state.refEarn.toLocaleString() + " PTS";
+      document.getElementById("userScore").innerText = userState.score.toLocaleString();
+      document.getElementById("energyVal").innerText = userState.energy;
+      document.getElementById("powerPct").innerText = userState.energy + "%";
+      document.getElementById("energyFill").style.width = userState.energy + "%";
+      document.getElementById("tapPower").innerText = "+" + (10 * userState.multiplier);
+      document.getElementById("countrySelect").value = userState.country;
+      document.getElementById("refCount").innerText = userState.refCount;
+      document.getElementById("refEarn").innerText = userState.refEarn.toLocaleString() + " PTS";
       document.getElementById("refInput").value = "https://t.me" + BOT_USERNAME + "?startapp=" + userId;
-      document.getElementById("walletBtn").innerText = state.walletConnected ? "💎 UQD4...xoNI" : "💎 Connect TON";
 
       const sorted = Object.keys(countryMeta)
-        .map(k => ({ name: countryMeta[k].short, pts: state.pts[k] }))
+        .map(k => ({ name: countryMeta[k].short, pts: globalPts[k] }))
         .sort((a, b) => b.pts - a.pts);
       const total = sorted.reduce((s, c) => s + c.pts, 0) || 1;
 
@@ -552,7 +591,106 @@
       drawWorldMap();
     }
 
-    renderUI();
+    async function initFirebase() {
+      renderUI();
+      try {
+        const [uRes, cRes] = await Promise.all([
+          fetch(`${DB_URL}/users/${userId}.json`),
+          fetch(`${DB_URL}/countries.json`)
+        ]);
+        const uData = await uRes.json();
+        const cData = await cRes.json();
+
+        if (cData) {
+          Object.keys(countryMeta).forEach(k => {
+            if (typeof cData[k] === "number") globalPts[k] = cData[k];
+          });
+        } else {
+          await fetch(`${DB_URL}/countries.json`, {
+            method: "PUT",
+            body: JSON.stringify(globalPts)
+          });
+        }
+
+        if (uData) {
+          userState = { ...userState, ...uData };
+        } else {
+          if (startParam && startParam !== userId) {
+            userState.referredBy = startParam;
+            userState.score += 500;
+            rewardReferrer(startParam);
+          }
+          await saveUserToDb();
+        }
+        renderUI();
+      } catch (e) {}
+    }
+
+    async function rewardReferrer(inviterId) {
+      try {
+        const res = await fetch(`${DB_URL}/users/${inviterId}.json`);
+        const inviter = await res.json();
+        if (inviter) {
+          await fetch(`${DB_URL}/users/${inviterId}.json`, {
+            method: "PUT",
+            body: JSON.stringify({
+              ...inviter,
+              score: (inviter.score || 0) + 1000,
+              refCount: (inviter.refCount || 0) + 1,
+              refEarn: (inviter.refEarn || 0) + 1000
+            })
+          });
+          if (inviter.referredBy) {
+            const res2 = await fetch(`${DB_URL}/users/${inviter.referredBy}.json`);
+            const inviter2 = await res2.json();
+            if (inviter2) {
+              await fetch(`${DB_URL}/users/${inviter.referredBy}.json`, {
+                method: "PUT",
+                body: JSON.stringify({
+                  ...inviter2,
+                  score: (inviter2.score || 0) + 100,
+                  refEarn: (inviter2.refEarn || 0) + 100
+                })
+              });
+            }
+          }
+        }
+      } catch (e) {}
+    }
+
+    async function saveUserToDb() {
+      try {
+        await fetch(`${DB_URL}/users/${userId}.json`, {
+          method: "PUT",
+          body: JSON.stringify(userState)
+        });
+      } catch (e) {}
+    }
+
+    setInterval(async () => {
+      try {
+        const hasPending = Object.values(pendingDelta).some(v => v > 0);
+        const res = await fetch(`${DB_URL}/countries.json`);
+        const latest = await res.json();
+        if (latest) {
+          Object.keys(countryMeta).forEach(k => {
+            const base = typeof latest[k] === "number" ? latest[k] : globalPts[k];
+            globalPts[k] = base + pendingDelta[k];
+          });
+        }
+        if (hasPending) {
+          pendingDelta = { TR: 0, BR: 0, RU: 0, US: 0, DE: 0, IN: 0, IR: 0 };
+          await fetch(`${DB_URL}/countries.json`, {
+            method: "PUT",
+            body: JSON.stringify(globalPts)
+          });
+          await saveUserToDb();
+        }
+        renderUI();
+      } catch (e) {}
+    }, 3000);
+
+    initFirebase();
   </script>
 </body>
 </html>
