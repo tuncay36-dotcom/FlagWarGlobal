@@ -14,7 +14,7 @@
 <style>
   :root {
     --bg-void: #03060c;
-    --bg-panel: rgba(9, 16, 29, 0.92);
+    --bg-panel: rgba(9, 16, 29, 0.94);
     --border-cyan: rgba(56, 189, 248, 0.35);
     --border-gold: rgba(245, 158, 11, 0.65);
     --cyan: #38bdf8;
@@ -79,7 +79,7 @@
     cursor: pointer; box-shadow: 0 8px 24px rgba(220, 38, 38, 0.55);
   }
   .btn-strike:active { transform: scale(0.97); }
-  .panel-card { background: var(--bg-panel); border: 1px solid var(--border-cyan); border-radius: 14px; padding: 14px; margin-bottom: 14px; }
+  .panel-card { background: var(--bg-panel); border: 1px solid var(--border-cyan); border-radius: 16px; padding: 15px; margin-bottom: 14px; }
   .panel-head { font-size: 12px; font-weight: 900; letter-spacing: 1.2px; text-transform: uppercase; color: var(--cyan); margin-bottom: 11px; display: flex; align-items: center; justify-content: space-between; }
   .search-input { width: 100%; background: rgba(4, 9, 18, 0.95); border: 1px solid var(--border-cyan); color: #fff; padding: 10px 12px; border-radius: 9px; font-size: 12px; margin-bottom: 10px; outline: none; }
   .rank-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 11px; background: rgba(5, 11, 22, 0.88); border: 1px solid rgba(148, 163, 184, 0.18); border-radius: 10px; margin-bottom: 8px; }
@@ -88,15 +88,66 @@
   .rank-pos { font-weight: 900; font-size: 12px; color: var(--text-muted); min-width: 26px; }
   .rank-row.gold-rank .rank-pos { color: var(--gold-bright); }
   .rank-pts { font-weight: 800; font-size: 12px; color: var(--cyan-bright); }
-  .wallet-panel { background: rgba(4, 9, 18, 0.96); border: 1px dashed var(--border-gold); border-radius: 11px; padding: 11px; margin-bottom: 12px; }
-  .copy-strip { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: rgba(15, 23, 42, 0.98); border: 1px solid rgba(56, 189, 248, 0.25); padding: 8px 10px; border-radius: 8px; margin-top: 6px; }
-  .mono-code { font-family: monospace; font-size: 11px; color: #e2e8f0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .btn-copy { background: rgba(56, 189, 248, 0.18); border: 1px solid var(--cyan); color: var(--cyan-bright); font-size: 10px; font-weight: 800; padding: 5px 9px; border-radius: 6px; cursor: pointer; flex-shrink: 0; }
-  .armory-card { display: flex; align-items: center; justify-content: space-between; padding: 12px; background: linear-gradient(135deg, rgba(14, 24, 43, 0.96), rgba(7, 13, 24, 0.96)); border: 1px solid var(--border-cyan); border-radius: 12px; margin-bottom: 9px; }
-  .armory-card h4 { font-size: 13px; font-weight: 800; color: #fff; margin-bottom: 3px; }
+
+  /* AYLIK 1. LİSTESİ KARTI */
+  .monthly-champion-card {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.24) 0%, rgba(15, 23, 42, 0.96) 100%);
+    border: 1.5px solid var(--gold-bright);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 14px;
+    box-shadow: 0 10px 28px rgba(245, 158, 11, 0.2);
+  }
+  .champ-badge {
+    display: inline-block;
+    background: var(--gold);
+    color: #000;
+    font-size: 10px;
+    font-weight: 900;
+    padding: 3px 9px;
+    border-radius: 99px;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+
+  /* BÜYÜTÜLMÜŞ PARA YATIRMA PANELİ */
+  .deposit-hero-box {
+    background: linear-gradient(180deg, rgba(14, 28, 54, 0.98) 0%, rgba(5, 11, 22, 0.98) 100%);
+    border: 1.5px solid var(--border-gold);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+  .deposit-guide {
+    font-size: 12px;
+    color: #cbd5e1;
+    line-height: 1.55;
+    margin-bottom: 12px;
+    background: rgba(2, 132, 199, 0.12);
+    border-left: 3px solid var(--cyan);
+    padding: 9px 11px;
+    border-radius: 0 8px 8px 0;
+  }
+  .deposit-field-label { font-size: 11px; font-weight: 800; color: var(--gold-bright); margin-top: 10px; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.8px; }
+  .copy-strip-lg {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    background: rgba(3, 7, 16, 0.98); border: 1px solid rgba(56, 189, 248, 0.4);
+    padding: 12px 12px; border-radius: 10px;
+  }
+  .mono-code-lg { font-family: monospace; font-size: 12px; font-weight: 700; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .btn-copy-lg { background: linear-gradient(135deg, #0284c7, #0369a1); border: 1px solid var(--cyan-bright); color: #fff; font-size: 11px; font-weight: 900; padding: 8px 12px; border-radius: 8px; cursor: pointer; flex-shrink: 0; }
+  .auto-scan-pill {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    margin-top: 12px; padding: 10px; border-radius: 10px;
+    background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.45);
+    font-size: 11px; font-weight: 800; color: var(--emerald);
+  }
+  .armory-card { display: flex; align-items: center; justify-content: space-between; padding: 14px; background: linear-gradient(135deg, rgba(14, 24, 43, 0.98), rgba(7, 13, 24, 0.98)); border: 1px solid var(--border-cyan); border-radius: 13px; margin-bottom: 10px; }
+  .armory-card h4 { font-size: 14px; font-weight: 900; color: #fff; margin-bottom: 3px; }
   .armory-card p { font-size: 11px; color: var(--gold-bright); font-weight: 700; }
-  .btn-ton-pay { background: linear-gradient(135deg, #0284c7, #0369a1); border: 1px solid #38bdf8; color: #fff; font-weight: 900; font-size: 12px; padding: 9px 13px; border-radius: 9px; cursor: pointer; }
-  .btn-verify-ton { width: 100%; padding: 13px; margin-top: 4px; border-radius: 10px; border: 1px solid var(--emerald); background: linear-gradient(135deg, #059669, #047857); color: #fff; font-weight: 900; font-size: 12px; letter-spacing: 1px; cursor: pointer; }
+  .btn-ton-pay { background: linear-gradient(135deg, #f59e0b, #d97706); border: 1px solid var(--gold-bright); color: #000; font-weight: 900; font-size: 13px; padding: 11px 16px; border-radius: 10px; cursor: pointer; }
+  .btn-verify-ton { width: 100%; padding: 14px; margin-top: 6px; border-radius: 12px; border: 1px solid var(--emerald); background: linear-gradient(135deg, #059669, #047857); color: #fff; font-weight: 900; font-size: 13px; letter-spacing: 1px; cursor: pointer; }
+
   .adm-kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
   .adm-kpi { background: rgba(4, 10, 22, 0.96); border: 1px solid rgba(245, 158, 11, 0.45); border-radius: 10px; padding: 10px 6px; text-align: center; }
   .adm-kpi span { display: block; font-size: 10px; color: var(--text-muted); font-weight: 700; margin-bottom: 3px; }
@@ -156,6 +207,17 @@
   </section>
 
   <section id="tab-rank" class="view-section">
+    <div class="monthly-champion-card">
+      <span class="champ-badge">👑 MONTHLY #1 GRAND PRIZE WINNER</span>
+      <div style="font-size:11px;color:#e2e8f0;margin-bottom:8px;">The #1 most active player at the end of the month wins the exclusive monthly TON payout!</div>
+      <div id="monthlyChampionBox"></div>
+    </div>
+
+    <div class="panel-card">
+      <div class="panel-head"><span>🎖 TOP COMMANDERS (MONTHLY)</span><span style="color:var(--cyan);font-size:10px;">PLAYERS</span></div>
+      <div id="topPlayersList"></div>
+    </div>
+
     <div class="panel-card">
       <div class="panel-head"><span>🌐 193 NATIONS REAL RANKING</span><span style="color:var(--gold-bright);font-size:10px;">GLOBAL</span></div>
       <input type="text" id="nationSearch" class="search-input" placeholder="🔍 Search country..." oninput="renderLeaderboards()">
@@ -164,17 +226,38 @@
   </section>
 
   <section id="tab-boost" class="view-section">
-    <div class="panel-card">
-      <div class="panel-head"><span>💎 INSTANT TON BOOSTS</span><span style="color:var(--emerald);font-size:10px;">ON-CHAIN W5</span></div>
-      <div class="wallet-panel">
-        <div style="font-size:11px;font-weight:800;color:var(--gold-bright);">1. Tap package to copy Wallet &amp; Memo, send TON, then Verify:</div>
-        <div class="copy-strip"><span class="mono-code" id="tonWalletVal">UQD4i4tOmUG0Uy9aIvyeVwUiEV3I28iQiYBBuvM7caQ1xoNI</span><button class="btn-copy" onclick="copyField('tonWalletVal', 'Wallet copied')">COPY WALLET</button></div>
-        <div class="copy-strip"><span class="mono-code">Memo / Comment: <strong id="tonMemoVal" style="color:var(--cyan-bright);">FW_TG</strong></span><button class="btn-copy" onclick="copyField('tonMemoVal', 'Memo copied')">COPY MEMO</button></div>
+    <div class="deposit-hero-box">
+      <div class="panel-head" style="margin-bottom:8px;"><span style="font-size:14px;color:var(--gold-bright);">💎 TON DEPOSIT &amp; POWER STORE</span><span style="color:var(--emerald);font-size:10px;">AUTO-SCAN ON</span></div>
+      <div class="deposit-guide">
+        <strong>How to Deposit TON (Automatic Approval):</strong><br>
+        1. Select a power package below or copy the TON Wallet address.<br>
+        2. Paste your personal <strong>Memo / Comment</strong> code into your wallet.<br>
+        3. Send the exact TON amount. Our blockchain scanner will <strong>automatically credit your PTS</strong> within 15 seconds!
       </div>
+
+      <div class="deposit-field-label">1. Official TON (W5) Deposit Wallet:</div>
+      <div class="copy-strip-lg">
+        <span class="mono-code-lg" id="tonWalletVal">UQD4i4tOmUG0Uy9aIvyeVwUiEV3I28iQiYBBuvM7caQ1xoNI</span>
+        <button class="btn-copy-lg" onclick="copyField('tonWalletVal', 'TON Wallet copied!')">COPY WALLET</button>
+      </div>
+
+      <div class="deposit-field-label">2. Your Required Memo / Comment Tag:</div>
+      <div class="copy-strip-lg">
+        <span class="mono-code-lg" id="tonMemoVal" style="color:var(--cyan-bright);">FW_TG</span>
+        <button class="btn-copy-lg" onclick="copyField('tonMemoVal', 'Personal Memo copied!')">COPY MEMO</button>
+      </div>
+
+      <div class="auto-scan-pill" id="autoScanStatus">
+        <span>🛰</span><span>AUTO-BLOCKCHAIN SCANNER ACTIVE (CHECKING EVERY 12s)</span>
+      </div>
+    </div>
+
+    <div class="panel-card">
+      <div class="panel-head"><span>⚡ SELECT BOOST PACKAGE</span><span style="color:var(--gold-bright);font-size:10px;">INSTANT DEPLOY</span></div>
       <div class="armory-card"><div><h4>🚀 x2 Tap Power</h4><p>+5,000 Country PTS &amp; Permanent x2</p></div><button class="btn-ton-pay" onclick="selectTonPack(0.1, 5000, 2)">0.1 TON</button></div>
       <div class="armory-card"><div><h4>💣 Nuclear Strike</h4><p>+30,000 Country PTS</p></div><button class="btn-ton-pay" onclick="selectTonPack(0.5, 30000, 1)">0.5 TON</button></div>
       <div class="armory-card"><div><h4>👑 Emperor Shield</h4><p>+150,000 Country PTS</p></div><button class="btn-ton-pay" onclick="selectTonPack(2.0, 150000, 1)">2.0 TON</button></div>
-      <button class="btn-verify-ton" id="verifyBtn" onclick="verifyTonDeposit()">✅ VERIFY MY TON PAYMENT</button>
+      <button class="btn-verify-ton" id="verifyBtn" onclick="verifyTonDeposit(false)">✅ FORCE CHECK TON PAYMENT NOW</button>
     </div>
   </section>
 
@@ -182,7 +265,7 @@
     <div class="panel-card">
       <div class="panel-head"><span>🚀 INVITE SQUAD</span><span id="myTgIdBadge" style="color:var(--cyan);font-size:10px;">ID: WAITING TG</span></div>
       <p style="font-size:12px;color:var(--text-muted);line-height:1.5;margin-bottom:11px;">Earn <strong style="color:#fff;">+1,000 PTS</strong> per friend + <strong style="color:var(--gold-bright);">10% Level-2</strong> bonus!</p>
-      <div class="copy-strip" style="padding:10px;"><span class="mono-code" id="inviteUrlVal">Loading Telegram link...</span><button class="btn-copy" onclick="copyField('inviteUrlVal', 'Invite link copied')">COPY</button></div>
+      <div class="copy-strip-lg" style="padding:10px;"><span class="mono-code-lg" id="inviteUrlVal">Loading Telegram link...</span><button class="btn-copy-lg" onclick="copyField('inviteUrlVal', 'Invite link copied')">COPY</button></div>
       <div style="margin-top:10px;"><button class="btn-verify-ton" style="background:linear-gradient(135deg,#0284c7,#0369a1);border-color:#38bdf8;" onclick="shareTelegramInvite()">📤 SHARE INVITE IN TELEGRAM</button></div>
       <div style="margin-top:12px;display:flex;justify-content:space-between;font-size:12px;background:rgba(5,11,22,0.85);padding:10px 12px;border-radius:10px;border:1px solid var(--border-cyan);"><span style="color:var(--text-muted);">Squad Recruits:</span><strong id="squadTotalTxt" style="color:var(--cyan-bright);">0 Friends</strong></div>
       <div id="squadListContainer" style="margin-top:10px;"></div>
@@ -213,9 +296,10 @@
   <button class="nav-item" id="nav-rank" onclick="switchTab('rank')"><span class="nav-ico">🏆</span><span>RANK</span></button>
   <button class="nav-item" id="nav-boost" onclick="switchTab('boost')"><span class="nav-ico">⚡</span><span>BOOST</span></button>
   <button class="nav-item" id="nav-squad" onclick="switchTab('squad')"><span class="nav-ico">🚀</span><span>SQUAD</span></button>
-  <button class="nav-item" id="nav-admin" onclick="switchTab('admin')"><span class="nav-ico">🛠</span><span>ADMIN</span></button>
+  <button class="nav-item" id="nav-admin" style="display:none;" onclick="switchTab('admin')"><span class="nav-ico">🛠</span><span>ADMIN</span></button>
 </nav>
 <script>
+  const ADMIN_TG_ID = "5288849394";
   const DB_HOST = "gamelevel-5ce18-default-rtdb" + ".firebaseio.com";
   const DB_PATH = "/flagwar_global";
   const FIREBASE_ROOT = "https://" + DB_HOST + DB_PATH;
@@ -286,9 +370,6 @@
     joins: 1,
     referrals: 0,
     referredBy: "",
-    selectedTon: 0,
-    selectedPts: 0,
-    selectedMult: 1,
     scores: {},
     users: {},
     paidTxs: {},
@@ -311,6 +392,14 @@
           appState.username = u.username || u.first_name || ("ID_" + u.id);
         }
       }
+    }
+
+    // ADMIN PANELİNİ SADECE SENİN ID'NE AÇ, DİĞER HERKESTEN GİZLE
+    const adminBtn = document.getElementById("nav-admin");
+    if (appState.tgId === ADMIN_TG_ID) {
+      adminBtn.style.display = "flex";
+    } else {
+      adminBtn.style.display = "none";
     }
 
     const cleanRef = startParam.replace("u_", "").trim();
@@ -541,7 +630,7 @@
       document.getElementById("dbBadge").textContent = appState.tgId ? ("● TG: " + appState.tgId) : "● LIVE DB";
       updateSquadUI();
       updateCombatHUD();
-      renderAdminTable(appState.adminTab);
+      if (appState.tgId === ADMIN_TG_ID) renderAdminTable(appState.adminTab);
       if (appState.tgId) await pushUserSync();
     } catch (err) {
       document.getElementById("dbBadge").textContent = "● DB SYNC";
@@ -595,15 +684,61 @@
   }
 
   function shareTelegramInvite() {
-    if (!appState.tgId) { toast("⚠️ Oyunu Telegram botu içinden başlatmalısın!"); return; }
+    if (!appState.tgId) { toast("⚠️ Open inside Telegram bot first!"); return; }
     const link = document.getElementById("inviteUrlVal").textContent;
-    const text = encodeURIComponent("🌍 Join my Squad in FLAG WAR 3D! Tap for your country & win TON rewards!");
+    const text = encodeURIComponent("🌍 Join my Squad in FLAG WAR 3D! Tap for your country & win monthly TON rewards!");
     const shareUrl = `${TG_WEB_BASE}share/url?url=${encodeURIComponent(link)}&text=${text}`;
     if (window.Telegram && window.Telegram.WebApp) window.Telegram.WebApp.openTelegramLink(shareUrl);
     else window.open(shareUrl, "_blank");
   }
 
   function renderLeaderboards() {
+    // 1. AYLIK #1 ŞAMPİYON VE EN İYİ OYUNCULAR LİSTESİ
+    const playerList = Object.entries(appState.users || {})
+      .filter(([uid]) => /^\d+$/.test(uid))
+      .map(([uid, u]) => ({
+        uid,
+        username: u.username || ("Commander_" + uid.slice(-4)),
+        nation: u.nation || "TR",
+        pts: Number(u.pts || 0)
+      }))
+      .sort((a, b) => b.pts - a.pts);
+
+    const champBox = document.getElementById("monthlyChampionBox");
+    if (playerList.length > 0) {
+      const top1 = playerList[0];
+      const flagObj = COUNTRIES.find(c => c.code === top1.nation) || { flag: "🌍" };
+      champBox.innerHTML = `
+        <div class="rank-row gold-rank" style="margin-bottom:0;">
+          <div class="rank-left">
+            <span style="font-size:22px;">👑</span>
+            <div>
+              <strong style="font-size:14px;color:var(--gold-bright);">@${top1.username} ${flagObj.flag}</strong>
+              <div style="font-size:10px;color:var(--text-muted);">ID: ${top1.uid} • Leading Monthly Winner</div>
+            </div>
+          </div>
+          <span class="rank-pts" style="font-size:13px;color:var(--gold-bright);">${top1.pts.toLocaleString()} PTS</span>
+        </div>
+      `;
+    } else {
+      champBox.innerHTML = `<div style="font-size:12px;color:var(--text-muted);">No commander scores yet. Be the first #1!</div>`;
+    }
+
+    document.getElementById("topPlayersList").innerHTML = playerList.slice(0, 10).map((p, i) => {
+      const flagObj = COUNTRIES.find(c => c.code === p.nation) || { flag: "🌍" };
+      return `
+        <div class="rank-row ${i === 0 ? 'gold-rank' : ''}">
+          <div class="rank-left">
+            <span class="rank-pos">#${i + 1}</span>
+            <span>${flagObj.flag}</span>
+            <strong style="font-size:12px;">@${p.username}</strong>
+          </div>
+          <span class="rank-pts">${p.pts.toLocaleString()} PTS</span>
+        </div>
+      `;
+    }).join("");
+
+    // 2. ÜLKE SIRALAMASI
     const query = (document.getElementById("nationSearch").value || "").trim().toUpperCase();
     const ranked = COUNTRIES.map(c => ({ ...c, pts: Number(appState.scores[c.code] || 0) })).sort((a, b) => b.pts - a.pts);
 
@@ -627,6 +762,7 @@
   }
 
   function renderAdminTable(mode) {
+    if (appState.tgId !== ADMIN_TG_ID) return;
     appState.adminTab = mode;
     ["taps", "joins", "ton"].forEach(m => document.getElementById("btn-f-" + m).classList.toggle("active", m === mode));
 
@@ -683,6 +819,7 @@
   }
 
   async function adminAddPts(uid, amount) {
+    if (appState.tgId !== ADMIN_TG_ID) return;
     const target = appState.users[uid];
     if (!target) return;
     await fetch(FIREBASE_ROOT + "/users/" + uid + ".json", {
@@ -695,6 +832,7 @@
   }
 
   async function adminDeleteUser(uid) {
+    if (appState.tgId !== ADMIN_TG_ID) return;
     if (!confirm(`TG ID ${uid} kaydı silinsin mi?`)) return;
     await fetch(FIREBASE_ROOT + "/users/" + uid + ".json", { method: "DELETE" });
     toast("🗑 Kayıt silindi.");
@@ -702,6 +840,7 @@
   }
 
   async function resetSeasonData() {
+    if (appState.tgId !== ADMIN_TG_ID) return;
     if (!confirm("DİKKAT: Tüm ülke sıralama puanları sıfırlanacak. Emin misin?")) return;
     appState.scores = {};
     await fetch(FIREBASE_ROOT + "/nations.json", {
@@ -712,74 +851,85 @@
   }
 
   function selectTonPack(tonAmount, ptsReward, multReward) {
-    if (!appState.tgId) { toast("⚠️ Ödeme için oyunu Telegram içinden başlatmalısın!"); return; }
-    appState.selectedTon = tonAmount;
-    appState.selectedPts = ptsReward;
-    appState.selectedMult = multReward;
-
+    if (!appState.tgId) { toast("⚠️ Please open inside Telegram first!"); return; }
     const memo = "FW_" + appState.tgId;
     if (navigator.clipboard) navigator.clipboard.writeText(TON_WALLET);
-    toast(`✅ ${tonAmount} TON seçildi! Cüzdan kopyalandı. Memo: ${memo} yazıp gönder ve Verify bas.`);
+    toast(`✅ ${tonAmount} TON selected! Wallet copied. Send ${tonAmount} TON with Memo: ${memo}`);
   }
 
-  async function verifyTonDeposit() {
-    if (!appState.tgId) { toast("⚠️ Telegram ID algılanamadı."); return; }
-    if (!appState.selectedTon) { toast("Önce 0.1 / 0.5 / 2.0 TON paketlerinden birine dokun!"); return; }
-
+  // === OTOMATİK TON GELİŞ ONAYI (ARKA PLAN BLOKZİNCİR TARAYICI) ===
+  async function verifyTonDeposit(isSilent) {
+    if (!appState.tgId) return;
     const memo = "FW_" + appState.tgId;
-    const expectedNano = Math.round(appState.selectedTon * 1000000000);
     const btn = document.getElementById("verifyBtn");
-    btn.textContent = "⏳ CHECKING TON BLOCKCHAIN...";
+    if (!isSilent && btn) btn.textContent = "⏳ SCANNING TON BLOCKCHAIN...";
 
     try {
-      const apiUrl = TONAPI_ROOT + TON_WALLET + "/transactions?limit=20";
+      const apiUrl = TONAPI_ROOT + TON_WALLET + "/transactions?limit=25";
       const res = await fetch(apiUrl);
       const data = await res.json();
       const txs = data.transactions || [];
 
-      const matched = txs.find(tx => {
+      let creditedAny = false;
+      for (const tx of txs) {
         const txHash = tx.hash || "";
-        if (!txHash || appState.paidTxs[txHash]) return false;
+        if (!txHash || appState.paidTxs[txHash]) continue;
+
         const inMsg = tx.in_msg || {};
-        const val = Number(inMsg.value || 0);
+        const valNano = Number(inMsg.value || 0);
+        const tonVal = valNano / 1000000000;
         const comment = (inMsg.decoded_body && inMsg.decoded_body.text ? inMsg.decoded_body.text : "").trim();
-        return comment === memo && val >= expectedNano * 0.95;
-      });
 
-      if (matched) {
-        const txHash = matched.hash;
-        appState.paidTxs[txHash] = true;
-        await fetch(FIREBASE_ROOT + "/paidTxs/" + encodeURIComponent(txHash) + ".json", {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ tgId: appState.tgId, ton: appState.selectedTon, at: Date.now() })
-        });
+        if (comment === memo && tonVal >= 0.095) {
+          let ptsReward = 5000;
+          let multReward = 2;
+          if (tonVal >= 1.95) { ptsReward = 150000; multReward = 1; }
+          else if (tonVal >= 0.48) { ptsReward = 30000; multReward = 1; }
 
-        appState.pts += appState.selectedPts;
-        appState.tonSpent += appState.selectedTon;
-        if (appState.selectedMult > 1) appState.multiplier = appState.selectedMult;
-        appState.scores[appState.nation] = (Number(appState.scores[appState.nation]) || 0) + appState.selectedPts;
+          appState.paidTxs[txHash] = true;
+          await fetch(FIREBASE_ROOT + "/paidTxs/" + encodeURIComponent(txHash) + ".json", {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ tgId: appState.tgId, ton: tonVal, pts: ptsReward, at: Date.now() })
+          });
 
+          appState.pts += ptsReward;
+          appState.tonSpent += Number(tonVal.toFixed(2));
+          if (multReward > 1) appState.multiplier = multReward;
+          appState.scores[appState.nation] = (Number(appState.scores[appState.nation]) || 0) + ptsReward;
+          creditedAny = true;
+
+          toast(`🎉 AUTO-APPROVED! +${ptsReward.toLocaleString()} PTS Credited (${tonVal.toFixed(2)} TON)!`);
+        }
+      }
+
+      if (creditedAny) {
         await pushUserSync();
         await pushNationSync();
         updateCombatHUD();
-        toast(`✅ TON Payment Verified! +${appState.selectedPts.toLocaleString()} PTS!`);
-        appState.selectedTon = 0;
-      } else {
-        toast(`❌ Memo "${memo}" için ödeme henüz ağda görünmüyor. 15 sn bekleyip tekrar dene.`);
+      } else if (!isSilent) {
+        toast(`⏳ No new deposit found for Memo "${memo}" yet. Auto-scanner is watching...`);
       }
     } catch (e) {
-      toast("⚠️ Ağ yoğun, 10 saniye sonra tekrar dene.");
+      if (!isSilent) toast("⚠️ Blockchain scanner busy, retrying automatically...");
     }
-    btn.textContent = "✅ VERIFY MY TON PAYMENT";
+
+    if (!isSilent && btn) btn.textContent = "✅ FORCE CHECK TON PAYMENT NOW";
   }
 
+  // Her 12 saniyede bir gelen TON ödemelerini otomatik kontrol et
+  setInterval(() => {
+    if (appState.tgId) verifyTonDeposit(true);
+  }, 12000);
+
   function switchTab(name) {
+    if (name === "admin" && appState.tgId !== ADMIN_TG_ID) return;
     document.querySelectorAll(".view-section").forEach(s => s.classList.remove("active"));
     document.querySelectorAll(".nav-item").forEach(b => b.classList.remove("active"));
     document.getElementById("tab-" + name).classList.add("active");
     document.getElementById("nav-" + name).classList.add("active");
-    if (name === "admin" || name === "squad") pullFirebaseState();
+    if (name === "admin" || name === "squad" || name === "rank") pullFirebaseState();
+    if (name === "boost") verifyTonDeposit(true);
   }
 
   function copyField(id, msg) {
@@ -792,7 +942,7 @@
     const el = document.getElementById("toastBanner");
     el.textContent = msg; el.style.display = "block";
     clearTimeout(window._tTimer);
-    window._tTimer = setTimeout(() => { el.style.display = "none"; }, 2800);
+    window._tTimer = setTimeout(() => { el.style.display = "none"; }, 3000);
   }
 
   setTimeout(() => {
