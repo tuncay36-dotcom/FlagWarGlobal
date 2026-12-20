@@ -3,17 +3,15 @@
 <head>
 <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
 <title>FLAG WAR 3D</title>
-<script id="s1"></script><script id="s2"></script>
-<script>
-document.getElementById("s1").src="https://"+"telegram.org"+"/js/telegram-web-app.js";
-document.getElementById("s2").src="https://"+"unpkg.com"+"/@tonconnect/ui@2.0.9/dist/tonconnect-ui.min.js";
-</script>
+<script id="s1"></script>
+<script>document.getElementById("s1").src="https://"+"telegram.org"+"/js/telegram-web-app.js";</script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
 body{margin:0;padding:10px 10px 82px;background:radial-gradient(circle at 50% 25%,#111e4a 0%,#05091a 55%,#02030a 100%);color:#fff;font-family:system-ui,-apple-system,sans-serif;overflow-x:hidden}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:90}
 .hud{display:flex;justify-content:space-between;align-items:center;background:rgba(14,22,54,.85);border:1px solid rgba(0,243,255,.35);padding:8px 12px;border-radius:16px;margin-bottom:8px;min-height:50px}
 .pts{background:rgba(255,215,0,.15);border:1px solid #ffd700;padding:6px 11px;border-radius:12px;font-weight:900;color:#ffd700;font-size:14px}
+.w-pill{background:linear-gradient(135deg,#0098ea,#00f3ff);color:#020617;border:none;padding:7px 12px;border-radius:12px;font-weight:900;font-size:12px;cursor:pointer}
 .top3{display:flex;gap:6px;margin-bottom:8px}
 .t-card{flex:1;background:rgba(14,22,54,.8);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:6px;text-align:center;font-size:11px}
 .t-card.one{border-color:#ffd700;background:linear-gradient(180deg,rgba(255,215,0,.25),rgba(14,22,54,.9))}
@@ -43,15 +41,13 @@ select{flex:1;background:#0a1332;color:#fff;border:1px solid #00f3ff;padding:9px
 .tab{display:none}.tab.active{display:block}
 .ftxt{position:fixed;font-weight:900;font-size:21px;color:#ffd700;text-shadow:0 0 12px #ffd700;pointer-events:none;z-index:95;animation:up .8s forwards}
 @keyframes up{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-75px)}}
-#payStatus{font-size:12px;color:#00f3ff;text-align:center;margin-top:8px;font-weight:700}
-.a-tabs{display:flex;gap:6px;margin-bottom:10px}
-.a-sub{flex:1;padding:8px;border-radius:10px;border:1px solid #00f3ff;background:#060c22;color:#fff;font-size:11px;font-weight:800;cursor:pointer}
-.a-sub.act{background:#00f3ff;color:#030612}
+.pay-box{background:#040817;border:1px dashed #00f3ff;border-radius:12px;padding:10px;margin-bottom:10px;font-size:11px;color:#cbd5e1}
+.code-pill{display:flex;justify-content:space-between;align-items:center;background:#0b132b;padding:7px 10px;border-radius:8px;margin-top:6px;font-family:monospace;font-size:12px;color:#ffd700}
 </style>
 </head>
 <body>
 <canvas id="fx"></canvas>
-<div class="hud"><div class="pts">⚡ <span id="sc">0</span> PTS</div><div id="ton-btn"></div></div>
+<div class="hud"><div class="pts">⚡ <span id="sc">0</span> PTS</div><button class="w-pill" onclick="go('shop',document.getElementById('bNav'))">💎 BOOST SHOP</button></div>
 
 <div id="t-arena" class="tab active">
   <div class="top3" id="top3"></div>
@@ -82,13 +78,24 @@ select{flex:1;background:#0a1332;color:#fff;border:1px solid #00f3ff;padding:9px
   </div>
 </div>
 
+<!-- HATASIZ TON ÖDEME VE OTOMATİK DOĞRULAMA MAĞAZASI -->
 <div id="t-shop" class="tab">
   <div class="card">
-    <h3 style="margin:0 0 10px;color:#ffd700">⚡ TON MEGA BOOSTS</h3>
-    <div class="s-item"><div><b>🚀 x2 Tap Power</b><br/><small style="color:#94a3b8">+5,000 Country PTS</small></div><button class="buy" onclick="buy(0.1,5000,2)">0.1 TON</button></div>
-    <div class="s-item"><div><b>💣 Nuclear Strike</b><br/><small style="color:#94a3b8">+30,000 Country PTS</small></div><button class="buy" onclick="buy(0.5,30000,5)">0.5 TON</button></div>
-    <div class="s-item"><div><b>👑 Emperor Shield</b><br/><small style="color:#94a3b8">+150,000 Country PTS</small></div><button class="buy" onclick="buy(2.0,150000,10)">2.0 TON</button></div>
-    <div id="payStatus"></div>
+    <h3 style="margin:0 0 8px;color:#ffd700">💎 INSTANT TON BOOSTS</h3>
+    <div class="pay-box">
+      1. Copy the TON address & Memo tag below.<br/>
+      2. Send <b>0.1 / 0.5 / 2.0 TON</b> from <b>@wallet, Tonkeeper, or any exchange</b>.<br/>
+      3. Tap <b>Verify Payment</b> to get points instantly!
+      <div class="code-pill"><span id="wShort">UQD4i4t0mU...caQ1xoNI</span><button class="buy" style="padding:4px 8px;font-size:11px" onclick="cpText(WALLET,'TON Address Copied!')">COPY WALLET</button></div>
+      <div class="code-pill"><span>Memo / Comment: <b id="memoTag">FW_0</b></span><button class="buy" style="padding:4px 8px;font-size:11px" onclick="cpText(document.getElementById('memoTag').innerText,'Memo Code Copied!')">COPY MEMO</button></div>
+    </div>
+
+    <div class="s-item"><div><b>🚀 x2 Tap Power</b><br/><small style="color:#94a3b8">+5,000 Country PTS</small></div><button class="buy" onclick="cpText(WALLET,'Address copied! Send 0.1 TON with Memo: '+document.getElementById('memoTag').innerText)">0.1 TON</button></div>
+    <div class="s-item"><div><b>💣 Nuclear Strike</b><br/><small style="color:#94a3b8">+30,000 Country PTS</small></div><button class="buy" onclick="cpText(WALLET,'Address copied! Send 0.5 TON with Memo: '+document.getElementById('memoTag').innerText)">0.5 TON</button></div>
+    <div class="s-item"><div><b>👑 Emperor Shield</b><br/><small style="color:#94a3b8">+150,000 Country PTS</small></div><button class="buy" onclick="cpText(WALLET,'Address copied! Send 2.0 TON with Memo: '+document.getElementById('memoTag').innerText)">2.0 TON</button></div>
+
+    <button class="buy" style="width:100%;padding:12px;margin-top:4px;background:linear-gradient(135deg,#10b981,#00f3ff)" onclick="verifyBlockchain()">✅ VERIFY MY TON PAYMENT</button>
+    <div id="payStatus" style="font-size:12px;color:#00f3ff;text-align:center;margin-top:8px;font-weight:700"></div>
   </div>
 </div>
 
@@ -98,7 +105,7 @@ select{flex:1;background:#0a1332;color:#fff;border:1px solid #00f3ff;padding:9px
     <p style="font-size:12px;color:#cbd5e1">Earn <b>+1,000 PTS</b> per friend + 10% Level-2 bonus!</p>
     <div style="display:flex;gap:8px;margin-top:10px">
       <input id="rLink" readonly style="flex:1;background:#050a1e;border:1px solid #00f3ff;color:#fff;padding:10px;border-radius:10px;font-size:12px"/>
-      <button class="buy" onclick="cp()">COPY</button>
+      <button class="buy" onclick="cpText(document.getElementById('rLink').value,'Invite Link Copied!')">COPY</button>
     </div>
   </div>
 </div>
@@ -133,7 +140,6 @@ const DB="https://"+"firebaseio.com"+"/flagwar_global";
 const WALLET="UQD4i4t0mUG0Uy9aIvyeVwUiEV3I28iQiYBBuvM7caQ1xoNI";
 const BOT="FlagWarGlobalbot";
 const ADMIN_USER="Tuncay3615";
-const MANIFEST="https://"+"tuncay36-dotcom.github.io"+"/FlagWarGlobal/tonconnect-manifest.json";
 
 const RAW=[
 ["TR","Turkey"],["US","United States"],["BR","Brazil"],["RU","Russia"],["DE","Germany"],
@@ -181,14 +187,12 @@ const flagOf=c=>c.replace(/./g,x=>String.fromCodePoint(127397+x.charCodeAt(0)));
 const meta={},pts={},delta={};
 const sel=document.getElementById("cSel");
 RAW.forEach(([c,n])=>{
-  meta[c]={c,n,f:flagOf(c)};
-  pts[c]=0;
-  delta[c]=0;
+  meta[c]={c,n,f:flagOf(c)};pts[c]=0;delta[c]=0;
   const o=document.createElement("option");o.value=c;o.textContent=meta[c].f+" "+n;sel.appendChild(o);
 });
 
-let uid="u_"+Math.floor(Math.random()*1e6),uname="",fname="Player",tc=null;
-let st={score:0,taps:0,logins:1,tonPaid:0,energy:100,mult:1,country:"TR",username:"",name:"Player",lastSeen:Date.now()};
+let uid="u_"+Math.floor(Math.random()*1e6),uname="",fname="Player";
+let st={score:0,taps:0,logins:1,tonPaid:0,energy:100,mult:1,country:"TR",username:"",name:"Player",claimedTxs:[]};
 let allUsersCache={},allPaymentsCache=[],adminTabMode="taps";
 
 window.addEventListener("load",()=>{
@@ -196,40 +200,10 @@ window.addEventListener("load",()=>{
   if(tg){
     tg.ready();tg.expand();
     const u=tg.initDataUnsafe&&tg.initDataUnsafe.user;
-    if(u){
-      if(u.id)uid=String(u.id);
-      if(u.username)uname=u.username;
-      if(u.first_name)fname=u.first_name;
-    }
+    if(u){if(u.id)uid=String(u.id);if(u.username)uname=u.username;if(u.first_name)fname=u.first_name;}
   }
   st.username=uname;st.name=fname;
-  if(uname.toLowerCase()===ADMIN_USER.toLowerCase()){
-    document.getElementById("adminNav").style.display="block";
-  }
-  try{
-    if(window.TON_CONNECT_UI){
-      tc=new TON_CONNECT_UI.TonConnectUI({
-        manifestUrl:MANIFEST,
-        buttonRootId:"ton-btn",
-        walletsListConfiguration:{
-          includeWallets:[
-            {
-              appName:"telegram-wallet",
-              name:"Wallet",
-              imageUrl:"https://"+"wallet.tg"+"/images/logo-288.png",
-              aboutUrl:"https://"+"wallet.tg",
-              universalLink:"https://"+"t.me"+"/wallet?attach=wallet",
-              bridgeUrl:"https://"+"bridge.tonapi.io"+"/bridge",
-              platforms:["ios","android","macos","windows","linux"]
-            }
-          ]
-        },
-        uiOptions:{
-          twaReturnUrl:"https://"+"t.me"+"/"+BOT+"/app"
-        }
-      });
-    }
-  }catch(e){}
+  if(uname.toLowerCase()===ADMIN_USER.toLowerCase())document.getElementById("adminNav").style.display="block";
   sync(true);
 });
 
@@ -275,7 +249,7 @@ function boom(x,y){for(let i=0;i<20;i++){const a=Math.random()*6.28,v=2+Math.ran
 
 function tap(e){
   if(st.energy<5)return;
-  const g=10*st.mult;st.energy-=5;st.score+=g;st.taps=(st.taps||0)+1;st.lastSeen=Date.now();
+  const g=10*st.mult;st.energy-=5;st.score+=g;st.taps=(st.taps||0)+1;
   pts[st.country]=(pts[st.country]||0)+g;delta[st.country]=(delta[st.country]||0)+g;
   boostSpin=0.14;
   const x=e.clientX||innerWidth/2,y=e.clientY||240;boom(x,y);
@@ -283,23 +257,54 @@ function tap(e){
   ui();
 }
 
-async function buy(ton,bonus,m){
+function cpText(txt,msg){
+  navigator.clipboard.writeText(txt);
+  alert("✅ "+msg);
+}
+
+// TONAPI BLOKZİNCİR ÜZERİNDEN GERÇEK TON ÖDEMESİ DOĞRULAMA
+async function verifyBlockchain(){
   const statusEl=document.getElementById("payStatus");
-  if(!tc){statusEl.innerText="⚠️ TON Connect yükleniyor...";return;}
-  if(!tc.connected){statusEl.innerText="⏳ Telegram Wallet bağlayın...";await tc.openModal();return;}
-  statusEl.innerText="⏳ Telegram Wallet içinden "+ton+" TON onayını verin...";
+  statusEl.innerText="⏳ Checking TON blockchain transactions...";
   try{
-    await tc.sendTransaction({validUntil:Math.floor(Date.now()/1e3)+300,messages:[{address:WALLET,amount:String(Math.floor(ton*1e9))}]});
-    st.score+=bonus;st.mult=Math.max(st.mult,m);st.tonPaid=(st.tonPaid||0)+ton;
-    pts[st.country]=(pts[st.country]||0)+bonus;delta[st.country]=(delta[st.country]||0)+bonus;
-    await saveU();
-    await fetch(`${DB}/payments.json`,{method:"POST",body:JSON.stringify({uid,username:st.username,name:st.name,ton,country:st.country,time:new Date().toLocaleString()})});
-    ui();statusEl.innerText="✅ Ödeme onaylandı! +"+bonus.toLocaleString()+" PTS eklendi!";
-  }catch(e){statusEl.innerText="❌ İşlem tamamlanmadı.";}
+    const url="https://"+"tonapi.io"+"/v2/blockchain/accounts/"+WALLET+"/transactions?limit=20";
+    const res=await fetch(url);
+    const data=await res.json();
+    const txs=data.transactions||[];
+    const myTag="FW_"+uid;
+    let found=false;
+
+    for(const tx of txs){
+      const hash=tx.hash;
+      const inMsg=tx.in_msg;
+      if(!inMsg||!inMsg.value)continue;
+      const comment=(inMsg.decoded_body&&inMsg.decoded_body.text)?inMsg.decoded_body.text.trim():"";
+      if(comment===myTag && !(st.claimedTxs||[]).includes(hash)){
+        const tonVal=Number(inMsg.value)/1000000000;
+        let bonus=5000,m=2;
+        if(tonVal>=1.9){bonus=150000;m=10;}
+        else if(tonVal>=0.45){bonus=30000;m=5;}
+
+        st.claimedTxs=[...(st.claimedTxs||[]),hash];
+        st.score+=bonus;st.mult=Math.max(st.mult,m);st.tonPaid=(st.tonPaid||0)+tonVal;
+        pts[st.country]=(pts[st.country]||0)+bonus;delta[st.country]=(delta[st.country]||0)+bonus;
+        found=true;
+        await saveU();
+        await fetch(`${DB}/payments.json`,{method:"POST",body:JSON.stringify({uid,username:st.username,name:st.name,ton:tonVal,country:st.country,time:new Date().toLocaleString()})});
+        ui();
+        statusEl.innerText="🎉 Verified ("+tonVal+" TON)! +"+bonus.toLocaleString()+" PTS added!";
+        break;
+      }
+    }
+    if(!found){
+      statusEl.innerText="⚠️ No new payment found with Memo "+myTag+". Wait 15 seconds after sending and tap Verify again.";
+    }
+  }catch(e){
+    statusEl.innerText="⚠️ Network busy, please try again in 10 seconds.";
+  }
 }
 
 function setC(){st.country=sel.value;saveU();ui()}
-function cp(){const i=document.getElementById("rLink");i.select();navigator.clipboard.writeText(i.value);alert("Copied!")}
 function go(t,b){
   document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
   document.querySelectorAll(".d-btn").forEach(x=>x.classList.remove("active"));
@@ -360,6 +365,7 @@ function ui(){
   document.getElementById("eFill").style.width=st.energy+"%";
   document.getElementById("pwr").innerText="+"+(10*st.mult);
   sel.value=st.country;
+  document.getElementById("memoTag").innerText="FW_"+uid;
   document.getElementById("rLink").value="https://"+"t.me"+"/"+BOT+"?startapp="+uid;
   const m=meta[st.country]||meta.TR;
   document.getElementById("pFlag").innerText=m.f;
