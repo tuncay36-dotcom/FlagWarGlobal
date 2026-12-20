@@ -161,10 +161,10 @@
 
   <section id="tab-boost" class="view-section">
     <div class="panel-card">
-      <div class="panel-head"><span>💎 INSTANT TON BOOSTS</span><span style="color:var(--emerald);font-size:10px;">ON-CHAIN</span></div>
+      <div class="panel-head"><span>💎 INSTANT TON BOOSTS</span><span style="color:var(--emerald);font-size:10px;">ON-CHAIN W5</span></div>
       <div class="wallet-panel">
         <div style="font-size:11px;font-weight:800;color:var(--gold-bright);">1. Tap package to open TON Wallet or copy details:</div>
-        <div class="copy-strip"><span class="mono-code" id="tonWalletVal">UQD4i4t0mU-7x89_FLAGWAR_WALLET_caQ1xoNI</span><button class="btn-copy" onclick="copyField('tonWalletVal', 'Wallet copied')">COPY WALLET</button></div>
+        <div class="copy-strip"><span class="mono-code" id="tonWalletVal">UQD4i4tOmUG0Uy9aIvyeVwUiEV3I28iQiYBBuvM7caQ1xoNI</span><button class="btn-copy" onclick="copyField('tonWalletVal', 'Wallet copied')">COPY WALLET</button></div>
         <div class="copy-strip"><span class="mono-code">Memo / Comment: <strong id="tonMemoVal" style="color:var(--cyan-bright);">FW_TG</strong></span><button class="btn-copy" onclick="copyField('tonMemoVal', 'Memo copied')">COPY MEMO</button></div>
       </div>
       <div class="armory-card"><div><h4>🚀 x2 Tap Power</h4><p>+5,000 Country PTS &amp; Permanent x2</p></div><button class="btn-ton-pay" onclick="payWithTon(0.1, 5000, 2)">0.1 TON</button></div>
@@ -215,7 +215,7 @@
   const FIREBASE_ROOT = "https://" + "firebaseio.com";
   const TON_API_BASE = "https://" + "toncenter.com";
   const TG_WEB_BASE = "https://" + "t.me/";
-  const TON_WALLET = "UQD4i4t0mU-7x89_FLAGWAR_WALLET_caQ1xoNI";
+  const TON_WALLET = "UQD4i4tOmUG0Uy9aIvyeVwUiEV3I28iQiYBBuvM7caQ1xoNI";
   const BOT_USERNAME = "FlagWarGlobalbot";
 
   const RAW_COUNTRIES = [
@@ -285,6 +285,7 @@
     selectedMult: 1,
     scores: {},
     users: {},
+    paidTxs: {},
     adminTab: "taps"
   };
 
@@ -491,14 +492,17 @@
 
   async function pullFirebaseState() {
     try {
-      const [nResp, uResp] = await Promise.all([
+      const [nResp, uResp, txResp] = await Promise.all([
         fetch(`${FIREBASE_ROOT}/nations.json`),
-        fetch(`${FIREBASE_ROOT}/users.json`)
+        fetch(`${FIREBASE_ROOT}/users.json`),
+        fetch(`${FIREBASE_ROOT}/paidTxs.json`)
       ]);
       const nationsObj = await nResp.json();
       const usersObj = await uResp.json();
+      const paidObj = await txResp.json();
 
       if (nationsObj && typeof nationsObj === "object") appState.scores = nationsObj;
+      if (paidObj && typeof paidObj === "object") appState.paidTxs = paidObj;
       if (usersObj && typeof usersObj === "object") {
         appState.users = usersObj;
         if (appState.tgId && usersObj[appState.tgId]) {
@@ -725,11 +729,13 @@
     btn.textContent = "⏳ CHECKING TON BLOCKCHAIN...";
 
     try {
-      const res = await fetch(`${TON_API_BASE}?address=${TON_WALLET}&limit=15`);
+      const res = await fetch(`${TON_API_BASE}?address=${TON_WALLET}&limit=20`);
       const data = await res.json();
       const txs = data.result || [];
 
       const matched = txs.find(tx => {
+        const txHash = tx.transaction_id && tx.transaction_id.hash ? tx.transaction_id.hash : "";
+        if (!txHash || appState.paidTxs[txHash]) return false;
         const inMsg = tx.in_msg || {};
         const val = Number(inMsg.value || 0);
         const msgText = (inMsg.message || "").trim();
@@ -737,6 +743,14 @@
       });
 
       if (matched) {
+        const txHash = matched.transaction_id.hash;
+        appState.paidTxs[txHash] = true;
+        await fetch(`${FIREBASE_ROOT}/paidTxs/${encodeURIComponent(txHash)}.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ tgId: appState.tgId, ton: appState.selectedTon, at: Date.now() })
+        });
+
         appState.pts += appState.selectedPts;
         appState.tonSpent += appState.selectedTon;
         if (appState.selectedMult > 1) appState.multiplier = appState.selectedMult;
