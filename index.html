@@ -40,12 +40,23 @@
       font-weight: 800; font-size: 13px; color: var(--gold); white-space: nowrap;
     }
 
+    .live-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 10px; font-weight: 800; color: #10b981;
+      margin-bottom: 6px; letter-spacing: 1px;
+    }
+    .live-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: #10b981;
+      box-shadow: 0 0 8px #10b981; animation: pulse 1.2s infinite;
+    }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
     .leader-strip { display: flex; gap: 6px; margin-bottom: 10px; }
     .leader-item {
       flex: 1; background: var(--glass); border: 1px solid rgba(255,255,255,0.1);
       border-radius: 12px; padding: 6px 8px; text-align: center; font-size: 11px;
     }
-    .leader-item.top1 { border-color: var(--gold); box-shadow: 0 0 12px rgba(255, 215, 0, 0.2); }
+    .leader-item.top1 { border-color: var(--gold); box-shadow: 0 0 12px rgba(255, 215, 0, 0.25); }
 
     .arena-card {
       background: linear-gradient(180deg, rgba(20, 30, 68, 0.85), rgba(8, 12, 30, 0.95));
@@ -147,6 +158,10 @@
 
   <!-- 1. SEKME: KÜRESEL ARENA -->
   <div id="tab-arena" class="tab active">
+    <div style="text-align:center;">
+      <div class="live-badge"><span class="live-dot"></span> LIVE GLOBAL SERVER</div>
+    </div>
+
     <div class="leader-strip" id="leaderStrip"></div>
 
     <div class="arena-card">
@@ -219,6 +234,10 @@
       <p style="margin:0 0 12px 0; font-size:12px; color:#cbd5e1;">
         Share your invite link in groups! Earn <b>+1,000 PTS</b> per friend + 10% Level-2 commission.
       </p>
+      <div style="display:flex; justify-content:space-around; margin-bottom:12px; background:#060a1c; padding:10px; border-radius:12px;">
+        <div><span style="font-size:11px; color:#94a3b8;">INVITES</span><br/><b id="refCount" style="color:var(--cyan);">0</b></div>
+        <div><span style="font-size:11px; color:#94a3b8;">REF BONUS</span><br/><b id="refEarn" style="color:var(--gold);">0 PTS</b></div>
+      </div>
       <div style="display:flex; gap:8px;">
         <input type="text" id="refInput" readonly style="flex:1; background:#060a1c; border:1px solid var(--cyan); color:#fff; padding:10px; border-radius:10px; font-size:12px;" />
         <button class="ton-buy-btn" onclick="copyRef()">COPY</button>
@@ -234,50 +253,159 @@
   </div>
 
   <script>
+    const DB_URL = "https://firebaseio.com";
     const MY_TON_WALLET = "UQD4i4t0mUG0Uy9aIvyeVwUiEV3I28iQiYBBuvM7caQ1xoNI";
     const BOT_USERNAME = "FlagWarGlobalbot";
-    const MANIFEST_URL = window.location.origin + window.location.pathname.replace(/\/[^/]*$/, "/") + "tonconnect-manifest.json";
+    const MANIFEST_URL = "https://github.io";
 
     const tg = window.Telegram?.WebApp;
     if (tg) { tg.ready(); tg.expand(); tg.setHeaderColor("#050816"); }
 
     const tgUser = tg?.initDataUnsafe?.user;
-    const userId = tgUser?.id ? String(tgUser.id) : "player_1";
+    const userId = tgUser?.id ? String(tgUser.id) : "guest_" + Math.floor(Math.random() * 100000);
+    const startParam = tg?.initDataUnsafe?.start_param || "";
 
     const tonConnectUI = new TON_CONNECT_UI.TonConnectUI({
       manifestUrl: MANIFEST_URL,
       buttonRootId: "ton-connect-btn"
     });
 
-    const storeKey = "flagwar_" + userId;
-    let state = JSON.parse(localStorage.getItem(storeKey)) || {
+    const countryMeta = {
+      TR: { name: "🇹🇷 TR", color: "#ff0055" },
+      BR: { name: "🇧🇷 BR", color: "#10b981" },
+      RU: { name: "🇷🇺 RU", color: "#3b82f6" },
+      US: { name: "🇺🇸 US", color: "#8b5cf6" },
+      DE: { name: "🇩🇪 DE", color: "#f59e0b" },
+      IN: { name: "🇮🇳 IN", color: "#fb923c" },
+      IR: { name: "🇮🇷 IR", color: "#22c55e" }
+    };
+
+    let globalPts = { TR: 42800, BR: 31400, RU: 28900, US: 24100, DE: 19500, IN: 18200, IR: 15600 };
+    let pendingDelta = { TR: 0, BR: 0, RU: 0, US: 0, DE: 0, IN: 0, IR: 0 };
+
+    let userState = {
       score: 0,
       energy: 100,
       multiplier: 1,
       country: "TR",
-      countries: {
-        TR: { name: "🇹🇷 TR", pts: 42800, color: "#ff0055" },
-        BR: { name: "🇧🇷 BR", pts: 31400, color: "#10b981" },
-        RU: { name: "🇷🇺 RU", pts: 28900, color: "#3b82f6" },
-        US: { name: "🇺🇸 US", pts: 24100, color: "#8b5cf6" },
-        DE: { name: "🇩🇪 DE", pts: 19500, color: "#f59e0b" },
-        IN: { name: "🇮🇳 IN", pts: 18200, color: "#fb923c" },
-        IR: { name: "🇮🇷 IR", pts: 15600, color: "#22c55e" }
-      }
+      refCount: 0,
+      refEarn: 0,
+      referredBy: null
     };
 
-    function save() {
-      localStorage.setItem(storeKey, JSON.stringify(state));
-      renderUI();
+    // Firebase'den Kullanıcı ve Küresel Verileri Çekme
+    async function initFirebase() {
+      try {
+        const [uRes, cRes] = await Promise.all([
+          fetch(`${DB_URL}/users/${userId}.json`),
+          fetch(`${DB_URL}/countries.json`)
+        ]);
+        const uData = await uRes.json();
+        const cData = await cRes.json();
+
+        if (cData) {
+          Object.keys(countryMeta).forEach(k => {
+            if (typeof cData[k] === "number") globalPts[k] = cData[k];
+          });
+        } else {
+          await fetch(`${DB_URL}/countries.json`, {
+            method: "PUT",
+            body: JSON.stringify(globalPts)
+          });
+        }
+
+        if (uData) {
+          userState = { ...userState, ...uData };
+        } else {
+          if (startParam && startParam !== userId) {
+            userState.referredBy = startParam;
+            userState.score += 500;
+            rewardReferrer(startParam);
+          }
+          await saveUserToDb();
+        }
+        renderUI();
+      } catch (e) {
+        renderUI();
+      }
     }
 
+    // 2 Kademeli Referans Ödüllendirme
+    async function rewardReferrer(inviterId) {
+      try {
+        const res = await fetch(`${DB_URL}/users/${inviterId}.json`);
+        const inviter = await res.json();
+        if (inviter) {
+          const updated = {
+            ...inviter,
+            score: (inviter.score || 0) + 1000,
+            refCount: (inviter.refCount || 0) + 1,
+            refEarn: (inviter.refEarn || 0) + 1000
+          };
+          await fetch(`${DB_URL}/users/${inviterId}.json`, {
+            method: "PUT",
+            body: JSON.stringify(updated)
+          });
+          if (inviter.referredBy) {
+            const res2 = await fetch(`${DB_URL}/users/${inviter.referredBy}.json`);
+            const inviter2 = await res2.json();
+            if (inviter2) {
+              await fetch(`${DB_URL}/users/${inviter.referredBy}.json`, {
+                method: "PUT",
+                body: JSON.stringify({
+                  ...inviter2,
+                  score: (inviter2.score || 0) + 100,
+                  refEarn: (inviter2.refEarn || 0) + 100
+                })
+              });
+            }
+          }
+        }
+      } catch (e) {}
+    }
+
+    async function saveUserToDb() {
+      try {
+        await fetch(`${DB_URL}/users/${userId}.json`, {
+          method: "PUT",
+          body: JSON.stringify(userState)
+        });
+      } catch (e) {}
+    }
+
+    // Küresel Puanları Periyodik Senkronize Et (Her 3 Saniyede Bir)
+    setInterval(async () => {
+      try {
+        const hasPending = Object.values(pendingDelta).some(v => v > 0);
+        const res = await fetch(`${DB_URL}/countries.json`);
+        const latest = await res.json();
+        if (latest) {
+          Object.keys(countryMeta).forEach(k => {
+            const base = typeof latest[k] === "number" ? latest[k] : globalPts[k];
+            globalPts[k] = base + pendingDelta[k];
+          });
+        }
+        if (hasPending) {
+          pendingDelta = { TR: 0, BR: 0, RU: 0, US: 0, DE: 0, IN: 0, IR: 0 };
+          await fetch(`${DB_URL}/countries.json`, {
+            method: "PUT",
+            body: JSON.stringify(globalPts)
+          });
+          await saveUserToDb();
+        }
+        renderUI();
+      } catch (e) {}
+    }, 3000);
+
+    // Enerji Yenileme
     setInterval(() => {
-      if (state.energy < 100) {
-        state.energy = Math.min(100, state.energy + 2);
-        save();
+      if (userState.energy < 100) {
+        userState.energy = Math.min(100, userState.energy + 2);
+        renderUI();
       }
     }, 1000);
 
+    // Hexagonal Dünya Haritası Çizimi
     const mapCanvas = document.getElementById("worldMapCanvas");
     const mCtx = mapCanvas.getContext("2d");
     function drawHexArena() {
@@ -288,7 +416,9 @@
       const cols = 16, rows = 8;
       const w = mapCanvas.width / cols;
       const h = mapCanvas.height / rows;
-      const sorted = Object.values(state.countries).sort((a, b) => b.pts - a.pts);
+      const sorted = Object.keys(countryMeta)
+        .map(k => ({ key: k, pts: globalPts[k], color: countryMeta[k].color }))
+        .sort((a, b) => b.pts - a.pts);
       const totalPts = sorted.reduce((s, c) => s + c.pts, 0) || 1;
 
       let idx = 0;
@@ -301,7 +431,7 @@
             if (ratio <= acc) { chosen = item; break; }
           }
           mCtx.fillStyle = chosen.color;
-          mCtx.globalAlpha = 0.78;
+          mCtx.globalAlpha = 0.82;
           mCtx.beginPath();
           mCtx.roundRect(c * w + 2, r * h + 2, w - 4, h - 4, 4);
           mCtx.fill();
@@ -311,6 +441,7 @@
       mCtx.globalAlpha = 1;
     }
 
+    // Partikül Efekti
     const fxCanvas = document.getElementById("fxCanvas");
     const fCtx = fxCanvas.getContext("2d");
     let sparks = [];
@@ -349,17 +480,17 @@
     }
 
     function attackTap(e) {
-      if (state.energy < 5) return;
-      const gain = 10 * state.multiplier;
-      state.energy -= 5;
-      state.score += gain;
-      state.countries[state.country].pts += gain;
+      if (userState.energy < 5) return;
+      const gain = 10 * userState.multiplier;
+      userState.energy -= 5;
+      userState.score += gain;
+      globalPts[userState.country] += gain;
+      pendingDelta[userState.country] += gain;
 
       if (tg?.HapticFeedback) tg.HapticFeedback.impactOccurred("light");
-      const cColor = state.countries[state.country].color;
-      burst(e.clientX || 180, e.clientY || 420, cColor);
+      burst(e.clientX || 180, e.clientY || 420, countryMeta[userState.country].color);
       floatLabel(e.clientX || 180, e.clientY || 400, `+${gain}`);
-      save();
+      renderUI();
     }
 
     async function buyWithTon(tonAmount, bonusPts, multBoost) {
@@ -370,28 +501,26 @@
       const nanoTons = String(Math.floor(tonAmount * 1_000_000_000));
       const transaction = {
         validUntil: Math.floor(Date.now() / 1000) + 300,
-        messages: [
-          {
-            address: MY_TON_WALLET,
-            amount: nanoTons
-          }
-        ]
+        messages: [{ address: MY_TON_WALLET, amount: nanoTons }]
       };
       try {
         await tonConnectUI.sendTransaction(transaction);
-        state.score += bonusPts;
-        state.countries[state.country].pts += bonusPts;
-        state.multiplier = Math.max(state.multiplier, multBoost);
-        save();
-        alert(`🎉 Payment successful! +${bonusPts} PTS added to ${state.countries[state.country].name}!`);
+        userState.score += bonusPts;
+        userState.multiplier = Math.max(userState.multiplier, multBoost);
+        globalPts[userState.country] += bonusPts;
+        pendingDelta[userState.country] += bonusPts;
+        await saveUserToDb();
+        renderUI();
+        alert(`🎉 Payment confirmed! +${bonusPts} PTS added to ${countryMeta[userState.country].name}!`);
       } catch (err) {
-        alert("Transaction cancelled or failed.");
+        alert("Transaction cancelled.");
       }
     }
 
     function changeCountry() {
-      state.country = document.getElementById("countrySelect").value;
-      save();
+      userState.country = document.getElementById("countrySelect").value;
+      saveUserToDb();
+      renderUI();
     }
 
     function copyRef() {
@@ -409,15 +538,20 @@
     }
 
     function renderUI() {
-      document.getElementById("userScore").innerText = state.score.toLocaleString();
-      document.getElementById("energyVal").innerText = state.energy;
-      document.getElementById("energyFill").style.width = state.energy + "%";
-      document.getElementById("tapPower").innerText = "+" + (10 * state.multiplier);
-      document.getElementById("countrySelect").value = state.country;
+      document.getElementById("userScore").innerText = userState.score.toLocaleString();
+      document.getElementById("energyVal").innerText = userState.energy;
+      document.getElementById("energyFill").style.width = userState.energy + "%";
+      document.getElementById("tapPower").innerText = "+" + (10 * userState.multiplier);
+      document.getElementById("countrySelect").value = userState.country;
+      document.getElementById("refCount").innerText = userState.refCount;
+      document.getElementById("refEarn").innerText = userState.refEarn.toLocaleString() + " PTS";
       document.getElementById("refInput").value = `https://t.me{BOT_USERNAME}?startapp=${userId}`;
 
-      const sorted = Object.values(state.countries).sort((a, b) => b.pts - a.pts);
+      const sorted = Object.keys(countryMeta)
+        .map(k => ({ name: countryMeta[k].name, pts: globalPts[k] }))
+        .sort((a, b) => b.pts - a.pts);
       const total = sorted.reduce((s, c) => s + c.pts, 0) || 1;
+
       document.getElementById("leaderStrip").innerHTML = sorted.slice(0, 3).map((c, i) => `
         <div class="leader-item ${i === 0 ? "top1" : ""}">
           <b>#${i + 1} ${c.name}</b><br/>
@@ -428,7 +562,7 @@
       drawHexArena();
     }
 
-    renderUI();
+    initFirebase();
   </script>
 </body>
 </html>
