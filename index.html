@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>FLAG WAR - Global Arena</title>
+  <title>FLAG WAR - 193 Nations Arena</title>
   <script src="https://telegram.org"></script>
   <style>
     :root {
       --bg: #040714;
-      --glass: rgba(14, 22, 52, 0.85);
+      --glass: rgba(14, 22, 52, 0.88);
       --border: rgba(0, 243, 255, 0.35);
       --cyan: #00f3ff;
       --gold: #ffd700;
@@ -46,7 +46,6 @@
       background: linear-gradient(135deg, #0098ea, #00f3ff);
       color: #030712; border: none; padding: 8px 12px; border-radius: 12px;
       font-weight: 800; font-size: 12px; cursor: pointer;
-      box-shadow: 0 0 12px rgba(0, 152, 234, 0.5);
     }
 
     .leader-strip { display: flex; gap: 6px; margin-bottom: 6px; }
@@ -72,21 +71,21 @@
 
     .map-stage {
       position: relative;
-      background: radial-gradient(circle at 50% 45%, #122456 0%, #050a1f 100%);
+      background: radial-gradient(circle at 50% 45%, #0c1f4a 0%, #04091a 100%);
       border: 1.5px solid rgba(0, 243, 255, 0.4);
       border-radius: 22px; padding: 8px 6px 12px 6px;
       box-shadow: 0 0 35px rgba(0, 243, 255, 0.15);
       margin-bottom: 10px; overflow: hidden;
     }
     .map-grid-bg {
-      position: absolute; inset: 0; opacity: 0.16; pointer-events: none;
+      position: absolute; inset: 0; opacity: 0.15; pointer-events: none;
       background-image: linear-gradient(to right, #00f3ff 1px, transparent 1px),
                         linear-gradient(to bottom, #00f3ff 1px, transparent 1px);
-      background-size: 22px 22px;
+      background-size: 20px 20px;
     }
 
     #worldMapCanvas {
-      width: 100%; height: 210px; display: block;
+      width: 100%; height: 215px; display: block;
     }
 
     .controls-box { padding: 0 8px; }
@@ -96,8 +95,8 @@
     }
     select {
       flex: 1; background: #070c20; color: #fff;
-      border: 1px solid var(--cyan); padding: 8px 10px; border-radius: 12px;
-      font-weight: 800; font-size: 13px; outline: none;
+      border: 1px solid var(--cyan); padding: 9px 10px; border-radius: 12px;
+      font-weight: 800; font-size: 13px; outline: none; max-width: 76%;
     }
 
     .power-label {
@@ -153,6 +152,13 @@
       font-weight: 800; font-size: 12px; cursor: pointer;
     }
 
+    .rank-list { max-height: 58vh; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+    .rank-row {
+      display: flex; justify-content: space-between; align-items: center;
+      background: rgba(6, 10, 28, 0.85); padding: 9px 12px; border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.08); font-size: 13px;
+    }
+
     .bottom-dock {
       position: fixed; bottom: 10px; left: 12px; right: 12px;
       background: rgba(11, 17, 40, 0.95); border: 1px solid var(--border);
@@ -161,7 +167,7 @@
     }
     .dock-btn {
       flex: 1; background: transparent; border: none; color: #94a3b8;
-      padding: 9px 4px; border-radius: 14px; font-weight: 800; font-size: 12px; cursor: pointer;
+      padding: 9px 2px; border-radius: 14px; font-weight: 800; font-size: 11px; cursor: pointer;
     }
     .dock-btn.active {
       background: linear-gradient(135deg, rgba(0,243,255,0.22), rgba(139,92,246,0.22));
@@ -191,15 +197,15 @@
       <div class="globe-icon">🌍</div>
       <div class="score-pill">⚡ <span id="userScore">0</span> PTS</div>
     </div>
-    <button class="wallet-btn" id="walletBtn" onclick="copyWallet()">💎 UQD4...xoNI</button>
+    <button class="wallet-btn" onclick="copyWallet()">💎 UQD4...xoNI</button>
   </div>
 
-  <!-- 1. SEKME: KÜRESEL DÜNYA HARİTASI ARENASI -->
+  <!-- 1. SEKME: 193 ÜLKELİ DÜNYA HARİTASI ARENASI -->
   <div id="tab-arena" class="tab active">
     <div class="leader-strip" id="leaderStrip"></div>
 
     <div class="online-bar">
-      <span class="pulse-red"></span> ACTIVE BATTLES: <span id="onlineCount" style="color:#fff;">14,892</span> PLAYERS ONLINE
+      <span class="pulse-red"></span> 193 NATIONS LIVE • <span id="onlineCount" style="color:#fff;">18,420</span> ONLINE
     </div>
 
     <div class="map-stage">
@@ -208,15 +214,7 @@
 
       <div class="controls-box">
         <div class="country-row">
-          <select id="countrySelect" onchange="changeCountry()">
-            <option value="TR">🇹🇷 TURKEY</option>
-            <option value="BR">🇧🇷 BRAZIL</option>
-            <option value="RU">🇷🇺 RUSSIA</option>
-            <option value="US">🇺🇸 USA</option>
-            <option value="DE">🇩🇪 GERMANY</option>
-            <option value="IN">🇮🇳 INDIA</option>
-            <option value="IR">🇮🇷 IRAN</option>
-          </select>
+          <select id="countrySelect" onchange="changeCountry()"></select>
           <div style="font-size:12px; font-weight:800; color:var(--cyan);">
             ⚡ <span id="energyVal">100</span>%
           </div>
@@ -238,16 +236,26 @@
     </div>
 
     <div class="ticker-bar" id="liveTicker">
-      🔥 @emre_99 tapped x50 for 🇹🇷 TURKEY • @lucas_br boosted 🇧🇷 BRAZIL
+      🔥 @emre_99 tapped x50 for 🇹🇷 Turkey • @lucas_br boosted 🇧🇷 Brazil
     </div>
   </div>
 
-  <!-- 2. SEKME: TON MAĞAZA -->
+  <!-- 2. SEKME: 193 ÜLKE SIRALAMASI -->
+  <div id="tab-rank" class="tab">
+    <div class="glass-card">
+      <h3 style="margin:0 0 8px 0; color:var(--gold);">🏆 193 NATIONS LEADERBOARD</h3>
+      <input type="text" id="searchCountry" oninput="renderRankList()" placeholder="🔍 Search any of 193 countries..."
+        style="width:100%; background:#060a1c; border:1px solid var(--cyan); color:#fff; padding:9px 12px; border-radius:10px; margin-bottom:10px; font-size:13px;" />
+      <div class="rank-list" id="rankList"></div>
+    </div>
+  </div>
+
+  <!-- 3. SEKME: TON MAĞAZA (DÜZELTİLMİŞ tonkeeper.com) -->
   <div id="tab-shop" class="tab">
     <div class="glass-card">
       <h3 style="margin:0 0 4px 0; color:var(--gold);">⚡ MEGA BOOST PACKS</h3>
       <p style="margin:0 0 12px 0; font-size:12px; color:#94a3b8;">
-        Send TON via Tonkeeper to boost your country to #1 on the Global Map!
+        Tap any pack to open Tonkeeper / Telegram Wallet directly and boost your country!
       </p>
 
       <div class="shop-item">
@@ -282,7 +290,7 @@
     </div>
   </div>
 
-  <!-- 3. SEKME: DAVET (SQUAD) -->
+  <!-- 4. SEKME: DAVET (SQUAD) -->
   <div id="tab-squad" class="tab">
     <div class="glass-card" style="text-align:center;">
       <h3 style="margin:0 0 6px 0; color:var(--cyan);">🚀 CALL YOUR SQUAD</h3>
@@ -303,12 +311,12 @@
   <!-- ALT MENÜ -->
   <div class="bottom-dock">
     <button class="dock-btn active" onclick="switchTab('arena', this)">🌍 ARENA</button>
+    <button class="dock-btn" onclick="switchTab('rank', this)">🏆 193 RANK</button>
     <button class="dock-btn" id="navShop" onclick="switchTab('shop', this)">⚡ BOOST</button>
     <button class="dock-btn" onclick="switchTab('squad', this)">🚀 SQUAD</button>
   </div>
 
   <script>
-    // URL PARÇALARI (Link kısaltma korumalı)
     const DB_URL = "https://" + "firebaseio.com" + "/flagwar_global";
     const MY_TON_WALLET = "UQD4i4t0mUG0Uy9aIvyeVwUiEV3I28iQiYBBuvM7caQ1xoNI";
     const BOT_USERNAME = "FlagWarGlobalbot";
@@ -320,18 +328,88 @@
     const userId = (tgUser && tgUser.id) ? String(tgUser.id) : ("guest_" + Math.floor(Math.random() * 100000));
     const startParam = (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) ? tg.initDataUnsafe.start_param : "";
 
-    const countryMeta = {
-      TR: { name: "🇹🇷 TURKEY", short: "🇹🇷 TR", color: "#ff0055", flag: "🇹🇷" },
-      BR: { name: "🇧🇷 BRAZIL", short: "🇧🇷 BR", color: "#10b981", flag: "🇧🇷" },
-      RU: { name: "🇷🇺 RUSSIA", short: "🇷🇺 RU", color: "#3b82f6", flag: "🇷🇺" },
-      US: { name: "🇺🇸 USA", short: "🇺🇸 US", color: "#8b5cf6", flag: "🇺🇸" },
-      DE: { name: "🇩🇪 GERMANY", short: "🇩🇪 DE", color: "#f59e0b", flag: "🇩🇪" },
-      IN: { name: "🇮🇳 INDIA", short: "🇮🇳 IN", color: "#fb923c", flag: "🇮🇳" },
-      IR: { name: "🇮🇷 IRAN", short: "🇮🇷 IR", color: "#22c55e", flag: "🇮🇷" }
+    // 193 BM ÜYESİ ÜLKE LİSTESİ (ISO KOD + İSİM + KITA KODU)
+    // Kıtalar: NA (K.Amerika), SA (G.Amerika), EU (Avrupa), TR (Türkiye/Orta Doğu), RU (Avrasya/Kuzey), AF (Afrika), AS (Asya), OC (Okyanusya)
+    const NATIONS_RAW = [
+      ["TR","Turkey","TR"],["US","United States","NA"],["BR","Brazil","SA"],["RU","Russia","RU"],["DE","Germany","EU"],
+      ["IN","India","AS"],["IR","Iran","TR"],["GB","United Kingdom","EU"],["FR","France","EU"],["IT","Italy","EU"],
+      ["ES","Spain","EU"],["AZ","Azerbaijan","TR"],["UZ","Uzbekistan","AS"],["KZ","Kazakhstan","RU"],["PK","Pakistan","AS"],
+      ["ID","Indonesia","AS"],["JP","Japan","AS"],["KR","South Korea","AS"],["CN","China","AS"],["SA","Saudi Arabia","TR"],
+      ["AE","United Arab Emirates","TR"],["EG","Egypt","AF"],["NG","Nigeria","AF"],["ZA","South Africa","AF"],["AR","Argentina","SA"],
+      ["MX","Mexico","NA"],["CA","Canada","NA"],["AU","Australia","OC"],["UA","Ukraine","EU"],["PL","Poland","EU"],
+      ["NL","Netherlands","EU"],["BE","Belgium","EU"],["SE","Sweden","EU"],["NO","Norway","EU"],["FI","Finland","EU"],
+      ["DK","Denmark","EU"],["CH","Switzerland","EU"],["AT","Austria","EU"],["GR","Greece","EU"],["PT","Portugal","EU"],
+      ["RO","Romania","EU"],["BG","Bulgaria","EU"],["HU","Hungary","EU"],["CZ","Czechia","EU"],["SK","Slovakia","EU"],
+      ["RS","Serbia","EU"],["HR","Croatia","EU"],["BA","Bosnia and Herzegovina","EU"],["AL","Albania","EU"],["MK","North Macedonia","EU"],
+      ["ME","Montenegro","EU"],["SI","Slovenia","EU"],["LT","Lithuania","EU"],["LV","Latvia","EU"],["EE","Estonia","EU"],
+      ["BY","Belarus","EU"],["MD","Moldova","EU"],["IE","Ireland","EU"],["IS","Iceland","EU"],["LU","Luxembourg","EU"],
+      ["MT","Malta","EU"],["CY","Cyprus","TR"],["GE","Georgia","TR"],["AM","Armenia","TR"],["IQ","Iraq","TR"],
+      ["SY","Syria","TR"],["JO","Jordan","TR"],["LB","Lebanon","TR"],["IL","Israel","TR"],["KW","Kuwait","TR"],
+      ["QA","Qatar","TR"],["BH","Bahrain","TR"],["OM","Oman","TR"],["YE","Yemen","TR"],["AF","Afghanistan","AS"],
+      ["TM","Turkmenistan","AS"],["TJ","Tajikistan","AS"],["KG","Kyrgyzstan","AS"],["MN","Mongolia","AS"],["KP","North Korea","AS"],
+      ["VN","Vietnam","AS"],["TH","Thailand","AS"],["MY","Malaysia","AS"],["SG","Singapore","AS"],["PH","Philippines","AS"],
+      ["MM","Myanmar","AS"],["KH","Cambodia","AS"],["LA","Laos","AS"],["BD","Bangladesh","AS"],["LK","Sri Lanka","AS"],
+      ["NP","Nepal","AS"],["BT","Bhutan","AS"],["MV","Maldives","AS"],["BN","Brunei","AS"],["TL","Timor-Leste","AS"],
+      ["MA","Morocco","AF"],["DZ","Algeria","AF"],["TN","Tunisia","AF"],["LY","Libya","AF"],["SD","Sudan","AF"],
+      ["SS","South Sudan","AF"],["ET","Ethiopia","AF"],["KE","Kenya","AF"],["TZ","Tanzania","AF"],["UG","Uganda","AF"],
+      ["GH","Ghana","AF"],["CI","Cote d'Ivoire","AF"],["SN","Senegal","AF"],["CM","Cameroon","AF"],["CD","DR Congo","AF"],
+      ["CG","Congo","AF"],["AO","Angola","AF"],["ZM","Zambia","AF"],["ZW","Zimbabwe","AF"],["MZ","Mozambique","AF"],
+      ["MG","Madagascar","AF"],["ML","Mali","AF"],["BF","Burkina Faso","AF"],["NE","Niger","AF"],["TD","Chad","AF"],
+      ["SO","Somalia","AF"],["RW","Rwanda","AF"],["BI","Burundi","AF"],["BJ","Benin","AF"],["TG","Togo","AF"],
+      ["SL","Sierra Leone","AF"],["LR","Liberia","AF"],["GN","Guinea","AF"],["GW","Guinea-Bissau","AF"],["GM","Gambia","AF"],
+      ["MR","Mauritania","AF"],["GA","Gabon","AF"],["GQ","Equatorial Guinea","AF"],["CF","Central African Republic","AF"],["ER","Eritrea","AF"],
+      ["DJ","Djibouti","AF"],["NA","Namibia","AF"],["BW","Botswana","AF"],["LS","Lesotho","AF"],["SZ","Eswatini","AF"],
+      ["MW","Malawi","AF"],["MU","Mauritius","AF"],["SC","Seychelles","AF"],["KM","Comoros","AF"],["CV","Cabo Verde","AF"],
+      ["ST","Sao Tome and Principe","AF"],["CO","Colombia","SA"],["VE","Venezuela","SA"],["PE","Peru","SA"],["CL","Chile","SA"],
+      ["EC","Ecuador","SA"],["BO","Bolivia","SA"],["PY","Paraguay","SA"],["UY","Uruguay","SA"],["GY","Guyana","SA"],
+      ["SR","Suriname","SA"],["CU","Cuba","NA"],["DO","Dominican Republic","NA"],["HT","Haiti","NA"],["JM","Jamaica","NA"],
+      ["TT","Trinidad and Tobago","NA"],["BS","Bahamas","NA"],["BB","Barbados","NA"],["LC","Saint Lucia","NA"],["VC","Saint Vincent","NA"],
+      ["GD","Grenada","NA"],["AG","Antigua and Barbuda","NA"],["DM","Dominica","NA"],["KN","Saint Kitts and Nevis","NA"],["GT","Guatemala","NA"],
+      ["HN","Honduras","NA"],["SV","El Salvador","NA"],["NI","Nicaragua","NA"],["CR","Costa Rica","NA"],["PA","Panama","NA"],
+      ["BZ","Belize","NA"],["NZ","New Zealand","OC"],["FJ","Fiji","OC"],["PG","Papua New Guinea","OC"],["SB","Solomon Islands","OC"],
+      ["VU","Vanuatu","OC"],["WS","Samoa","OC"],["TO","Tonga","OC"],["KI","Kiribati","OC"],["FM","Micronesia","OC"],
+      ["MH","Marshall Islands","OC"],["PW","Palau","OC"],["NR","Nauru","OC"],["TV","Tuvalu","OC"],["AD","Andorra","EU"],
+      ["MC","Monaco","EU"],["SM","San Marino","EU"],["LI","Liechtenstein","EU"]
+    ];
+
+    const regionColors = {
+      TR: "#ff0055", NA: "#8b5cf6", SA: "#10b981", RU: "#3b82f6",
+      EU: "#f59e0b", AS: "#fb923c", AF: "#22c55e", OC: "#06b6d4"
     };
 
-    let globalPts = { TR: 42800, BR: 31400, RU: 28900, US: 24100, DE: 19500, IN: 18200, IR: 15600 };
-    let pendingDelta = { TR: 0, BR: 0, RU: 0, US: 0, DE: 0, IN: 0, IR: 0 };
+    // ISO kodundan otomatik Emoji Bayrak üretici
+    function codeToFlag(code) {
+      return code.toUpperCase().replace(/./g, ch => String.fromCodePoint(127397 + ch.charCodeAt(0)));
+    }
+
+    const countryMeta = {};
+    const globalPts = {};
+    const pendingDelta = {};
+
+    NATIONS_RAW.forEach((item, idx) => {
+      const [code, name, reg] = item;
+      const flag = codeToFlag(code);
+      countryMeta[code] = {
+        code, name, flag,
+        label: `${flag} ${name}`,
+        short: `${flag} ${code}`,
+        region: reg,
+        color: regionColors[reg] || "#00f3ff"
+      };
+      // İlk 10 ülkeye başlangıç puanı, diğerlerine 1.000 başlangıç puanı
+      const baseScores = { TR: 42800, BR: 31400, RU: 28900, US: 24100, DE: 19500, IN: 18200, IR: 15600, AZ: 14200, UZ: 12100, GB: 11500 };
+      globalPts[code] = baseScores[code] || Math.max(1000, 9500 - idx * 45);
+      pendingDelta[code] = 0;
+    });
+
+    // 193 Ülkeyi Dropdown Menüsüne Doldur
+    const selectEl = document.getElementById("countrySelect");
+    NATIONS_RAW.forEach(([code]) => {
+      const opt = document.createElement("option");
+      opt.value = code;
+      opt.textContent = countryMeta[code].label;
+      selectEl.appendChild(opt);
+    });
 
     let userState = {
       score: 0,
@@ -342,7 +420,7 @@
       refEarn: 0,
       referredBy: null,
       claimedTxs: [],
-      flashCountry: null
+      flashRegion: null
     };
 
     function drawSmoothPolygon(ctx, points, W, H) {
@@ -364,64 +442,67 @@
       const ctx = canvas.getContext("2d");
       const rect = canvas.getBoundingClientRect();
       canvas.width = rect.width || 330;
-      canvas.height = rect.height || 210;
+      canvas.height = rect.height || 215;
 
       const W = canvas.width;
       const H = canvas.height;
       ctx.clearRect(0, 0, W, H);
 
-      const regions = [
-        { key: "US", flag: "🇺🇸", fx: 0.17, fy: 0.30, poly: [[0.04,0.14],[0.16,0.10],[0.27,0.14],[0.31,0.25],[0.26,0.38],[0.21,0.48],[0.17,0.53],[0.13,0.44],[0.08,0.34],[0.03,0.22]] },
-        { key: "DE", flag: "", fx: 0, fy: 0, poly: [[0.32,0.06],[0.39,0.05],[0.41,0.13],[0.35,0.16]] },
-        { key: "BR", flag: "🇧🇷", fx: 0.28, fy: 0.72, poly: [[0.21,0.55],[0.29,0.54],[0.36,0.65],[0.34,0.80],[0.28,0.94],[0.24,0.92],[0.23,0.75],[0.19,0.62]] },
-        { key: "DE", flag: "🇩🇪", fx: 0.50, fy: 0.24, poly: [[0.43,0.14],[0.52,0.11],[0.57,0.17],[0.56,0.30],[0.49,0.35],[0.43,0.33],[0.42,0.23]] },
-        { key: "TR", flag: "🇹🇷", fx: 0.57, fy: 0.40, poly: [[0.51,0.35],[0.62,0.34],[0.65,0.44],[0.58,0.50],[0.51,0.45]] },
-        { key: "RU", flag: "🇷🇺", fx: 0.75, fy: 0.21, poly: [[0.57,0.10],[0.76,0.08],[0.94,0.13],[0.96,0.26],[0.86,0.34],[0.66,0.33],[0.57,0.26]] },
-        { key: "IR", flag: "🇮🇷", fx: 0.50, fy: 0.65, poly: [[0.43,0.38],[0.51,0.41],[0.59,0.53],[0.56,0.75],[0.51,0.86],[0.47,0.82],[0.45,0.62],[0.40,0.49]] },
-        { key: "IN", flag: "🇮🇳", fx: 0.74, fy: 0.49, poly: [[0.65,0.35],[0.85,0.35],[0.89,0.49],[0.81,0.61],[0.74,0.65],[0.68,0.57],[0.64,0.45]] },
-        { key: "AU", flag: "🇦🇺", fx: 0.85, fy: 0.80, poly: [[0.77,0.70],[0.88,0.68],[0.94,0.78],[0.91,0.89],[0.81,0.90],[0.76,0.81]] }
+      const selMeta = countryMeta[userState.country] || countryMeta.TR;
+      const activeReg = selMeta.region;
+
+      const continents = [
+        { reg: "NA", fx: 0.17, fy: 0.30, poly: [[0.03,0.14],[0.16,0.09],[0.28,0.14],[0.31,0.26],[0.25,0.40],[0.19,0.52],[0.13,0.44],[0.07,0.33],[0.02,0.22]] },
+        { reg: "EU", fx: 0.36, fy: 0.11, poly: [[0.32,0.06],[0.40,0.05],[0.42,0.13],[0.35,0.16]] },
+        { reg: "SA", fx: 0.28, fy: 0.73, poly: [[0.21,0.55],[0.30,0.54],[0.37,0.66],[0.34,0.82],[0.28,0.95],[0.24,0.92],[0.23,0.75],[0.19,0.62]] },
+        { reg: "EU", fx: 0.49, fy: 0.23, poly: [[0.43,0.14],[0.52,0.11],[0.57,0.17],[0.56,0.30],[0.49,0.35],[0.43,0.33],[0.42,0.23]] },
+        { reg: "TR", fx: 0.57, fy: 0.40, poly: [[0.51,0.35],[0.63,0.34],[0.65,0.45],[0.58,0.51],[0.51,0.45]] },
+        { reg: "RU", fx: 0.75, fy: 0.21, poly: [[0.57,0.10],[0.76,0.08],[0.94,0.13],[0.96,0.26],[0.86,0.34],[0.66,0.33],[0.57,0.26]] },
+        { reg: "AF", fx: 0.50, fy: 0.65, poly: [[0.43,0.38],[0.51,0.41],[0.59,0.54],[0.56,0.76],[0.51,0.87],[0.47,0.82],[0.45,0.62],[0.40,0.49]] },
+        { reg: "AS", fx: 0.75, fy: 0.49, poly: [[0.65,0.35],[0.85,0.35],[0.89,0.50],[0.81,0.62],[0.74,0.65],[0.68,0.57],[0.64,0.45]] },
+        { reg: "OC", fx: 0.85, fy: 0.80, poly: [[0.77,0.70],[0.88,0.68],[0.94,0.78],[0.91,0.89],[0.81,0.90],[0.76,0.81]] }
       ];
 
-      regions.forEach(reg => {
-        const meta = countryMeta[reg.key] || { color: "#06b6d4" };
-        const isFlashing = userState.flashCountry === reg.key;
-        const isSelected = userState.country === reg.key;
+      continents.forEach(c => {
+        const baseColor = regionColors[c.reg] || "#00f3ff";
+        const isFlashing = userState.flashRegion === c.reg;
+        const isSel = activeReg === c.reg;
 
         ctx.save();
-        drawSmoothPolygon(ctx, reg.poly, W, H);
-
-        ctx.shadowColor = isFlashing ? "#ffffff" : meta.color;
-        ctx.shadowBlur = isFlashing ? 25 : (isSelected ? 18 : 10);
-        ctx.fillStyle = isFlashing ? "#ffffff" : meta.color;
-        ctx.globalAlpha = isFlashing ? 0.95 : (isSelected ? 0.88 : 0.68);
+        drawSmoothPolygon(ctx, c.poly, W, H);
+        ctx.shadowColor = isFlashing ? "#ffffff" : baseColor;
+        ctx.shadowBlur = isFlashing ? 26 : (isSel ? 18 : 8);
+        ctx.fillStyle = isFlashing ? "#ffffff" : baseColor;
+        ctx.globalAlpha = isFlashing ? 0.95 : (isSel ? 0.88 : 0.62);
         ctx.fill();
 
         ctx.globalAlpha = 0.9;
-        ctx.lineWidth = isSelected ? 2.2 : 1.2;
-        ctx.strokeStyle = isSelected ? "#ffd700" : "rgba(255,255,255,0.75)";
+        ctx.lineWidth = isSel ? 2.2 : 1.1;
+        ctx.strokeStyle = isSel ? "#ffd700" : "rgba(255,255,255,0.7)";
         ctx.stroke();
         ctx.restore();
 
-        if (reg.flag) {
-          ctx.font = "16px sans-serif";
+        // Seçili ülkenin bayrağını kendi kıtasının merkezinde göster
+        if (isSel && c.fy > 0.15) {
+          ctx.font = "18px sans-serif";
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
-          ctx.fillText(reg.flag, reg.fx * W, reg.fy * H);
+          ctx.fillText(selMeta.flag, c.fx * W, c.fy * H);
         }
       });
     }
 
     const feedMessages = [
-      "🔥 @emre_99 tapped x50 for 🇹🇷 TURKEY • @lucas_br boosted 🇧🇷 BRAZIL",
-      "⚡ @vlad_x launched Mega Strike for 🇷🇺 RUSSIA (+5,000 PTS)",
-      "🚀 @alex_us joined squad & attacked for 🇺🇸 USA",
-      "💥 @arjun_in tapped x100 for 🇮🇳 INDIA • Battle heating up!"
+      "🔥 @emre_99 tapped x50 for 🇹🇷 Turkey • @lucas_br boosted 🇧🇷 Brazil",
+      "⚡ @vlad_x launched Mega Strike for 🇷🇺 Russia (+5,000 PTS)",
+      "🚀 @alex_us joined squad & attacked for 🇺🇸 United States",
+      "💥 @rashad_az tapped x100 for 🇦🇿 Azerbaijan • 193 Nations Active!"
     ];
     let feedIdx = 0;
     setInterval(() => {
       feedIdx = (feedIdx + 1) % feedMessages.length;
       document.getElementById("liveTicker").innerText = feedMessages[feedIdx];
-      document.getElementById("onlineCount").innerText = (14800 + Math.floor(Math.random() * 250)).toLocaleString();
+      document.getElementById("onlineCount").innerText = (18300 + Math.floor(Math.random() * 350)).toLocaleString();
     }, 3500);
 
     setInterval(() => {
@@ -471,24 +552,25 @@
     function attackTap(e) {
       if (userState.energy < 5) return;
       const gain = 10 * userState.multiplier;
+      const meta = countryMeta[userState.country] || countryMeta.TR;
       userState.energy -= 5;
       userState.score += gain;
-      globalPts[userState.country] += gain;
-      pendingDelta[userState.country] += gain;
-      userState.flashCountry = userState.country;
+      globalPts[userState.country] = (globalPts[userState.country] || 0) + gain;
+      pendingDelta[userState.country] = (pendingDelta[userState.country] || 0) + gain;
+      userState.flashRegion = meta.region;
 
       if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred("light");
-      burst(e.clientX || 180, e.clientY || 420, countryMeta[userState.country].color);
+      burst(e.clientX || 180, e.clientY || 420, meta.color);
       floatLabel(e.clientX || 180, e.clientY || 400, "+" + gain);
       renderUI();
 
       setTimeout(() => {
-        userState.flashCountry = null;
+        userState.flashRegion = null;
         drawWorldMap();
       }, 160);
     }
 
-    // DÜZELTİLMİŞ TONKEEPER ÖDEME BAĞLANTISI (tonkeeper.com...)
+    // DÜZELTİLMİŞ EVRENSEL TONKEEPER ÖDEME BAĞLANTISI (tonkeeper.com)
     function payTon(amountTon) {
       const nano = Math.floor(amountTon * 1000000000);
       const payUrl = "https://" + "tonkeeper.com" + "/transfer/" + MY_TON_WALLET + "?amount=" + nano + "&text=FW_" + userId;
@@ -500,7 +582,6 @@
       }
     }
 
-    // GERÇEK TON TRANSFERİ DOĞRULAMA (TONAPI)
     async function verifyTonPayment() {
       try {
         const apiUrl = "https://" + "tonapi.io" + "/v2/blockchain/accounts/" + MY_TON_WALLET + "/transactions?limit=15";
@@ -559,12 +640,31 @@
       alert("Invite link copied!");
     }
 
+    function renderRankList() {
+      const q = (document.getElementById("searchCountry").value || "").toLowerCase();
+      const sorted = Object.keys(countryMeta)
+        .map(k => ({ code: k, label: countryMeta[k].label, pts: globalPts[k] || 0 }))
+        .sort((a, b) => b.pts - a.pts);
+
+      const listEl = document.getElementById("rankList");
+      listEl.innerHTML = sorted
+        .map((item, idx) => ({ ...item, rank: idx + 1 }))
+        .filter(item => item.label.toLowerCase().includes(q))
+        .map(item => `
+          <div class="rank-row" style="${item.code === userState.country ? 'border-color:#ffd700;' : ''}">
+            <span><b>#${item.rank}</b> ${item.label}</span>
+            <span style="color:var(--gold); font-weight:800;">${item.pts.toLocaleString()} PTS</span>
+          </div>
+        `).join("");
+    }
+
     function switchTab(name, btn) {
       document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
       document.querySelectorAll(".dock-btn").forEach(b => b.classList.remove("active"));
       document.getElementById("tab-" + name).classList.add("active");
       btn.classList.add("active");
       if (name === "arena") setTimeout(drawWorldMap, 50);
+      if (name === "rank") renderRankList();
     }
 
     function renderUI() {
@@ -579,7 +679,7 @@
       document.getElementById("refInput").value = "https://" + "t.me" + "/" + BOT_USERNAME + "?startapp=" + userId;
 
       const sorted = Object.keys(countryMeta)
-        .map(k => ({ name: countryMeta[k].short, pts: globalPts[k] }))
+        .map(k => ({ name: countryMeta[k].short, pts: globalPts[k] || 0 }))
         .sort((a, b) => b.pts - a.pts);
       const total = sorted.reduce((s, c) => s + c.pts, 0) || 1;
 
@@ -604,7 +704,7 @@
         const cData = await cRes.json();
 
         if (cData) {
-          Object.keys(countryMeta).forEach(k => {
+          Object.keys(cData).forEach(k => {
             if (typeof cData[k] === "number") globalPts[k] = cData[k];
           });
         } else {
@@ -675,13 +775,13 @@
         const res = await fetch(`${DB_URL}/countries.json`);
         const latest = await res.json();
         if (latest) {
-          Object.keys(countryMeta).forEach(k => {
-            const base = typeof latest[k] === "number" ? latest[k] : globalPts[k];
-            globalPts[k] = base + pendingDelta[k];
+          Object.keys(latest).forEach(k => {
+            const base = typeof latest[k] === "number" ? latest[k] : (globalPts[k] || 0);
+            globalPts[k] = base + (pendingDelta[k] || 0);
           });
         }
         if (hasPending) {
-          pendingDelta = { TR: 0, BR: 0, RU: 0, US: 0, DE: 0, IN: 0, IR: 0 };
+          Object.keys(pendingDelta).forEach(k => pendingDelta[k] = 0);
           await fetch(`${DB_URL}/countries.json`, {
             method: "PUT",
             body: JSON.stringify(globalPts)
