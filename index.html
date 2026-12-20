@@ -19,10 +19,10 @@ body{margin:0;padding:10px 10px 80px;background:#030612;color:#fff;font-family:s
 .t-card.one{border-color:#ffd700;background:linear-gradient(180deg,rgba(255,215,0,.22),rgba(15,23,55,.9))}
 .arena{position:relative;border-radius:22px;border:1.5px solid rgba(0,243,255,.45);background:#050b1f;overflow:hidden;box-shadow:0 0 30px rgba(0,243,255,.15);margin-bottom:10px}
 .map-wrap{position:relative;width:100%;height:215px;background:#040a1d;overflow:hidden}
-.map-img{width:100%;height:100%;object-fit:cover;filter:hue-rotate(185deg) saturate(2.4) brightness(.75) contrast(1.3);opacity:.9}
-.radar-grid{position:absolute;inset:0;background-image:linear-gradient(to right,rgba(0,243,255,.15) 1px,transparent 1px),linear-gradient(to bottom,rgba(0,243,255,.15) 1px,transparent 1px);background-size:20px 20px;pointer-events:none}
-.target-pin{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;transition:all .4s cubic-bezier(.2,1,.3,1);z-index:10}
-.pulse-ring{width:44px;height:44px;border-radius:50%;border:2px solid #ffd700;background:rgba(255,0,85,.35);box-shadow:0 0 20px #ff0055;display:flex;align-items:center;justify-content:center;font-size:22px;animation:ping 1.2s infinite}
+.map-img{width:100%;height:100%;object-fit:fill;display:block}
+.radar-grid{position:absolute;inset:0;background-image:linear-gradient(to right,rgba(0,243,255,.12) 1px,transparent 1px),linear-gradient(to bottom,rgba(0,243,255,.12) 1px,transparent 1px);background-size:20px 20px;pointer-events:none}
+.target-pin{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;transition:all .35s ease;z-index:10}
+.pulse-ring{width:44px;height:44px;border-radius:50%;border:2px solid #ffd700;background:rgba(255,0,85,.4);box-shadow:0 0 22px #ff0055;display:flex;align-items:center;justify-content:center;font-size:22px;animation:ping 1.2s infinite}
 @keyframes ping{0%{transform:scale(.95)}50%{transform:scale(1.12)}100%{transform:scale(.95)}}
 .ctrl{padding:10px 12px 14px;background:linear-gradient(180deg,rgba(8,14,36,.95),#040714)}
 .row{display:flex;gap:8px;align-items:center;margin-bottom:8px}
@@ -44,6 +44,7 @@ select{flex:1;background:#0a122e;color:#fff;border:1px solid #00f3ff;padding:9px
 .tab{display:none}.tab.active{display:block}
 .ftxt{position:fixed;font-weight:900;font-size:20px;color:#ffd700;text-shadow:0 0 10px #ffd700;pointer-events:none;z-index:95;animation:up .8s forwards}
 @keyframes up{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-70px)}}
+#payStatus{font-size:12px;color:#00f3ff;text-align:center;margin-top:8px;font-weight:700}
 </style>
 </head>
 <body>
@@ -54,9 +55,9 @@ select{flex:1;background:#0a122e;color:#fff;border:1px solid #00f3ff;padding:9px
   <div class="top3" id="top3"></div>
   <div class="arena">
     <div class="map-wrap">
-      <img id="wMap" class="map-img" alt="World Map"/>
+      <img src="map.svg" class="map-img" alt="Map"/>
       <div class="radar-grid"></div>
-      <div class="target-pin" id="pin" style="left:56%;top:40%"><div class="pulse-ring" id="pFlag">🇹🇷</div></div>
+      <div class="target-pin" id="pin" style="left:57%;top:41%"><div class="pulse-ring" id="pFlag">🇹🇷</div></div>
     </div>
     <div class="ctrl">
       <div class="row"><select id="cSel" onchange="setC()"></select><b style="color:#00f3ff;font-size:12px">⚡<span id="en">100</span>%</b></div>
@@ -83,6 +84,7 @@ select{flex:1;background:#0a122e;color:#fff;border:1px solid #00f3ff;padding:9px
     <div class="s-item"><div><b>🚀 x2 Tap Power</b><br/><small style="color:#94a3b8">+5,000 Country PTS</small></div><button class="buy" onclick="buy(0.1,5000,2)">0.1 TON</button></div>
     <div class="s-item"><div><b>💣 Nuclear Strike</b><br/><small style="color:#94a3b8">+30,000 Country PTS</small></div><button class="buy" onclick="buy(0.5,30000,5)">0.5 TON</button></div>
     <div class="s-item"><div><b>👑 Emperor Shield</b><br/><small style="color:#94a3b8">+150,000 Country PTS</small></div><button class="buy" onclick="buy(2.0,150000,10)">2.0 TON</button></div>
+    <div id="payStatus"></div>
   </div>
 </div>
 
@@ -105,52 +107,51 @@ select{flex:1;background:#0a122e;color:#fff;border:1px solid #00f3ff;padding:9px
 </div>
 
 <script>
-document.getElementById("wMap").src="https://"+"upload.wikimedia.org"+"/wikipedia/commons/thumb/e/ec/World_map_blank_without_borders.svg/1024px-World_map_blank_without_borders.svg.png";
 const DB="https://"+"firebaseio.com"+"/flagwar_global";
 const WALLET="UQD4i4t0mUG0Uy9aIvyeVwUiEV3I28iQiYBBuvM7caQ1xoNI";
 const BOT="FlagWarGlobalbot";
 const MANIFEST="https://"+"tuncay36-dotcom.github.io"+"/FlagWarGlobal/tonconnect-manifest.json";
 
 const RAW=[
-["TR","Turkey",56,40],["US","United States",21,38],["BR","Brazil",33,68],["RU","Russia",68,24],["DE","Germany",50,31],
-["IN","India",69,48],["IR","Iran",61,43],["GB","United Kingdom",46,30],["FR","France",48,33],["IT","Italy",51,36],
-["ES","Spain",46,37],["AZ","Azerbaijan",60,38],["UZ","Uzbekistan",64,37],["KZ","Kazakhstan",64,32],["PK","Pakistan",66,44],
-["ID","Indonesia",78,60],["JP","Japan",84,39],["KR","South Korea",81,39],["CN","China",75,40],["SA","Saudi Arabia",59,47],
-["AE","UAE",61,47],["EG","Egypt",55,46],["NG","Nigeria",50,55],["ZA","South Africa",53,75],["AR","Argentina",31,78],
-["MX","Mexico",19,47],["CA","Canada",21,26],["AU","Australia",83,72],["UA","Ukraine",55,32],["PL","Poland",52,31],
-["NL","Netherlands",49,30],["BE","Belgium",48,31],["SE","Sweden",51,24],["NO","Norway",49,23],["FI","Finland",54,23],
-["DK","Denmark",50,28],["CH","Switzerland",49,34],["AT","Austria",51,33],["GR","Greece",54,38],["PT","Portugal",45,37],
-["RO","Romania",54,35],["BG","Bulgaria",54,36],["HU","Hungary",52,34],["CZ","Czechia",51,32],["SK","Slovakia",52,33],
-["RS","Serbia",53,35],["HR","Croatia",51,35],["BA","Bosnia",52,35],["AL","Albania",53,37],["MK","North Macedonia",53,37],
-["ME","Montenegro",52,36],["SI","Slovenia",51,34],["LT","Lithuania",54,29],["LV","Latvia",54,28],["EE","Estonia",54,26],
-["BY","Belarus",55,29],["MD","Moldova",55,34],["IE","Ireland",45,30],["IS","Iceland",43,21],["LU","Luxembourg",49,32],
-["MT","Malta",51,39],["CY","Cyprus",56,41],["GE","Georgia",59,37],["AM","Armenia",59,38],["IQ","Iraq",59,42],
+["TR","Turkey",57,41],["US","United States",18,32],["BR","Brazil",28,68],["RU","Russia",72,24],["DE","Germany",50,30],
+["IN","India",72,48],["IR","Iran",61,43],["GB","United Kingdom",46,28],["FR","France",48,32],["IT","Italy",51,35],
+["ES","Spain",46,36],["AZ","Azerbaijan",60,38],["UZ","Uzbekistan",65,37],["KZ","Kazakhstan",65,31],["PK","Pakistan",68,44],
+["ID","Indonesia",79,56],["JP","Japan",86,38],["KR","South Korea",82,38],["CN","China",76,40],["SA","Saudi Arabia",58,47],
+["AE","UAE",61,47],["EG","Egypt",54,46],["NG","Nigeria",49,55],["ZA","South Africa",53,76],["AR","Argentina",27,78],
+["MX","Mexico",16,44],["CA","Canada",18,22],["AU","Australia",85,78],["UA","Ukraine",55,31],["PL","Poland",52,30],
+["NL","Netherlands",49,29],["BE","Belgium",48,30],["SE","Sweden",51,22],["NO","Norway",49,21],["FI","Finland",54,21],
+["DK","Denmark",50,27],["CH","Switzerland",49,33],["AT","Austria",51,32],["GR","Greece",53,37],["PT","Portugal",45,36],
+["RO","Romania",54,34],["BG","Bulgaria",54,35],["HU","Hungary",52,33],["CZ","Czechia",51,31],["SK","Slovakia",52,32],
+["RS","Serbia",53,34],["HR","Croatia",51,34],["BA","Bosnia",52,34],["AL","Albania",53,36],["MK","North Macedonia",53,36],
+["ME","Montenegro",52,35],["SI","Slovenia",51,33],["LT","Lithuania",54,28],["LV","Latvia",54,27],["EE","Estonia",54,25],
+["BY","Belarus",55,28],["MD","Moldova",55,33],["IE","Ireland",45,28],["IS","Iceland",43,19],["LU","Luxembourg",49,31],
+["MT","Malta",51,38],["CY","Cyprus",56,41],["GE","Georgia",59,37],["AM","Armenia",59,38],["IQ","Iraq",59,42],
 ["SY","Syria",57,41],["JO","Jordan",57,43],["LB","Lebanon",56,42],["IL","Israel",56,43],["KW","Kuwait",60,45],
-["QA","Qatar",61,46],["BH","Bahrain",61,46],["OM","Oman",62,49],["YE","Yemen",60,51],["AF","Afghanistan",65,42],
-["TM","Turkmenistan",62,38],["TJ","Tajikistan",66,39],["KG","Kyrgyzstan",67,37],["MN","Mongolia",74,32],["KP","North Korea",81,37],
-["VN","Vietnam",76,50],["TH","Thailand",74,51],["MY","Malaysia",75,57],["SG","Singapore",75,58],["PH","Philippines",80,52],
-["MM","Myanmar",73,48],["KH","Cambodia",75,52],["LA","Laos",75,49],["BD","Bangladesh",71,47],["LK","Sri Lanka",69,55],
-["NP","Nepal",70,45],["BT","Bhutan",71,45],["MV","Maldives",67,57],["BN","Brunei",78,56],["TL","Timor-Leste",81,62],
-["MA","Morocco",45,42],["DZ","Algeria",48,44],["TN","Tunisia",50,41],["LY","Libya",52,45],["SD","Sudan",55,51],
-["SS","South Sudan",55,55],["ET","Ethiopia",58,54],["KE","Kenya",58,58],["TZ","Tanzania",57,62],["UG","Uganda",56,57],
-["GH","Ghana",47,55],["CI","Cote d'Ivoire",46,55],["SN","Senegal",43,51],["CM","Cameroon",51,56],["CD","DR Congo",54,60],
-["CG","Congo",52,59],["AO","Angola",52,65],["ZM","Zambia",55,66],["ZW","Zimbabwe",56,69],["MZ","Mozambique",57,68],
-["MG","Madagascar",60,69],["ML","Mali",46,50],["BF","Burkina Faso",47,52],["NE","Niger",50,50],["TD","Chad",52,51],
-["SO","Somalia",60,55],["RW","Rwanda",56,59],["BI","Burundi",56,60],["BJ","Benin",48,54],["TG","Togo",48,54],
-["SL","Sierra Leone",44,54],["LR","Liberia",45,55],["GN","Guinea",44,53],["GW","Guinea-Bissau",43,53],["GM","Gambia",43,52],
-["MR","Mauritania",44,48],["GA","Gabon",50,59],["GQ","Eq. Guinea",50,58],["CF","Central Africa",53,55],["ER","Eritrea",58,51],
-["DJ","Djibouti",59,52],["NA","Namibia",52,71],["BW","Botswana",54,71],["LS","Lesotho",55,75],["SZ","Eswatini",56,73],
-["MW","Malawi",57,65],["MU","Mauritius",63,69],["SC","Seychelles",62,60],["KM","Comoros",59,65],["CV","Cabo Verde",40,51],
-["ST","Sao Tome",49,58],["CO","Colombia",28,57],["VE","Venezuela",30,55],["PE","Peru",28,64],["CL","Chile",29,77],
-["EC","Ecuador",27,59],["BO","Bolivia",31,67],["PY","Paraguay",33,71],["UY","Uruguay",34,76],["GY","Guyana",32,56],
-["SR","Suriname",33,56],["CU","Cuba",26,46],["DO","Dominican Rep.",28,48],["HT","Haiti",28,48],["JM","Jamaica",27,49],
-["TT","Trinidad",31,53],["BS","Bahamas",27,45],["BB","Barbados",31,52],["LC","Saint Lucia",31,52],["VC","St. Vincent",31,52],
-["GD","Grenada",31,53],["AG","Antigua",31,50],["DM","Dominica",31,51],["KN","St. Kitts",30,50],["GT","Guatemala",23,50],
-["HN","Honduras",24,50],["SV","El Salvador",23,51],["NI","Nicaragua",24,51],["CR","Costa Rica",25,53],["PA","Panama",26,54],
-["BZ","Belize",23,49],["NZ","New Zealand",91,81],["FJ","Fiji",93,68],["PG","Papua N.G.",85,61],["SB","Solomon Isl.",89,63],
-["VU","Vanuatu",91,67],["WS","Samoa",96,65],["TO","Tonga",95,69],["KI","Kiribati",94,58],["FM","Micronesia",87,54],
-["MH","Marshall Isl.",91,53],["PW","Palau",83,55],["NR","Nauru",90,59],["TV","Tuvalu",93,63],["AD","Andorra",48,36],
-["MC","Monaco",49,36],["SM","San Marino",51,36],["LI","Liechtenstein",50,33]
+["QA","Qatar",61,46],["BH","Bahrain",61,46],["OM","Oman",62,49],["YE","Yemen",60,51],["AF","Afghanistan",66,42],
+["TM","Turkmenistan",63,38],["TJ","Tajikistan",67,39],["KG","Kyrgyzstan",68,37],["MN","Mongolia",75,31],["KP","North Korea",82,36],
+["VN","Vietnam",77,49],["TH","Thailand",75,50],["MY","Malaysia",76,55],["SG","Singapore",76,56],["PH","Philippines",82,51],
+["MM","Myanmar",74,47],["KH","Cambodia",76,51],["LA","Laos",76,48],["BD","Bangladesh",73,47],["LK","Sri Lanka",71,54],
+["NP","Nepal",72,45],["BT","Bhutan",73,45],["MV","Maldives",68,56],["BN","Brunei",79,55],["TL","Timor-Leste",82,59],
+["MA","Morocco",45,42],["DZ","Algeria",48,44],["TN","Tunisia",50,41],["LY","Libya",52,45],["SD","Sudan",54,51],
+["SS","South Sudan",54,55],["ET","Ethiopia",57,54],["KE","Kenya",57,58],["TZ","Tanzania",56,62],["UG","Uganda",55,57],
+["GH","Ghana",47,55],["CI","Cote d'Ivoire",46,55],["SN","Senegal",44,51],["CM","Cameroon",50,56],["CD","DR Congo",53,60],
+["CG","Congo",51,59],["AO","Angola",51,65],["ZM","Zambia",54,66],["ZW","Zimbabwe",55,69],["MZ","Mozambique",56,68],
+["MG","Madagascar",59,69],["ML","Mali",46,50],["BF","Burkina Faso",47,52],["NE","Niger",50,50],["TD","Chad",52,51],
+["SO","Somalia",59,55],["RW","Rwanda",55,59],["BI","Burundi",55,60],["BJ","Benin",48,54],["TG","Togo",48,54],
+["SL","Sierra Leone",45,54],["LR","Liberia",45,55],["GN","Guinea",45,53],["GW","Guinea-Bissau",44,53],["GM","Gambia",44,52],
+["MR","Mauritania",45,48],["GA","Gabon",50,59],["GQ","Eq. Guinea",50,58],["CF","Central Africa",52,55],["ER","Eritrea",57,51],
+["DJ","Djibouti",58,52],["NA","Namibia",51,71],["BW","Botswana",53,71],["LS","Lesotho",54,75],["SZ","Eswatini",55,73],
+["MW","Malawi",56,65],["MU","Mauritius",62,69],["SC","Seychelles",61,60],["KM","Comoros",58,65],["CV","Cabo Verde",41,51],
+["ST","Sao Tome",49,58],["CO","Colombia",24,56],["VE","Venezuela",26,55],["PE","Peru",24,63],["CL","Chile",25,77],
+["EC","Ecuador",23,58],["BO","Bolivia",27,66],["PY","Paraguay",29,71],["UY","Uruguay",30,76],["GY","Guyana",28,56],
+["SR","Suriname",29,56],["CU","Cuba",22,45],["DO","Dominican Rep.",24,47],["HT","Haiti",24,47],["JM","Jamaica",23,48],
+["TT","Trinidad",27,52],["BS","Bahamas",23,44],["BB","Barbados",27,51],["LC","Saint Lucia",27,51],["VC","St. Vincent",27,51],
+["GD","Grenada",27,52],["AG","Antigua",27,49],["DM","Dominica",27,50],["KN","St. Kitts",26,49],["GT","Guatemala",19,48],
+["HN","Honduras",20,48],["SV","El Salvador",19,49],["NI","Nicaragua",20,49],["CR","Costa Rica",21,51],["PA","Panama",22,52],
+["BZ","Belize",19,47],["NZ","New Zealand",92,86],["FJ","Fiji",94,72],["PG","Papua N.G.",86,61],["SB","Solomon Isl.",90,63],
+["VU","Vanuatu",92,69],["WS","Samoa",96,67],["TO","Tonga",95,72],["KI","Kiribati",94,58],["FM","Micronesia",88,54],
+["MH","Marshall Isl.",92,53],["PW","Palau",84,55],["NR","Nauru",91,59],["TV","Tuvalu",94,63],["AD","Andorra",48,35],
+["MC","Monaco",49,35],["SM","San Marino",51,35],["LI","Liechtenstein",50,32]
 ];
 
 const flagOf=c=>c.replace(/./g,x=>String.fromCodePoint(127397+x.charCodeAt(0)));
@@ -186,13 +187,25 @@ function tap(e){
 }
 
 async function buy(ton,bonus,m){
-  if(!tc)return alert("Tap Connect Wallet at top right first.");
-  if(!tc.connected)return tc.openModal();
+  const statusEl=document.getElementById("payStatus");
+  if(!tc){statusEl.innerText="⚠️ TON Connect yükleniyor, sayfayı yenileyin.";return;}
+  if(!tc.connected){
+    statusEl.innerText="⏳ Cüzdan seçme ekranı açılıyor (Tonkeeper seçin)...";
+    await tc.openModal();
+    return;
+  }
+  statusEl.innerText="⏳ Cüzdan uygulamanızdan "+ton+" TON onayını verin...";
   try{
-    await tc.sendTransaction({validUntil:Math.floor(Date.now()/1e3)+300,messages:[{address:WALLET,amount:String(Math.floor(ton*1e9))}]});
-    st.score+=bonus;st.mult=Math.max(st.mult,m);pts[st.country]+=bonus;delta[st.country]+=bonus;saveU();ui();
-    alert("🎉 +"+bonus.toLocaleString()+" PTS added!");
-  }catch(e){alert("Cancelled.");}
+    await tc.sendTransaction({
+      validUntil:Math.floor(Date.now()/1e3)+300,
+      messages:[{address:WALLET,amount:String(Math.floor(ton*1e9))}]
+    });
+    st.score+=bonus;st.mult=Math.max(st.mult,m);pts[st.country]+=bonus;delta[st.country]+=bonus;
+    await saveU();ui();
+    statusEl.innerText="✅ Ödeme onaylandı! +"+bonus.toLocaleString()+" PTS eklendi!";
+  }catch(e){
+    statusEl.innerText="❌ İşlem iptal edildi veya cüzdanda bakiye yetersiz.";
+  }
 }
 
 function setC(){st.country=sel.value;saveU();ui()}
